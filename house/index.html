@@ -107,7 +107,7 @@
 <header class="panel" id="title">
   <div id="compass">南<small>▼ 门向</small></div>
   <h1>乡下别墅 <span class="amber">· 两层半</span></h1>
-  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。屋边有分段尺寸，撳「尺寸平面图」睇每间房几米乘几米。</p>
+  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。屋边有分段尺寸，撳「尺寸平面图」睇每间房几米乘几米，同每个房间、厕所嘅门口位置。</p>
   <div class="specs">
     <span>占地 100㎡</span><span>建筑约 250㎡</span><span>5 间房</span><span>前院 70㎡</span><span>门向南</span>
   </div>
@@ -141,12 +141,12 @@
     <div id="planHead">
       <div>
         <h2>尺寸平面图 · 每间几米乘几米</h2>
-        <p>成间屋 10.0 × 10.0 米。图边数字系分段长度，加埋啱啱好 10 米；房入面写明长 × 宽同面积。</p>
+        <p>成间屋 10.0 × 10.0 米。图边数字系分段长度，加埋啱啱好 10 米；房入面写明长 × 宽同面积。<b style="color:#ff9d7a">红色门扇加虚线弧系门口位置同开门方向</b>，每个房间同每个厕所都标咗；写「开口」系无门扇嘅开放式入口。</p>
       </div>
       <button id="planClose">关闭</button>
     </div>
     <div id="planBody"></div>
-    <p class="planNote">行法：一楼玄关 → 走廊 → 厨房后面楼梯间 → 上二楼先到家庭厅 → 再经走廊入各间房；楼梯再上三楼楼梯口，唔使穿过任何房间。一楼主人房入面有独立厕所。厨房独立封闭，门开向饭厅；客厅电视靠南墙、梳化靠北墙。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
+    <p class="planNote">行法：一楼玄关 → 走廊 → 厨房后面楼梯间 → 上二楼先到家庭厅 → 再经走廊入各间房；楼梯再上三楼楼梯口，唔使穿过任何房间，三楼露台门喺楼梯口南边。一楼、二楼主人房入面都有独立厕所，厕所门全部标咗出嚟。厨房独立封闭，门开向饭厅；客厅电视靠南墙、梳化靠北墙。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
   </div>
 </div>
 <div id="hint">拖动旋转 · 双指/滚轮缩放 · 点右边房间飞入去睇</div>
@@ -544,7 +544,10 @@ windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
   box(g,10.48,3.0,0.26,0,y+1.5,-5.13,MAT.wall);
   box(g,0.26,3.0,5.3,-5.13,y+1.5,-2.5,MAT.wall);
   box(g,0.26,3.0,5.3,5.13,y+1.5,-2.5,MAT.wall);
-  box(sg,10.48,3.0,0.26,0,y+1.5,0,MAT.wall);                         /* room south wall */
+  /* room south wall, with a 0.9m terrace door from the landing (x -4.35..-3.45) */
+  box(sg,0.89,3.0,0.26,-4.795,y+1.5,0,MAT.wall);
+  box(sg,8.69,3.0,0.26,0.895,y+1.5,0,MAT.wall);
+  box(sg,0.9,0.8,0.26,-3.9,y+2.6,0,MAT.wall);                        /* header over terrace door */
   windowUnit(sg,-2.6,y+1.5,0.16,3.2,2.4,0);
   windowUnit(sg,3.0,y+1.7,0.16,2.2,1.7,0);
   windowUnit(g,-3,y+1.7,-5.28,1.9,1.4,Math.PI);
@@ -597,7 +600,7 @@ windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
   wallSeg(floorG[1],0.6,-3.1,3.8,false,y1,3.05);                     /* master west, door gap z -1.2..-0.4 */
   wallSeg(floorG[1],0.6,-0.1,0.6,false,y1,3.05);
   wallSeg(floorG[1],2.8,-4.0,2.0,false,y1,3.05);                     /* ensuite east */
-  wallSeg(floorG[1],1.3,-3.0,1.4,true,y1,3.05);                      /* ensuite south, door gap x 2.0..2.8 */
+  wallSeg(floorG[1],2.1,-3.0,1.4,true,y1,3.05);                      /* ensuite south, door gap x 0.6..1.4 (west end, clear of basin) */
   wallSeg(floorG[1],0.6,3.6,2.8,false,y1,3.05);                      /* foyer | living, open z 0.2..2.2 */
   wallSeg(floorG[1],-0.6,1.8,0.8,false,y1,3.05);                     /* foyer | dining, open z 2.2..3.8 */
   wallSeg(floorG[1],-0.6,4.4,1.2,false,y1,3.05);
@@ -617,15 +620,13 @@ windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
      bath/laundry N-mid 2.0x4.8 | bed NE 3.6x4.8 | bed SE 4.4x4.0 + wardrobe 1.2x4.0
      corridor 6.4x1.2 across the middle ---- */
   wallSeg(floorG[2],-3.2,-0.2,3.6,true,y2,3.05);                     /* hall south, opening x -1.4..-0.6 to corridor */
-  wallSeg(floorG[2],-0.3,-0.2,0.6,true,y2,3.05);                     /* bath south, door gap x 0..0.8 */
-  wallSeg(floorG[2],2.4,-0.2,3.2,true,y2,3.05);                      /* bed NE south, door gap x 4.0..4.8 */
+  wallSeg(floorG[2],2.1,-0.2,3.8,true,y2,3.05);                      /* laundry door gap x -0.6..0.2, bed NE door gap x 4.0..4.8 */
   wallSeg(floorG[2],4.9,-0.2,0.2,true,y2,3.05);
   wallSeg(floorG[2],1.4,-2.6,4.8,false,y2,3.05);                     /* bath | bed NE */
-  wallSeg(floorG[2],-0.3,-2.4,0.6,true,y2,3.05);                     /* bath | laundry/vanity, door gap x 0..0.8 */
-  wallSeg(floorG[2],1.1,-2.4,0.6,true,y2,3.05);
+  wallSeg(floorG[2],0.8,-2.4,1.2,true,y2,3.05);                      /* bath | laundry, toilet door gap x -0.6..0.2 (west end, clear of basin) */
   wallSeg(floorG[2],-1.4,0.4,1.2,false,y2,3.05);                     /* wardrobe strip east | corridor west end */
-  wallSeg(floorG[2],-2.2,1.0,1.2,true,y2,3.05);                      /* master north, wardrobe opening x -2.8..-1.6, door gap x -1.4..-0.6 */
-  wallSeg(floorG[2],-4.4,1.0,1.2,true,y2,3.05);
+  wallSeg(floorG[2],-3.9,1.0,2.2,true,y2,3.05);                      /* ensuite north wall solid */
+  wallSeg(floorG[2],-1.5,1.0,0.2,true,y2,3.05);                      /* wardrobe opening x -2.8..-1.6, master door gap x -1.4..-0.6 */
   wallSeg(floorG[2],0.2,1.0,1.6,true,y2,3.05);                       /* corridor south | wardrobe, bed SE door gap x 1.0..1.8 */
   wallSeg(floorG[2],3.4,1.0,3.2,true,y2,3.05);
   wallSeg(floorG[2],-2.8,2.0,2.0,false,y2,3.05);                     /* master ensuite east */
@@ -826,6 +827,7 @@ function bookshelf(parent,x,y,z,ry){
   kitchen(g,-2.8,y,-0.1);ceilLamp(g,-2.8,y,0.3);
   [-3.25,-2.35].forEach(function(dx){box(g,0.09,2.14,0.22,dx,y+1.07,1.4,MAT.woodDark);});
   box(g,0.99,0.13,0.22,-2.8,y+2.2,1.4,MAT.woodDark);
+  box(g,0.9,0.77,0.16,-2.8,y+2.665,1.4,MAT.wallIn);                  /* wall above kitchen door */
   var kDoor=grp(g,-3.25,y,1.4,0.55);                                  /* door leaf, ajar into the kitchen */
   rbox(kDoor,0.88,2.05,0.05,0.44,1.03,0,MAT.wood);
   box(kDoor,0.62,0.78,0.03,0.44,1.48,0.04,MAT.woodLight);
@@ -869,10 +871,10 @@ function bookshelf(parent,x,y,z,ry){
   rbox(g,0.62,0.85,0.6,0.55,y+0.5,-1.85,M(0xdfe3e6,0.45,0.25));
   cyl(g,0.24,0.24,0.06,-0.15,y+0.95,-1.85,MAT.black,18);
   cyl(g,0.24,0.24,0.06,0.55,y+0.95,-1.85,MAT.black,18);
-  box(g,1.7,0.07,0.55,0.2,y+0.98,-0.62,M(0xe4ddcc,0.7));
+  box(g,1.15,0.07,0.55,0.78,y+0.98,-0.62,M(0xe4ddcc,0.7));           /* vanity counter, clear of the door swing */
   /* bedroom NE: 3.6 x 4.8 m */
   bed(g,3.2,y,-3.8,0,0x5d7d9b,1.6);
-  wardrobe(g,4.62,y,-1.25,-Math.PI/2,2.2);
+  wardrobe(g,1.75,y,-2.7,Math.PI/2,2.2);                             /* west wall, clear of the door swing */
   deskSet(g,2.1,y,-0.7,Math.PI);
   rug(g,3.2,y,-2.5,2.6,3.0,0x93a5b5);
   ceilLamp(g,3.2,y,-2.6);
@@ -929,6 +931,83 @@ function bookshelf(parent,x,y,z,ry){
   [[-0.6,0xe86a7a],[-0.15,0xf2f0e6],[0.3,0x6b9bc4],[0.68,0xf2b84b]].forEach(function(c){
     box(dr,0.42,0.72,0.035,c[0],1.16,0,M(c[1],0.95));
   });
+})();
+
+/* ---------- every doorway, incl. all toilets ----------
+   hx,hz = hinge (or start of opening); dx,dz = closed-leaf direction;
+   w = width; ox,oz = direction the leaf points when open.
+   The same data draws the 3D door leaves and the floor-plan symbols. */
+var DOORS={
+ 1:[
+  {kind:'ext', hx:-0.85,hz:5,   dx:1,dz:0,w:1.7,label:'大门',    lx:0,    lz:4.5},
+  {kind:'open',hx:0.6, hz:0.2, dx:0,dz:1,w:2.0,label:'客厅开口',lx:1.3,  lz:1.72},
+  {kind:'open',hx:-0.6,hz:2.2, dx:0,dz:1,w:1.6,label:'饭厅开口',lx:-1.4, lz:2.72},
+  {hx:-3.25,hz:1.4, dx:1, dz:0,w:0.9,ox:0, oz:-1,label:'厨房门',  lx:-2.8, lz:1.98,no3d:1},
+  {hx:0.6, hz:-1.2,dx:0, dz:1,w:0.8,ox:1, oz:0, label:'主人房门',lx:1.78, lz:-0.62},
+  {hx:0.6, hz:-3.0,dx:1, dz:0,w:0.8,ox:0, oz:1, label:'厕所门',  lx:1.05, lz:-2.48},
+  {hx:-2.8,hz:-2.2,dx:0, dz:-1,w:0.8,ox:-1,oz:0, label:'公厕门',  lx:-2.28,lz:-1.92},
+  {hx:-0.6,hz:-3.2,dx:0, dz:1,w:0.8,ox:-1,oz:0, label:'楼梯间门',lx:-1.18,lz:-3.58}
+ ],
+ 2:[
+  {kind:'open',hx:-1.4,hz:-0.2,dx:1,dz:0,w:0.8,label:'家庭厅开口',lx:-1.0,lz:-0.62},
+  {hx:-0.6,hz:1.0, dx:-1,dz:0,w:0.8,ox:0,oz:1, label:'主人房门',  lx:-1.0,lz:0.6},
+  {kind:'open',hx:-2.8,hz:1.0,dx:1,dz:0,w:1.2,label:'衣柜开口',  lx:-2.2,lz:1.4,lintel:0},
+  {hx:-2.8,hz:3.0, dx:-1,dz:0,w:0.8,ox:0,oz:1, label:'厕所门',    lx:-4.35,lz:3.45},
+  {hx:-0.6,hz:-0.2,dx:1, dz:0,w:0.8,ox:0,oz:-1,label:'公厕门',    lx:-0.2,lz:0.4},
+  {hx:-0.6,hz:-2.4,dx:1, dz:0,w:0.8,ox:0,oz:-1,label:'厕所门',    lx:-0.25,lz:-1.82},
+  {hx:4.8, hz:-0.2,dx:-1,dz:0,w:0.8,ox:0,oz:-1,label:'北次卧门',  lx:4.4, lz:0.4},
+  {hx:1.0, hz:1.0, dx:1, dz:0,w:0.8,ox:0,oz:1, label:'东南次卧门',lx:2.4, lz:1.38},
+  {kind:'open',hx:0.6,hz:2.2,dx:0,dz:1,w:1.6,label:'衣帽间开口',lx:1.5, lz:3.02,lintel:0},
+  {kind:'slide',hx:-4.15,hz:5,dx:1,dz:0,w:3.1,label:'阳台门',    lx:-2.6,lz:4.66}
+ ],
+ 3:[
+  {hx:-2.8, hz:-1.4,dx:0,dz:1, w:0.8,ox:1,oz:0, label:'卧室门',lx:-3.55,lz:-0.92},
+  {hx:2.2,  hz:-0.6,dx:0,dz:-1,w:0.8,ox:1,oz:0, label:'小厅门',lx:2.9,  lz:-1.78},
+  {hx:3.2,  hz:-2.4,dx:1,dz:0, w:0.8,ox:0,oz:-1,label:'厕所门',lx:3.98, lz:-2.02},
+  {hx:-4.35,hz:0,   dx:1,dz:0, w:0.9,ox:0,oz:-1,label:'露台门',lx:-3.9, lz:0.6,glass:1}
+ ]};
+(function buildDoors(){
+  var doorMat=M(0x9a6238,0.65),knobMat=M(0xd8b36a,0.3,0.85);
+  for(var f=1;f<=3;f++){
+    var g=floorG[f],y=FY[f];
+    DOORS[f].forEach(function(d){
+      if(d.no3d||d.kind==='ext'||d.kind==='slide')return;
+      var ex=d.hx+d.dx*d.w,ez=d.hz+d.dz*d.w,alongX=(d.dx!==0);
+      [[d.hx,d.hz],[ex,ez]].forEach(function(p){                     /* frame jambs */
+        if(alongX)box(g,0.09,2.14,0.24,p[0],y+1.07,p[1],MAT.woodDark);
+        else box(g,0.24,2.14,0.09,p[0],y+1.07,p[1],MAT.woodDark);
+      });
+      if(d.lintel!==0){                                              /* lintel + wall above the doorway */
+        var headH=(f===3?2.85:3.05)-2.28;
+        if(alongX){
+          box(g,d.w+0.12,0.14,0.24,(d.hx+ex)/2,y+2.21,d.hz,MAT.woodDark);
+          box(g,d.w,headH,0.16,(d.hx+ex)/2,y+2.28+headH/2,d.hz,MAT.wallIn);
+        }else{
+          box(g,0.24,0.14,d.w+0.12,d.hx,y+2.21,(d.hz+ez)/2,MAT.woodDark);
+          box(g,0.16,headH,d.w,d.hx,y+2.28+headH/2,(d.hz+ez)/2,MAT.wallIn);
+        }
+      }
+      if(d.kind==='open')return;                                     /* cased opening, no leaf */
+      var ax=d.dx*0.42+d.ox*0.91,az=d.dz*0.42+d.oz*0.91;             /* leaf ajar ~65 degrees */
+      var leaf=grp(g,d.hx,y,d.hz,-Math.atan2(az,ax));
+      rbox(leaf,d.w-0.05,2.04,0.055,d.w/2,1.03,0,doorMat);
+      if(d.glass){
+        var gl=box(leaf,d.w*0.6,1.3,0.075,d.w/2,1.38,0,MAT.glassWarm);
+        gl.castShadow=false;glassMeshes.push(gl);
+        box(leaf,d.w*0.6,0.5,0.03,d.w/2,0.42,0.04,MAT.woodLight);
+        box(leaf,d.w*0.6,0.5,0.03,d.w/2,0.42,-0.04,MAT.woodLight);
+      }else{
+        [0.04,-0.04].forEach(function(pz){
+          box(leaf,d.w*0.6,0.76,0.025,d.w/2,1.47,pz,MAT.woodLight);
+          box(leaf,d.w*0.6,0.76,0.025,d.w/2,0.58,pz,MAT.woodLight);
+        });
+      }
+      sph(leaf,0.045,d.w-0.14,1.05,0.075,knobMat);
+      sph(leaf,0.045,d.w-0.14,1.05,-0.075,knobMat);
+    });
+  }
+  /* handles on the floor-2 balcony sliding door */
+  [-2.72,-2.48].forEach(function(x){box(southG[2],0.05,0.85,0.06,x,FY[2]+1.35,5.48,MAT.black);});
 })();
 
 /* dimension lines along the four edges of the house (segment lengths in metres) */
@@ -1001,7 +1080,7 @@ var ROOMS=[
   desc:'二楼北边中间公厕加洗衣区 2.0 × 4.8米：北边厕所 2.0 × 2.6米，南边洗衣同洗手台 2.0 × 2.2米，门口开向走廊，几间房共用方便。'},
  {grp:'三楼 · 半层',name:'三楼卧室',size:'5.0×5.0米 · 25.0㎡',floor:3,roof:false,view:'cut',
   cam:[5.0,14.8,12.0],tgt:[-0.4,7.9,-2.5],
-  desc:'三楼卧室 5.0 × 5.0米。楼梯上到西边楼梯口（2.2 × 5.0米）先入房，唔使穿过房间；东边有厕所 2.8 × 2.6米同小厅 2.8 × 2.4米，推门出露台。'},
+  desc:'三楼卧室 5.0 × 5.0米。楼梯上到西边楼梯口（2.2 × 5.0米），卧室门喺楼梯口东边，唔使穿过房间；东边有厕所 2.8 × 2.6米同小厅 2.8 × 2.4米，露台门喺楼梯口南边，推门就出大露台。'},
  {grp:'三楼 · 半层',name:'大露台',size:'10×5米 = 50㎡',floor:3,roof:true,view:'outside',
   cam:[13.5,13.0,20.5],tgt:[0,7.7,2.2],
   desc:'三楼南边半层唔起房，做 10 × 5米大露台：凉棚下饮茶、躺椅晒太阳、种花晾衫。瓦顶上面仲装咗太阳能板。'}
@@ -1071,10 +1150,10 @@ var PLANS=[
    {n:'楼梯←上家庭厅',x:-5,z:-5,w:4.4,d:1.1,c:'#d9c7a7',one:1},
    {n:'走廊 / 玄关',x:-0.6,z:-5,w:1.2,d:10,c:'#e3e0d8',vert:1}
   ],
+  doors:DOORS[1],
   marks:[
    {t:'sofa',x:1.3,z:0.2,w:3.0,d:0.85,label:'梳化（靠北墙）'},
-   {t:'tv',x:1.82,z:4.68,w:1.96,d:0.32,label:'电视（南墙）'},
-   {t:'door',hx:-3.25,hz:1.4,label:'厨房门→饭厅'}
+   {t:'tv',x:1.82,z:4.68,w:1.96,d:0.32,label:'电视（南墙）'}
   ]},
  {title:'二楼平面 · 楼梯上到先系家庭厅',
   top:[[-5,-0.6],[-0.6,1.4],[1.4,5]],
@@ -1091,7 +1170,8 @@ var PLANS=[
    {n:'北边次卧',x:1.4,z:-5,w:3.6,d:4.8,c:'#bcd3e8'},
    {n:'东南次卧',x:0.6,z:1.0,w:4.4,d:4.0,c:'#bcd3e8'},
    {n:'衣帽间',x:-0.6,z:1.0,w:1.2,d:4.0,c:'#d8cbe8',vert:1}
-  ]},
+  ],
+  doors:DOORS[2]},
  {title:'三楼平面 · 半层房 + 大露台',
   top:[[-5,-2.8],[-2.8,2.2],[2.2,5]],
   left:[[-5,0],[0,5]],
@@ -1102,7 +1182,8 @@ var PLANS=[
    {n:'厕所',x:2.2,z:-5,w:2.8,d:2.6,c:'#a8d8d0'},
    {n:'小厅',x:2.2,z:-2.4,w:2.8,d:2.4,c:'#f2c894'},
    {n:'大露台（南）',x:-5,z:0,w:10,d:5.0,c:'#b7d3a8'}
-  ]}
+  ],
+  doors:DOORS[3]}
 ];
 function planSVG(plan){
   var S=50,OX=360,OY=320; /* px per metre, centre */
@@ -1127,24 +1208,46 @@ function planSVG(plan){
       out+='<text x="'+cx+'" y="'+(cy+17)+'" font-size="12.5" fill="#5a5344" text-anchor="middle">'+dims+'</text>';
     }
   });
-  /* furniture / door marks (floor 1: sofa, TV, kitchen door) */
+  /* furniture marks (floor 1: sofa, TV) */
   (plan.marks||[]).forEach(function(m){
-    if(m.t==='door'){
-      var hx=X(m.hx),hy=Y(m.hz),r=0.9*S;
-      out+='<rect x="'+hx+'" y="'+(hy-3)+'" width="'+r+'" height="6" fill="#f6d7a8"/>';
-      out+='<path d="M '+(hx+r)+' '+hy+' A '+r+' '+r+' 0 0 0 '+hx+' '+(hy-r)+
-        '" fill="none" stroke="#8a6d3b" stroke-width="1.6" stroke-dasharray="4 3"/>';
-      out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+hx+'" y2="'+(hy-r)+'" stroke="#6b4a26" stroke-width="4"/>';
-      out+='<text x="'+X(m.hx+0.45)+'" y="'+(hy+22)+'" font-size="13" font-weight="bold" fill="#7a3b1e" text-anchor="middle">'+m.label+'</text>';
-    }else{
-      out+='<rect x="'+X(m.x)+'" y="'+Y(m.z)+'" width="'+(m.w*S)+'" height="'+(m.d*S)+
-        '" fill="'+(m.t==='tv'?'#33302a':'#7d9b8a')+'" stroke="#4a4232" stroke-width="1.6" rx="4"/>';
-      var ly=m.t==='tv'?Y(m.z)-8:Y(m.z+m.d)+18;
-      out+='<text x="'+X(m.x+m.w/2)+'" y="'+ly+'" font-size="13" font-weight="bold" fill="#5a3a1e" text-anchor="middle">'+m.label+'</text>';
-    }
+    out+='<rect x="'+X(m.x)+'" y="'+Y(m.z)+'" width="'+(m.w*S)+'" height="'+(m.d*S)+
+      '" fill="'+(m.t==='tv'?'#33302a':'#7d9b8a')+'" stroke="#4a4232" stroke-width="1.6" rx="4"/>';
+    var ly=m.t==='tv'?Y(m.z)-8:Y(m.z+m.d)+18;
+    out+='<text x="'+X(m.x+m.w/2)+'" y="'+ly+'" font-size="13" font-weight="bold" fill="#5a3a1e" text-anchor="middle">'+m.label+'</text>';
   });
   /* outer wall */
   out+='<rect x="'+X(-5)+'" y="'+Y(-5)+'" width="500" height="500" fill="none" stroke="#3d3423" stroke-width="4"/>';
+  /* every doorway: red leaf + dashed swing arc; openings / sliding doors
+     shown as a break in the wall with jamb ticks */
+  (plan.doors||[]).forEach(function(d){
+    var hx=X(d.hx),hy=Y(d.hz),ex=X(d.hx+d.dx*d.w),ey=Y(d.hz+d.dz*d.w);
+    var px=-d.dz,pz=d.dx;
+    out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ex+'" y2="'+ey+'" stroke="#fff8ea" stroke-width="9"/>';
+    if(d.kind){
+      [[hx,hy],[ex,ey]].forEach(function(p){
+        out+='<line x1="'+(p[0]-px*7)+'" y1="'+(p[1]-pz*7)+'" x2="'+(p[0]+px*7)+'" y2="'+(p[1]+pz*7)+
+          '" stroke="#6b4a26" stroke-width="3.5"/>';});
+      if(d.kind==='slide'){
+        [-4,4].forEach(function(off){
+          out+='<line x1="'+(hx+px*off)+'" y1="'+(hy+pz*off)+'" x2="'+(ex+px*off)+'" y2="'+(ey+pz*off)+
+            '" stroke="#a8321e" stroke-width="3"/>';});
+      }else{
+        out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ex+'" y2="'+ey+
+          '" stroke="#a8321e" stroke-width="2.4" stroke-dasharray="7 5"/>';
+      }
+    }else{
+      var r=d.w*S,ox2=X(d.hx+d.ox*d.w),oy2=Y(d.hz+d.oz*d.w);
+      var sweep=(d.dx*d.oz-d.dz*d.ox)>0?1:0;
+      out+='<path d="M '+ex+' '+ey+' A '+r+' '+r+' 0 0 '+sweep+' '+ox2+' '+oy2+
+        '" fill="none" stroke="#a8321e" stroke-width="2" stroke-dasharray="5 4"/>';
+      out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ox2+'" y2="'+oy2+
+        '" stroke="#a8321e" stroke-width="5" stroke-linecap="round"/>';
+      out+='<circle cx="'+hx+'" cy="'+hy+'" r="3.6" fill="#6b4a26"/>';
+    }
+    if(d.label)out+='<text x="'+X(d.lx)+'" y="'+(Y(d.lz)+4)+
+      '" font-size="12.5" font-weight="bold" fill="#a8321e" text-anchor="middle" '+
+      'style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3.5">'+d.label+'</text>';
+  });
   function dimH(segs,y,labelY){
     segs.forEach(function(sg){
       out+='<line x1="'+X(sg[0])+'" y1="'+y+'" x2="'+X(sg[1])+'" y2="'+y+'" stroke="#8a6d3b" stroke-width="1.6"/>';
