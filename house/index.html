@@ -55,6 +55,22 @@
   #info p{margin:7px 0 0;font-size:13px;line-height:1.7;color:#d8d0bd}
   #hint{position:fixed;z-index:4;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     font-size:11.5px;color:rgba(235,228,210,.75);text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+  /* dimension floor plans */
+  #planOverlay{position:fixed;inset:0;z-index:30;display:none;background:rgba(8,11,16,.74);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:14px}
+  #planOverlay.open{display:block}
+  #planCard{max-width:800px;height:100%;margin:0 auto;overflow-y:auto;padding:16px 18px 22px;
+    background:rgba(16,20,28,.94);border:1px solid rgba(255,214,150,.3);border-radius:18px;
+    box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  #planHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  #planHead h2{margin:0;font-size:20px}
+  #planHead p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#d8d0bd}
+  #planClose{flex:none;border:1px solid rgba(255,214,150,.4);background:rgba(255,190,107,.12);
+    color:#ffd9a3;border-radius:11px;padding:7px 14px;font-size:13.5px}
+  .planFloor{margin-top:18px}
+  .planFloor h3{margin:0 0 8px;font-size:16px;color:#ffd9a3}
+  .planFloor svg{display:block;width:100%;height:auto;background:#f7f1e2;border-radius:12px}
+  .planNote{margin:14px 2px 0;font-size:12.5px;line-height:1.7;color:#cfc7b4}
   #err{position:fixed;z-index:20;left:12px;right:12px;top:12px;display:none;padding:12px 14px;border-radius:12px;
     background:#5a1712;color:#ffe1da;font-size:13px;line-height:1.5;white-space:pre-wrap}
   @media (max-width:760px){
@@ -71,7 +87,10 @@
     #roomBtns{display:flex;flex-wrap:wrap;gap:5px}
     #rooms button{width:auto;padding:5px 9px;font-size:12.5px;min-height:32px;border-color:rgba(255,214,150,.25);margin:0}
     #rooms button small{display:none}
-    #info{left:10px;right:10px;width:auto;bottom:calc(max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 60px);padding:9px 12px}
+    #info{left:10px;right:10px;width:auto;bottom:calc(max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px);padding:9px 12px}
+    #planOverlay{padding:8px}
+    #planCard{padding:12px 10px 16px}
+    #planHead h2{font-size:17px}
     #info h3{font-size:15px}
     #info p{font-size:11.5px;line-height:1.5;margin-top:3px}
     #bar{bottom:max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));width:calc(100vw - 20px);padding:6px;gap:6px}
@@ -88,7 +107,7 @@
 <header class="panel" id="title">
   <div id="compass">南<small>▼ 门向</small></div>
   <h1>乡下别墅 <span class="amber">· 两层半</span></h1>
-  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。三楼半层做大露台，晒太阳、饮茶、晾衫都得。</p>
+  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。屋边有分段尺寸，撳「尺寸平面图」睇每间房几米乘几米。</p>
   <div class="specs">
     <span>占地 100㎡</span><span>建筑约 250㎡</span><span>5 间房</span><span>前院 70㎡</span><span>门向南</span>
   </div>
@@ -113,7 +132,22 @@
     <button data-time="dusk" class="on">黄昏亮灯</button>
     <button data-time="day">日间</button>
   </div>
+  <button class="plain" id="planBtn">尺寸平面图</button>
   <button class="plain" id="resetBtn">回到全景</button>
+</div>
+
+<div id="planOverlay" role="dialog" aria-modal="true" aria-label="尺寸平面图">
+  <div id="planCard">
+    <div id="planHead">
+      <div>
+        <h2>尺寸平面图 · 每间几米乘几米</h2>
+        <p>成间屋 10.0 × 10.0 米。图边数字系分段长度，加埋啱啱好 10 米；房入面写明长 × 宽同面积。</p>
+      </div>
+      <button id="planClose">关闭</button>
+    </div>
+    <div id="planBody"></div>
+    <p class="planNote">行法：一楼玄关 → 走廊 → 厨房后面楼梯间 → 上二楼先到家庭厅 → 再经走廊入各间房；楼梯再上三楼楼梯口，唔使穿过任何房间。一楼主人房入面有独立厕所。厨房独立封闭，门开向饭厅；客厅电视靠南墙、梳化靠北墙。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
+  </div>
 </div>
 <div id="hint">拖动旋转 · 双指/滚轮缩放 · 点右边房间飞入去睇</div>
 
@@ -463,9 +497,13 @@ for(var fl=1;fl<=2;fl++){
   windowUnit(g,3.1,y+1.9,-5.28,1.8,1.4,Math.PI);
   windowUnit(g,0,y+2.15,-5.28,1.0,0.9,Math.PI);
 }
-/* south facade floor 1: dining window west, living window east, centre door */
+/* south facade floor 1: dining window west, centre door, living TV wall east
+   with a window each side of the TV so the screen is not in front of glass */
 windowUnit(southG[1],-3.05,FY[1]+1.8,5.28,2.9,2.1,0);
-windowUnit(southG[1],3.05,FY[1]+1.8,5.28,2.9,2.1,0);
+windowUnit(southG[1],1.2,FY[1]+1.8,5.28,0.9,2.1,0);
+windowUnit(southG[1],4.4,FY[1]+1.8,5.28,0.9,2.1,0);
+/* enclosed kitchen gets its own west window over the sink */
+windowUnit(floorG[1],-5.28,FY[1]+1.95,-0.1,1.6,1.3,-Math.PI/2);
 (function frontDoor(){
   var g=southG[1],y=FY[1];
   box(g,1.85,2.75,0.16,0,y+1.38,5.3,MAT.black);
@@ -545,44 +583,65 @@ windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
   var sp=box(roofG,3.4,0.08,1.9,2.6,y+0.95,-1.15,M(0x1d3550,0.25,0.6));sp.rotation.x=0.5;
 })();
 
-/* interior partitions + stairs */
+/* interior partitions + stairs
+   Dimension grid (metres, x west->east -5..5, z north->south -5..5):
+   F1 columns 4.4 + 1.2 corridor + 4.4 = 10
+   F2 west 4.4 (hall/master) + east 5.6; rows north 4.8 + corridor 1.2 + south 4.0 = 10
+   Stair core along north wall: F1 lobby -> F2 family hall -> F3 landing */
 (function partitions(){
   var y1=FY[1],y2=FY[2],y3=FY[3];
-  /* F1 redesign: east = living (SE) + elderly bedroom (NE);
-     west front-to-back = dining (SW) -> kitchen -> stair + toilet behind kitchen (NW);
-     centre hall links entrance, bedroom, bath and stair */
-  wallSeg(floorG[1],2.8,0.2,4.4,true,y1,3.05);                       /* living | bedroom */
-  wallSeg(floorG[1],0.6,-3.1,3.8,false,y1,3.05);                     /* bedroom west, door gap z -1.2..-0.6 */
-  wallSeg(floorG[1],0.6,-0.2,0.8,false,y1,3.05);
-  wallSeg(floorG[1],0.6,3.6,2.8,false,y1,3.05);                      /* foyer | living, open north part */
-  wallSeg(floorG[1],-0.6,-0.9,1.4,false,y1,3.05);                    /* kitchen east, wide opening z -0.2..1.4 */
-  wallSeg(floorG[1],-0.6,1.8,0.8,false,y1,3.05);
-  wallSeg(floorG[1],-0.6,4.4,1.2,false,y1,3.05);                     /* foyer | dining partial */
-  wallSeg(floorG[1],-2.8,-1.6,4.4,true,y1,3.05);                     /* kitchen | stair+bath behind it */
-  wallSeg(floorG[1],-1.4,-3.12,1.46,false,y1,3.05);                  /* bath east, door gap z -2.4..-1.65 */
-  wallSeg(floorG[1],-3.2,-3.9,3.6,true,y1,3.05);                     /* bath | stair along north wall */
+  /* ---- F1: living SE 4.4x4.8 | master NE 4.4x5.2 with ensuite 2.2x2.0
+     dining SW 4.4x3.6 | kitchen W 4.4x3.0 | stair+toilet+lobby NW 4.4x3.4
+     centre foyer/corridor 1.2 wide ---- */
+  wallSeg(floorG[1],2.8,0.2,4.4,true,y1,3.05);                       /* living | master */
+  wallSeg(floorG[1],0.6,-3.1,3.8,false,y1,3.05);                     /* master west, door gap z -1.2..-0.4 */
+  wallSeg(floorG[1],0.6,-0.1,0.6,false,y1,3.05);
+  wallSeg(floorG[1],2.8,-4.0,2.0,false,y1,3.05);                     /* ensuite east */
+  wallSeg(floorG[1],1.3,-3.0,1.4,true,y1,3.05);                      /* ensuite south, door gap x 2.0..2.8 */
+  wallSeg(floorG[1],0.6,3.6,2.8,false,y1,3.05);                      /* foyer | living, open z 0.2..2.2 */
+  wallSeg(floorG[1],-0.6,1.8,0.8,false,y1,3.05);                     /* foyer | dining, open z 2.2..3.8 */
+  wallSeg(floorG[1],-0.6,4.4,1.2,false,y1,3.05);
+  wallSeg(floorG[1],-4.125,1.4,1.75,true,y1,3.05);                   /* dining | kitchen: enclosed, only a 0.9m door gap x -3.25..-2.35 facing the dining room */
+  wallSeg(floorG[1],-1.475,1.4,1.75,true,y1,3.05);
+  wallSeg(floorG[1],-0.6,-0.1,3.0,false,y1,3.05);                    /* kitchen east wall solid, no serving opening to corridor */
+  wallSeg(floorG[1],-3.9,-1.6,2.2,true,y1,3.05);                     /* toilet south | kitchen */
+  wallSeg(floorG[1],-1.7,-1.6,2.2,true,y1,3.05);                     /* kitchen north wall solid, no door to stair lobby */
+  wallSeg(floorG[1],-2.8,-3.45,0.9,false,y1,3.05);                   /* toilet east, door gap z -3.0..-2.2 */
+  wallSeg(floorG[1],-2.8,-1.9,0.6,false,y1,3.05);
+  wallSeg(floorG[1],-3.9,-3.9,2.2,true,y1,3.05);                     /* toilet north | stair strip */
+  wallSeg(floorG[1],-0.6,-4.1,1.8,false,y1,3.05);                    /* corridor west, lobby door gap z -3.2..-2.4 */
+  wallSeg(floorG[1],-0.6,-2.0,0.8,false,y1,3.05);
   stairsBehindKitchen(floorG[1],y1);
-  /* F2: stair+bath core NW above F1 core | bed2 centre-north | NE bed3 ;
-     SW master, SE family hall */
-  wallSeg(floorG[2],-3.6,0,2.8,true,y2,3.05);                       /* corridor | master, door gap x -2.2..-1.4 */
-  wallSeg(floorG[2],0.05,0,2.9,true,y2,3.05);                       /* bed2 south */
-  wallSeg(floorG[2],-1.4,-3.1,3.8,false,y2,3.05);                   /* bath/bed2 west, door gap z -1.2..-0.5 */
-  wallSeg(floorG[2],-1.4,-0.25,0.5,false,y2,3.05);
-  wallSeg(floorG[2],1.5,-2.5,5.0,false,y2,3.05);                    /* bed3 west */
-  wallSeg(floorG[2],-3.2,-3.9,3.6,true,y2,3.05);                    /* bath | stair along north wall */
-  wallSeg(floorG[2],-3.1,-1.65,1.8,true,y2,3.05);                   /* bath south, door gap x -2.2..-1.4 */
-  wallSeg(floorG[2],2.15,0,1.3,true,y2,3.05);
-  wallSeg(floorG[2],4.55,0,0.9,true,y2,3.05);
-  wallSeg(floorG[2],0.5,3.15,3.7,false,y2,3.05);                    /* master | family, opening z 0..1.3 */
-  wallSeg(floorG[2],-4.0,1.6,2.0,true,y2,2.6);                       /* master ensuite */
-  wallSeg(floorG[2],-3.0,0.8,1.6,false,y2,2.6);
+  /* ---- F2: family hall NW 4.4x4.8 (stair arrives here first)
+     master SW 4.4x4.0 + wardrobe strip 3.6x1.2 + ensuite 2.2x2.0
+     bath/laundry N-mid 2.0x4.8 | bed NE 3.6x4.8 | bed SE 4.4x4.0 + wardrobe 1.2x4.0
+     corridor 6.4x1.2 across the middle ---- */
+  wallSeg(floorG[2],-3.2,-0.2,3.6,true,y2,3.05);                     /* hall south, opening x -1.4..-0.6 to corridor */
+  wallSeg(floorG[2],-0.3,-0.2,0.6,true,y2,3.05);                     /* bath south, door gap x 0..0.8 */
+  wallSeg(floorG[2],2.4,-0.2,3.2,true,y2,3.05);                      /* bed NE south, door gap x 4.0..4.8 */
+  wallSeg(floorG[2],4.9,-0.2,0.2,true,y2,3.05);
+  wallSeg(floorG[2],1.4,-2.6,4.8,false,y2,3.05);                     /* bath | bed NE */
+  wallSeg(floorG[2],-0.3,-2.4,0.6,true,y2,3.05);                     /* bath | laundry/vanity, door gap x 0..0.8 */
+  wallSeg(floorG[2],1.1,-2.4,0.6,true,y2,3.05);
+  wallSeg(floorG[2],-1.4,0.4,1.2,false,y2,3.05);                     /* wardrobe strip east | corridor west end */
+  wallSeg(floorG[2],-2.2,1.0,1.2,true,y2,3.05);                      /* master north, wardrobe opening x -2.8..-1.6, door gap x -1.4..-0.6 */
+  wallSeg(floorG[2],-4.4,1.0,1.2,true,y2,3.05);
+  wallSeg(floorG[2],0.2,1.0,1.6,true,y2,3.05);                       /* corridor south | wardrobe, bed SE door gap x 1.0..1.8 */
+  wallSeg(floorG[2],3.4,1.0,3.2,true,y2,3.05);
+  wallSeg(floorG[2],-2.8,2.0,2.0,false,y2,3.05);                     /* master ensuite east */
+  wallSeg(floorG[2],-4.3,3.0,1.4,true,y2,3.05);                      /* master ensuite south, door gap x -3.6..-2.8 */
+  wallSeg(floorG[2],-0.6,3.0,4.0,false,y2,3.05);                     /* master east | wardrobe strip */
+  wallSeg(floorG[2],0.6,1.6,1.2,false,y2,3.05);                      /* wardrobe | bed SE, opening z 2.2..3.8 */
+  wallSeg(floorG[2],0.6,4.4,1.2,false,y2,3.05);
   stairsBehindKitchen(floorG[2],y2);
-  /* F3: stair landing NW corner, bedroom west, bath east */
-  wallSeg(floorG[3],-3.9,-4.42,1.15,false,y3,2.85);                 /* landing east */
-  wallSeg(floorG[3],-4.75,-3.85,0.5,true,y3,2.85);                  /* landing south, door gap x -4.5..-3.9 */
-  wallSeg(floorG[3],0.5,-2.5,5.0,false,y3,2.85);
-  wallSeg(floorG[3],3.6,-2.0,2.8,true,y3,2.85);
-  wallSeg(floorG[3],2.2,-3.5,3.0,false,y3,2.85);
+  /* ---- F3: landing W 2.2x5.0 | bedroom 5.0x5.0 | bath 2.8x2.6 + sitting 2.8x2.4
+     terrace S 10x5.0 ---- */
+  wallSeg(floorG[3],-2.8,-3.2,3.6,false,y3,2.85);                    /* landing | bedroom, door gap z -1.4..-0.6 */
+  wallSeg(floorG[3],-2.8,-0.3,0.6,false,y3,2.85);
+  wallSeg(floorG[3],2.2,-3.2,3.6,false,y3,2.85);                     /* bedroom | bath/sitting, door gap z -1.4..-0.6 */
+  wallSeg(floorG[3],2.2,-0.3,0.6,false,y3,2.85);
+  wallSeg(floorG[3],2.7,-2.4,1.0,true,y3,2.85);                      /* bath | sitting, door gap x 3.2..4.0 */
+  wallSeg(floorG[3],4.5,-2.4,1.0,true,y3,2.85);
 })();
 /* ---------- furniture ---------- */
 function grp(parent,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
@@ -671,24 +730,27 @@ function diningSet(parent,x,y,z){
   sph(g,0.09,0,1.04,0.08,M(0xf2b84b,0.7));
   return g;
 }
-function kitchen(parent,x,y,z,ry){
-  var g=grp(parent,x,y,z,ry||0);
-  rbox(g,3.5,0.92,0.68,0,0.46,-1.55,M(0xe4ddcc,0.7));
-  box(g,3.6,0.07,0.74,0,0.96,-1.55,M(0x4c4c4c,0.35));
-  rbox(g,0.68,0.92,3.1,1.62,0.46,0.1,M(0xe4ddcc,0.7));
-  box(g,0.74,0.07,3.2,1.62,0.96,0.1,M(0x4c4c4c,0.35));
-  box(g,0.85,0.05,0.6,-1.15,1.0,-1.55,M(0x2c2f33,0.3,0.5));
-  cyl(g,0.19,0.19,0.05,-1.35,1.03,-1.55,MAT.black,18);
-  cyl(g,0.14,0.14,0.05,-0.92,1.03,-1.55,MAT.black,18);
-  box(g,0.9,0.06,0.5,0.55,0.99,-1.55,M(0xb9c0c8,0.3,0.8));
-  rbox(g,0.92,1.95,0.72,1.55,0.98,1.75,M(0xc7ccd2,0.35,0.6));
-  box(g,0.05,1.7,0.05,1.12,1.0,1.42,MAT.black);
-  rbox(g,1.9,0.9,0.85,-0.25,0.45,0.55,M(0xd8cdb4,0.75));
-  box(g,2.05,0.07,0.98,-0.25,0.94,0.55,MAT.woodLight);
-  [-0.85,0.35].forEach(function(dx){
-    cyl(g,0.26,0.26,0.09,dx,0.68,1.35,M(0x7d9b76,0.9),18);
-    cyl(g,0.04,0.04,0.64,dx,0.32,1.35,MAT.black,10);
-  });
+/* enclosed kitchen fitted inside its 4.4 x 3.0 m room (centre x,z):
+   L counter along west + north walls, sink under the west window,
+   stove on the north counter, fridge by the east wall, island clear of the door */
+function kitchen(parent,x,y,z){
+  var g=grp(parent,x,y,z,0),cab=M(0xe4ddcc,0.7),top=M(0x4c4c4c,0.35);
+  rbox(g,0.65,0.92,3.0,-1.86,0.46,0,cab);                            /* west counter */
+  box(g,0.72,0.07,3.04,-1.86,0.96,0,top);
+  rbox(g,3.75,0.92,0.65,0.32,0.46,-1.17,cab);                        /* north counter */
+  box(g,3.8,0.07,0.72,0.32,0.96,-1.17,top);
+  box(g,0.45,0.06,0.78,-1.86,0.99,0,M(0xb9c0c8,0.3,0.8));            /* sink under west window */
+  cyl(g,0.035,0.035,0.34,-2.08,1.16,0,M(0xb9c0c8,0.3,0.8),10);
+  box(g,0.85,0.05,0.55,-0.55,1.0,-1.17,M(0x2c2f33,0.3,0.5));         /* hob */
+  cyl(g,0.18,0.18,0.05,-0.76,1.04,-1.17,MAT.black,18);
+  cyl(g,0.13,0.13,0.05,-0.34,1.04,-1.17,MAT.black,18);
+  box(g,0.95,0.12,0.55,-0.55,1.95,-1.22,M(0xc7ccd2,0.35,0.6));       /* extractor hood */
+  box(g,0.34,0.85,0.34,-0.55,2.42,-1.3,M(0xc7ccd2,0.35,0.6));
+  rbox(g,1.9,0.9,0.36,1.15,2.2,-1.3,M(0xdccfb4,0.8));                /* wall cabinets */
+  rbox(g,0.92,1.95,0.72,1.72,0.98,1.05,M(0xc7ccd2,0.35,0.6));        /* fridge, SE corner */
+  box(g,0.05,1.7,0.05,1.3,1.0,0.72,MAT.black);
+  rbox(g,1.7,0.9,0.75,0.1,0.45,0.25,M(0xd8cdb4,0.75));               /* island */
+  box(g,1.84,0.07,0.88,0.1,0.94,0.25,MAT.woodLight);
   return g;
 }
 function bathSet(parent,x,y,z,ry,withTub){
@@ -710,6 +772,26 @@ function bathSet(parent,x,y,z,ry,withTub){
   box(g,0.85,1.0,0.05,0.45,1.65,1.12,M(0xbcd2da,0.15,0.4));
   return g;
 }
+/* compact bathroom that fits a measured rectangle w (x) by d (z) */
+function bathCompact(parent,cx,y,cz,w,d){
+  var g=grp(parent,cx,y,cz,0);
+  box(g,w-0.06,0.05,d-0.06,0,0.09,0,M(0xc9d4d6,0.5));
+  /* shower, north-west corner */
+  var sw=Math.min(0.95,w*0.44);
+  box(g,sw,0.1,sw,-w/2+sw/2+0.04,0.14,-d/2+sw/2+0.04,MAT.white);
+  var gl1=box(g,0.04,1.95,sw,-w/2+sw+0.06,1.1,-d/2+sw/2+0.04,MAT.glassDay);gl1.castShadow=false;
+  var gl2=box(g,sw,1.95,0.04,-w/2+sw/2+0.04,1.1,-d/2+sw+0.06,MAT.glassDay);gl2.castShadow=false;
+  cyl(g,0.15,0.15,0.05,-w/2+0.3,2.02,-d/2+0.3,M(0xb9c0c8,0.3,0.8),16);
+  /* toilet, north-east corner */
+  rbox(g,0.52,0.6,0.18,w/2-0.34,0.62,-d/2+0.16,MAT.white);
+  cyl(g,0.22,0.17,0.4,w/2-0.34,0.32,-d/2+0.52,MAT.white,16);
+  cyl(g,0.24,0.24,0.07,w/2-0.34,0.55,-d/2+0.52,MAT.white,16);
+  /* basin vanity, south-east corner */
+  rbox(g,0.92,0.8,0.48,w/2-0.52,0.46,d/2-0.3,M(0xe4ddcc,0.7));
+  cyl(g,0.26,0.21,0.14,w/2-0.52,0.92,d/2-0.3,MAT.white,18);
+  box(g,0.8,0.95,0.05,w/2-0.52,1.62,d/2-0.05,M(0xbcd2da,0.15,0.4));
+  return g;
+}
 function bookshelf(parent,x,y,z,ry){
   var g=grp(parent,x,y,z,ry);
   rbox(g,1.7,2.1,0.36,0,1.05,0,MAT.wood);
@@ -724,65 +806,105 @@ function bookshelf(parent,x,y,z,ry){
   return g;
 }
 
-/* ---- floor 1 furnishing (redesigned) ---- */
+/* ---- floor 1 furnishing: measured rooms, master with ensuite ---- */
 (function furnish1(){
   var g=floorG[1],y=FY[1];
-  /* living room: south-east (swapped with dining) */
-  rug(g,3.0,y,2.6,3.4,3.1,0x9a5f4a);
-  sofa(g,1.85,y,2.6,Math.PI/2,0x6b7f74,3.0);
-  tvUnit(g,4.68,y,2.6,-Math.PI/2);
-  rbox(g,0.62,0.4,1.25,3.05,y+0.28,2.6,MAT.wood);
-  plantPot(g,4.45,y,4.45,1.15);plantPot(g,1.05,y,0.7,0.9);
-  ceilLamp(g,3.0,y,2.6);
-  /* dining room: south-west (swapped with living), next to kitchen */
+  /* living room SE: 4.4 x 4.8 m — TV against the south wall,
+     sofa against the opposite (north) wall facing it */
+  rug(g,2.8,y,2.7,3.4,3.5,0x9a5f4a);
+  sofa(g,2.8,y,0.85,0,0x6b7f74,3.0);
+  tvUnit(g,2.8,y,4.79,Math.PI);
+  rbox(g,1.25,0.4,0.62,2.8,y+0.28,2.35,MAT.wood);
+  plantPot(g,1.05,y,4.45,0.95);plantPot(g,4.55,y,4.45,0.95);
+  ceilLamp(g,2.8,y,2.6);
+  /* dining room SW: 4.4 x 3.6 m */
   diningSet(g,-2.8,y,3.55);ceilLamp(g,-2.8,y,3.55);
   rug(g,-2.8,y,3.55,2.9,2.3,0x7d8a99);
   plantPot(g,-4.5,y,4.5,1.0);
-  /* kitchen: west side behind dining (swapped with bedroom), L counter west+north */
-  kitchen(g,-2.95,y,0.15,Math.PI/2);ceilLamp(g,-2.8,y,0.3);
-  /* elderly bedroom: north-east (swapped with kitchen) */
-  bed(g,3.35,y,-2.55,-Math.PI/2,0x7d9b76,1.6);
-  wardrobe(g,3.1,y,-4.62,0,2.6);
-  deskSet(g,1.7,y,-0.7,Math.PI);
-  rug(g,3.1,y,-2.55,2.6,3.2,0xc4b294);
-  ceilLamp(g,3.1,y,-2.6);
-  /* toilet behind the kitchen, beside the stair along the north wall */
-  bathSet(g,-2.7,y,-2.75,-Math.PI/2,true);
+  /* kitchen W: 4.4 x 3.0 m, enclosed (not open-plan); its only door
+     is in the south wall, opening to the dining room */
+  kitchen(g,-2.8,y,-0.1);ceilLamp(g,-2.8,y,0.3);
+  [-3.25,-2.35].forEach(function(dx){box(g,0.09,2.14,0.22,dx,y+1.07,1.4,MAT.woodDark);});
+  box(g,0.99,0.13,0.22,-2.8,y+2.2,1.4,MAT.woodDark);
+  var kDoor=grp(g,-3.25,y,1.4,0.55);                                  /* door leaf, ajar into the kitchen */
+  rbox(kDoor,0.88,2.05,0.05,0.44,1.03,0,MAT.wood);
+  box(kDoor,0.62,0.78,0.03,0.44,1.48,0.04,MAT.woodLight);
+  box(kDoor,0.62,0.78,0.03,0.44,0.58,0.04,MAT.woodLight);
+  sph(kDoor,0.045,0.78,1.05,0.08,M(0xd8b36a,0.3,0.85));
+  /* master / elderly bedroom NE: 4.4 x 5.2 m incl. ensuite 2.2 x 2.0 m (NW corner) */
+  bathCompact(g,1.7,y,-4.0,2.2,2.0);
+  bed(g,3.65,y,-2.35,-Math.PI/2,0x7d9b76,1.6);
+  wardrobe(g,3.9,y,-4.62,0,2.2);
+  deskSet(g,3.9,y,-0.25,Math.PI);
+  rug(g,3.2,y,-2.35,2.7,3.0,0xc4b294);
+  plantPot(g,1.05,y,-0.35,0.85);
+  ceilLamp(g,3.2,y,-2.4);
+  /* public toilet behind kitchen: 2.2 x 2.3 m; stair lobby beside it 2.2 x 2.3 m */
+  bathCompact(g,-3.9,y,-2.75,2.2,2.3);
+  rbox(g,1.15,0.45,0.42,-1.7,y+0.3,-1.95,MAT.woodLight);
+  plantPot(g,-1.0,y,-3.45,0.8);
   ceilLamp(g,-0.2,y,-2.6);
 })();
-/* ---- floor 2 furnishing ---- */
+/* ---- floor 2 furnishing: stair arrives in family hall NW ---- */
 (function furnish2(){
   var g=floorG[2],y=FY[2];
-  bed(g,-2.55,y,2.75,Math.PI/2,0xb0503c,1.9);
-  wardrobe(g,-0.05,y,3.6,-Math.PI/2,2.8);
-  rug(g,-2.5,y,2.75,3.4,3.2,0xb08a6a);
-  deskSet(g,-4.25,y,4.45,Math.PI);
-  ceilLamp(g,-2.5,y,2.6);
-  bathSet(g,-4.05,y,0.78,Math.PI/2,false);
-  bed(g,0.05,y,-3.5,0,0x5d7d9b,1.6);
-  wardrobe(g,1.15,y,-1.4,-Math.PI/2,2.2);deskSet(g,-0.55,y,-0.6,Math.PI);
-  rug(g,0.05,y,-2.2,2.4,2.8,0x93a5b5);ceilLamp(g,0,y,-2.6);
-  bed(g,3.35,y,-2.6,-Math.PI/2,0xd9a441,1.7);
-  wardrobe(g,3.2,y,-4.62,0,2.6);deskSet(g,2.05,y,-0.55,Math.PI);
-  rug(g,3.25,y,-2.6,2.7,3.2,0xc9b083);ceilLamp(g,3.25,y,-2.6);
-  sofa(g,3.35,y,3.7,Math.PI,0x8a6f5c,2.5);
-  bookshelf(g,4.72,y,1.55,-Math.PI/2);
-  deskSet(g,1.55,y,4.45,Math.PI);
-  rug(g,3.1,y,2.6,3.4,2.9,0x7d8a76);ceilLamp(g,2.9,y,2.6);
-  bathSet(g,-2.7,y,-2.75,-Math.PI/2,false);
-  plantPot(g,0.95,y,4.5,1.0);
+  /* family hall NW: 4.4 x 4.8 m, open stair along north wall */
+  sofa(g,-3.1,y,-2.15,0,0x8a6f5c,2.7);
+  tvUnit(g,-3.1,y,-0.55,Math.PI);
+  rbox(g,1.2,0.4,0.6,-3.1,y+0.28,-1.25,MAT.wood);
+  bookshelf(g,-4.72,y,-1.7,Math.PI/2);
+  plantPot(g,-1.05,y,-3.35,0.95);
+  rug(g,-3.2,y,-1.85,3.2,2.4,0x7d8a76);
+  ceilLamp(g,-2.8,y,-2.2);
+  /* master SW: 4.4 x 4.0 m + wardrobe strip 3.6 x 1.2 m + ensuite 2.2 x 2.0 m, balcony south */
+  bathCompact(g,-3.9,y,2.0,2.2,2.0);
+  wardrobe(g,-3.1,y,0.3,0,3.2);
+  bed(g,-1.75,y,3.55,-Math.PI/2,0xb0503c,1.9);
+  deskSet(g,-4.15,y,4.45,Math.PI);
+  rug(g,-2.7,y,3.55,3.0,2.6,0xb08a6a);
+  ceilLamp(g,-2.8,y,3.2);
+  /* public bath + laundry N-mid: 2.0 x 4.8 m (bath 2.0x2.6, laundry/vanity 2.0x2.2) */
+  bathCompact(g,0.4,y,-3.7,2.0,2.6);
+  rbox(g,0.62,0.85,0.6,-0.15,y+0.5,-1.85,M(0xe8eaec,0.45,0.25));
+  rbox(g,0.62,0.85,0.6,0.55,y+0.5,-1.85,M(0xdfe3e6,0.45,0.25));
+  cyl(g,0.24,0.24,0.06,-0.15,y+0.95,-1.85,MAT.black,18);
+  cyl(g,0.24,0.24,0.06,0.55,y+0.95,-1.85,MAT.black,18);
+  box(g,1.7,0.07,0.55,0.2,y+0.98,-0.62,M(0xe4ddcc,0.7));
+  /* bedroom NE: 3.6 x 4.8 m */
+  bed(g,3.2,y,-3.8,0,0x5d7d9b,1.6);
+  wardrobe(g,4.62,y,-1.25,-Math.PI/2,2.2);
+  deskSet(g,2.1,y,-0.7,Math.PI);
+  rug(g,3.2,y,-2.5,2.6,3.0,0x93a5b5);
+  ceilLamp(g,3.2,y,-2.6);
+  /* bedroom SE: 4.4 x 4.0 m + wardrobe strip 1.2 x 4.0 m */
+  wardrobe(g,0,y,3.0,-Math.PI/2,3.2);
+  bed(g,3.85,y,3.0,-Math.PI/2,0xd9a441,1.7);
+  deskSet(g,1.45,y,4.45,Math.PI);
+  rug(g,3.1,y,3.0,3.0,2.8,0xc9b083);
+  plantPot(g,4.55,y,1.55,0.9);
+  ceilLamp(g,2.9,y,3.0);
+  /* corridor 6.4 x 1.2 m */
+  ceilLamp(g,1.8,y,0.4);
+  plantPot(g,4.55,y,0.42,0.75);
 })();
 /* ---- floor 3 + terrace furnishing ---- */
 (function furnish3(){
   var g=floorG[3],y=FY[3];
-  bed(g,-2.85,y,-2.55,Math.PI/2,0x7a6ba8,1.8);
-  wardrobe(g,-2.3,y,-4.62,0,2.8);
-  deskSet(g,-0.55,y,-4.5,0);
-  rug(g,-2.3,y,-2.55,3.2,3.2,0xa79bc0);
-  ceilLamp(g,-2.2,y,-2.5);
-  sofa(g,3.55,y,-0.95,Math.PI,0x6b7f74,2.0);
-  bookshelf(g,4.72,y,-0.9,-Math.PI/2);
-  bathSet(g,3.55,y,-3.55,0,false);
+  /* landing W 2.2 x 5.0 m: stair arrives here, doors to bedroom + terrace */
+  bookshelf(g,-4.72,y,-2.7,Math.PI/2);
+  rbox(g,0.45,0.45,1.3,-4.55,y+0.3,-0.75,MAT.woodLight);
+  plantPot(g,-3.35,y,-0.55,0.9);
+  ceilLamp(g,-3.9,y,-2.5);
+  /* bedroom 5.0 x 5.0 m */
+  bed(g,-1.55,y,-2.55,Math.PI/2,0x7a6ba8,1.8);
+  wardrobe(g,0.9,y,-4.62,0,2.4);
+  deskSet(g,1.5,y,-0.6,Math.PI);
+  rug(g,-0.3,y,-2.55,3.4,3.2,0xa79bc0);
+  ceilLamp(g,-0.3,y,-2.5);
+  /* bath 2.8 x 2.6 m + sitting room 2.8 x 2.4 m */
+  bathCompact(g,3.6,y,-3.7,2.8,2.6);
+  sofa(g,4.35,y,-1.2,-Math.PI/2,0x6b7f74,1.9);
+  bookshelf(g,2.75,y,-0.38,Math.PI);
   /* terrace tea corner under pergola */
   cyl(g,0.62,0.62,0.08,-2.65,y+0.72,2.7,MAT.wood,24);
   cyl(g,0.07,0.09,0.7,-2.65,y+0.36,2.7,MAT.woodDark,10);
@@ -809,46 +931,80 @@ function bookshelf(parent,x,y,z,ry){
   });
 })();
 
-label('屋 10×10米',7.9,1.7,0,0.92);
+/* dimension lines along the four edges of the house (segment lengths in metres) */
+(function dimensions(){
+  var mat=new THREE.LineBasicMaterial({color:0xffbe6b,transparent:true,opacity:0.95});
+  function seg(x1,z1,x2,z2,text,lx,lz){
+    var dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),px=-dz/len*0.2,pz=dx/len*0.2,y=0.52;
+    var pts=[x1,y,z1,x2,y,z2,
+             x1-px,y,z1-pz,x1+px,y,z1+pz,
+             x2-px,y,z2-pz,x2+px,y,z2+pz];
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+    scene.add(new THREE.LineSegments(geo,mat));
+    label(text,lx,0.66,lz,0.5);
+  }
+  /* south + north edges: 4.4 + 1.2 + 4.4 = 10 */
+  [-6.0,6.0].forEach(function(z){
+    var lz=z+(z>0?0.62:-0.62);
+    seg(-5,z,-0.6,z,'4.4米',-2.8,lz);
+    seg(-0.6,z,0.6,z,'1.2米',0,lz);
+    seg(0.6,z,5,z,'4.4米',2.8,lz);
+  });
+  /* west edge: dining 3.6 + kitchen 3.0 + stair/toilet 3.4 = 10 */
+  seg(-6.0,5,-6.0,1.4,'3.6米',-6.65,3.2);
+  seg(-6.0,1.4,-6.0,-1.6,'3.0米',-6.65,-0.1);
+  seg(-6.0,-1.6,-6.0,-5,'3.4米',-6.65,-3.3);
+  /* east edge: living 4.8 + master 5.2 = 10 */
+  seg(6.0,5,6.0,0.2,'4.8米',6.65,2.6);
+  seg(6.0,0.2,6.0,-5,'5.2米',6.65,-2.4);
+})();
+label('屋 10×10米',8.3,1.9,-5.6,0.92);
 label('院 10×7米 = 70㎡',-3.5,2.35,12.9,1.0);
 /* ---------- rooms & camera tours ---------- */
 var ROOMS=[
- {grp:'全屋',name:'全景',size:'占地100㎡ · 约250㎡',floor:3,roof:true,view:'outside',
+ {grp:'全屋',name:'全景',size:'10.0×10.0米 · 占地100㎡',floor:3,roof:true,view:'outside',
   cam:(innerWidth<760?[23.5,18,41]:[17.5,11.5,27]),tgt:[0,innerWidth<760?4.1:3.6,2.2],
-  desc:'两层半，10米×10米正方形，大门向南。白墙、深灰瓦顶、木色门廊，乡下起屋耐看又实用。拖动可以转住睇。'},
+  desc:'两层半，10米×10米，大门向南。屋四边有分段尺寸线（4.4+1.2+4.4=10米），撳「尺寸平面图」睇每间房几米乘几米。楼梯上二楼先到家庭厅，一楼主人房有独立厕所。'},
  {grp:'全屋',name:'前院',size:'10×7米 = 70㎡',floor:3,roof:true,view:'outside',
   cam:[10.5,6.0,22.5],tgt:[-0.6,1.1,8.6],
   desc:'门前70方院：中间石板路入屋，左边草地大树同秋千、饮茶台，右边停车位，花圃围边。围墙大门两边有灯柱，夜晚返屋企好认路。'},
- {grp:'一楼 · 1间房',name:'客厅',size:'约 24㎡',floor:1,roof:false,view:'cut',
-  cam:[-4.6,6.4,13.5],tgt:[2.4,1.3,2.2],
-  desc:'客厅同餐厅调咗位，而家喺一楼东南边，落地大窗向南向院，采光最好。梳化对住东边电视墙，亲戚朋友嚟拜年坐得晒。'},
- {grp:'一楼 · 1间房',name:'餐厅 + 厨房',size:'约 28㎡',floor:1,roof:false,view:'cut',
-  cam:[5.5,12.5,13.0],tgt:[-2.8,1.0,0.8],
-  desc:'餐厅调去西南边，厨房调去西边餐厅后面（同房间调咗位），两边连通。有中岛同大雪柜，煮好餸行两步就上台，乡下摆酒加张圆台都够位。'},
- {grp:'一楼 · 1间房',name:'老人房（卧室1）',size:'约 20㎡',floor:1,roof:false,view:'cut',
-  cam:[-2.2,8.8,10.8],tgt:[3.2,1.1,-2.6],
-  desc:'房间调去一楼东北角（原本厨房个位），唔使行楼梯，适合老人家或者做客房。出房门过走廊就系厕所，夜晚起身方便。'},
- {grp:'一楼 · 1间房',name:'楼梯 + 厕所',size:'厨房后面',floor:1,roof:false,view:'cut',
-  cam:[6.0,14.5,10.0],tgt:[-2.6,1.0,-3.2],
-  desc:'楼梯同厕所放喺厨房后面（西北角）：楼梯沿北墙上二楼，厕所喺楼梯旁边有浴缸。中间走廊直达，唔使穿过厨房或者房间。'},
- {grp:'二楼 · 3间房',name:'主人房',size:'约 26㎡ + 阳台',floor:2,roof:false,view:'cut',
-  cam:[4.8,11.2,13.8],tgt:[-2.5,4.7,2.4],
-  desc:'二楼西南角主人房，向南出阳台望住个院。入面有独立厕所、大衣柜同梳妆台，朝早拉开窗帘就晒到太阳。'},
- {grp:'二楼 · 3间房',name:'次卧 2',size:'约 15㎡',floor:2,roof:false,view:'cut',
-  cam:[0.5,12.2,11.5],tgt:[0,4.6,-2.6],
-  desc:'二楼北边中间次卧，楼梯同厕所核心搬咗去西北角同下面对齐。1.6米床、衣柜同书台，细路仔房或者客房都得。'},
- {grp:'二楼 · 3间房',name:'次卧 3',size:'约 19㎡',floor:2,roof:false,view:'cut',
-  cam:[-1.5,12.4,12.0],tgt:[3.2,4.6,-2.6],
-  desc:'二楼东北角次卧，1.7米床、大衣柜同书台。厕所喺西北角楼梯旁边，冲凉行过走廊就到。'},
- {grp:'二楼 · 3间房',name:'家庭厅 / 书房',size:'约 21㎡',floor:2,roof:false,view:'cut',
-  cam:[-2.5,11.4,14.2],tgt:[2.9,4.7,2.4],
-  desc:'二楼东南角做家庭厅加书房：书架、书台、细梳化。细路做功课、大人睇书，都唔使同客厅争位。'},
- {grp:'三楼 · 半层',name:'三楼卧室',size:'约 24㎡',floor:3,roof:false,view:'cut',
-  cam:[4.6,14.6,12.5],tgt:[-2.4,7.9,-2.5],
-  desc:'三楼半层北边一间大房，楼梯上到西北角梯口入房，推门就出露台。旁边有厕所同细厅，年轻人住或者做主人房都舒服。'},
- {grp:'三楼 · 半层',name:'大露台',size:'约 50㎡',floor:3,roof:true,view:'outside',
+ {grp:'一楼',name:'客厅',size:'4.4×4.8米 · 21.1㎡',floor:1,roof:false,view:'cut',
+  cam:[-3.5,9.0,14.0],tgt:[2.8,1.0,2.6],
+  desc:'一楼东南边客厅 4.4米阔 × 4.8米深。电视放南面墙，梳化靠对面北墙，正对住电视；电视两边留窗，唔会遮住玻璃。西边同玄关开放连通。'},
+ {grp:'一楼',name:'饭厅',size:'4.4×3.6米 · 15.8㎡',floor:1,roof:false,view:'cut',
+  cam:[5.5,11.0,13.0],tgt:[-2.8,1.0,3.4],
+  desc:'一楼西南边饭厅 4.4 × 3.6米，南窗望院。北墙正中系厨房门，煮好餸推门就出到饭厅；摆六人台之余，乡下摆酒加张圆台都够位。'},
+ {grp:'一楼',name:'厨房',size:'4.4×3.0米 · 13.2㎡',floor:1,roof:false,view:'cut',
+  cam:[5.5,12.5,12.0],tgt:[-2.8,1.0,0.0],
+  desc:'厨房喺西边饭厅后面，4.4 × 3.0米，独立封闭，唔系开放式：四边实墙，只有一道门开向饭厅，油烟唔会走出嚟。L形灶台沿西墙同北墙，西墙有窗喺洗手盆上面，另有中岛同大雪柜。'},
+ {grp:'一楼',name:'一楼主人房',size:'4.4×5.2米 · 22.9㎡',floor:1,roof:false,view:'cut',
+  cam:[-2.5,9.5,10.5],tgt:[3.0,1.1,-2.7],
+  desc:'一楼东北角主人房（老人房）4.4 × 5.2米，唔使行楼梯。房入面西北角有独立厕所 2.2 × 2.0米（淋浴、坐厕、洗手台），夜晚起身唔使出房。房门开向中间走廊。'},
+ {grp:'一楼',name:'楼梯 + 公厕',size:'2.2×2.3米 · 公厕',floor:1,roof:false,view:'cut',
+  cam:[6.0,14.5,10.0],tgt:[-2.7,1.0,-3.1],
+  desc:'楼梯同公厕喺厨房后面（西北角 4.4 × 3.4米）：公厕 2.2 × 2.3米，旁边楼梯间 2.2 × 2.3米，楼梯沿北墙上楼。由玄关经走廊入楼梯间，唔使穿过厨房或者房间，上到二楼先系家庭厅。'},
+ {grp:'二楼',name:'家庭厅',size:'4.4×4.8米 · 21.1㎡',floor:2,roof:false,view:'cut',
+  cam:[4.5,12.8,11.5],tgt:[-2.7,4.6,-2.5],
+  desc:'二楼西北角家庭厅 4.4 × 4.8米——一楼楼梯上到嚟先到呢度，唔系入房间。梳化、电视、书架齐全；东南角出走廊去各间房，北边楼梯再上三楼楼梯口。'},
+ {grp:'二楼',name:'二楼主人房',size:'4.4×4.0米 + 阳台',floor:2,roof:false,view:'cut',
+  cam:[4.8,11.2,13.8],tgt:[-2.6,4.7,2.8],
+  desc:'二楼西南角主人房 4.4 × 4.0米，另有衣柜带 3.6 × 1.2米同独立厕所 2.2 × 2.0米。向南出阳台望住个院，房门开向中间走廊。'},
+ {grp:'二楼',name:'北边次卧',size:'3.6×4.8米 · 17.3㎡',floor:2,roof:false,view:'cut',
+  cam:[-1.0,12.6,11.5],tgt:[3.2,4.6,-2.6],
+  desc:'二楼东北角次卧 3.6米阔 × 4.8米深，1.6米床、衣柜同书台。房门向南开向走廊，隔篱就系公厕同洗衣区。'},
+ {grp:'二楼',name:'东南次卧',size:'4.4×4.0米 · 17.6㎡',floor:2,roof:false,view:'cut',
+  cam:[-3.0,11.6,14.0],tgt:[2.8,4.7,3.0],
+  desc:'二楼东南角次卧 4.4 × 4.0米，另有衣帽间带 1.2 × 4.0米。南窗采光好，房门向北开向走廊。'},
+ {grp:'二楼',name:'公厕 + 洗衣',size:'2.0×4.8米 · 9.6㎡',floor:2,roof:false,view:'cut',
+  cam:[5.5,13.5,10.5],tgt:[0.4,4.6,-2.8],
+  desc:'二楼北边中间公厕加洗衣区 2.0 × 4.8米：北边厕所 2.0 × 2.6米，南边洗衣同洗手台 2.0 × 2.2米，门口开向走廊，几间房共用方便。'},
+ {grp:'三楼 · 半层',name:'三楼卧室',size:'5.0×5.0米 · 25.0㎡',floor:3,roof:false,view:'cut',
+  cam:[5.0,14.8,12.0],tgt:[-0.4,7.9,-2.5],
+  desc:'三楼卧室 5.0 × 5.0米。楼梯上到西边楼梯口（2.2 × 5.0米）先入房，唔使穿过房间；东边有厕所 2.8 × 2.6米同小厅 2.8 × 2.4米，推门出露台。'},
+ {grp:'三楼 · 半层',name:'大露台',size:'10×5米 = 50㎡',floor:3,roof:true,view:'outside',
   cam:[13.5,13.0,20.5],tgt:[0,7.7,2.2],
-  desc:'三楼南边半层唔起房，做50方大露台：凉棚下饮茶、躺椅晒太阳、种花晾衫。瓦顶上面仲装咗太阳能板。'}
+  desc:'三楼南边半层唔起房，做 10 × 5米大露台：凉棚下饮茶、躺椅晒太阳、种花晾衫。瓦顶上面仲装咗太阳能板。'}
 ];
 var roomBtns=document.getElementById('roomBtns');
 var btnEls=[],lastGrp='';
@@ -897,6 +1053,132 @@ document.querySelectorAll('#viewSeg button').forEach(function(b){
   });
 });
 document.getElementById('resetBtn').addEventListener('click',function(){selectRoom(0,true);});
+
+/* ---------- dimension floor plans (SVG, metres) ---------- */
+var PLANS=[
+ {title:'一楼平面 · 10.0 × 10.0 米',
+  top:[[-5,-0.6],[-0.6,0.6],[0.6,5]],
+  left:[[-5,-1.6],[-1.6,1.4],[1.4,5]],
+  right:[[-5,0.2],[0.2,5]],
+  rooms:[
+   {n:'客厅',x:0.6,z:0.2,w:4.4,d:4.8,c:'#f2c894'},
+   {n:'一楼主人房',x:0.6,z:-5,w:4.4,d:5.2,c:'#bcd3e8',ly:1.15},
+   {n:'主人房厕所',x:0.6,z:-5,w:2.2,d:2.0,c:'#a8d8d0'},
+   {n:'饭厅',x:-5,z:1.4,w:4.4,d:3.6,c:'#f6d7a8'},
+   {n:'厨房',x:-5,z:-1.6,w:4.4,d:3.0,c:'#f6d7a8',ly:-0.45},
+   {n:'公厕',x:-5,z:-3.9,w:2.2,d:2.3,c:'#a8d8d0'},
+   {n:'楼梯间',x:-2.8,z:-3.9,w:2.2,d:2.3,c:'#e8ddc4'},
+   {n:'楼梯←上家庭厅',x:-5,z:-5,w:4.4,d:1.1,c:'#d9c7a7',one:1},
+   {n:'走廊 / 玄关',x:-0.6,z:-5,w:1.2,d:10,c:'#e3e0d8',vert:1}
+  ],
+  marks:[
+   {t:'sofa',x:1.3,z:0.2,w:3.0,d:0.85,label:'梳化（靠北墙）'},
+   {t:'tv',x:1.82,z:4.68,w:1.96,d:0.32,label:'电视（南墙）'},
+   {t:'door',hx:-3.25,hz:1.4,label:'厨房门→饭厅'}
+  ]},
+ {title:'二楼平面 · 楼梯上到先系家庭厅',
+  top:[[-5,-0.6],[-0.6,1.4],[1.4,5]],
+  left:[[-5,-0.2],[-0.2,1.0],[1.0,5]],
+  right:[[-5,-0.2],[-0.2,1.0],[1.0,5]],
+  rooms:[
+   {n:'家庭厅',x:-5,z:-5,w:4.4,d:4.8,c:'#f2c894',ly:0.62},
+   {n:'楼梯←上三楼',x:-5,z:-5,w:4.4,d:1.1,c:'#d9c7a7',one:1},
+   {n:'二楼主人房',x:-5,z:1.0,w:4.4,d:4.0,c:'#bcd3e8',ly:0.85},
+   {n:'主人房厕所',x:-5,z:1.0,w:2.2,d:2.0,c:'#a8d8d0'},
+   {n:'衣柜',x:-5,z:-0.2,w:3.6,d:1.2,c:'#d8cbe8',one:1},
+   {n:'走廊',x:-1.4,z:-0.2,w:6.4,d:1.2,c:'#e3e0d8',one:1},
+   {n:'公厕 + 洗衣',x:-0.6,z:-5,w:2.0,d:4.8,c:'#a8d8d0'},
+   {n:'北边次卧',x:1.4,z:-5,w:3.6,d:4.8,c:'#bcd3e8'},
+   {n:'东南次卧',x:0.6,z:1.0,w:4.4,d:4.0,c:'#bcd3e8'},
+   {n:'衣帽间',x:-0.6,z:1.0,w:1.2,d:4.0,c:'#d8cbe8',vert:1}
+  ]},
+ {title:'三楼平面 · 半层房 + 大露台',
+  top:[[-5,-2.8],[-2.8,2.2],[2.2,5]],
+  left:[[-5,0],[0,5]],
+  right:[[-5,0],[0,5]],
+  rooms:[
+   {n:'楼梯口',x:-5,z:-5,w:2.2,d:5.0,c:'#e8ddc4'},
+   {n:'三楼卧室',x:-2.8,z:-5,w:5.0,d:5.0,c:'#bcd3e8'},
+   {n:'厕所',x:2.2,z:-5,w:2.8,d:2.6,c:'#a8d8d0'},
+   {n:'小厅',x:2.2,z:-2.4,w:2.8,d:2.4,c:'#f2c894'},
+   {n:'大露台（南）',x:-5,z:0,w:10,d:5.0,c:'#b7d3a8'}
+  ]}
+];
+function planSVG(plan){
+  var S=50,OX=360,OY=320; /* px per metre, centre */
+  function X(m){return OX+m*S;} function Y(m){return OY+m*S;}
+  var out='<svg viewBox="0 0 720 650" role="img" aria-label="'+plan.title+'">';
+  out+='<text x="665" y="34" font-size="15" font-weight="bold" fill="#5a4a2f" text-anchor="middle">北 ↑</text>';
+  /* rooms */
+  plan.rooms.forEach(function(r){
+    out+='<rect x="'+X(r.x)+'" y="'+Y(r.z)+'" width="'+(r.w*S)+'" height="'+(r.d*S)+
+      '" fill="'+r.c+'" stroke="#6b5b3e" stroke-width="2"/>';
+    var cx=X(r.x+r.w/2),cy=Y(r.z+r.d/2)+(r.ly?r.ly*S:0);
+    var dims=r.w.toFixed(1)+'×'+r.d.toFixed(1)+'米 · '+(r.w*r.d).toFixed(1)+'㎡';
+    if(r.vert){
+      out+='<text x="'+cx+'" y="'+cy+'" font-size="13" fill="#33302a" text-anchor="middle" '+
+        'transform="rotate(-90 '+cx+' '+cy+')">'+r.n+' '+dims+'</text>';
+    }else if(r.one){
+      out+='<text x="'+cx+'" y="'+(cy+4)+'" font-size="13" fill="#33302a" text-anchor="middle">'+
+        r.n+' '+r.w.toFixed(1)+'×'+r.d.toFixed(1)+'米</text>';
+    }else{
+      var fs=r.w<2.4?13.5:16;
+      out+='<text x="'+cx+'" y="'+(cy-4)+'" font-size="'+fs+'" font-weight="bold" fill="#33302a" text-anchor="middle">'+r.n+'</text>';
+      out+='<text x="'+cx+'" y="'+(cy+17)+'" font-size="12.5" fill="#5a5344" text-anchor="middle">'+dims+'</text>';
+    }
+  });
+  /* furniture / door marks (floor 1: sofa, TV, kitchen door) */
+  (plan.marks||[]).forEach(function(m){
+    if(m.t==='door'){
+      var hx=X(m.hx),hy=Y(m.hz),r=0.9*S;
+      out+='<rect x="'+hx+'" y="'+(hy-3)+'" width="'+r+'" height="6" fill="#f6d7a8"/>';
+      out+='<path d="M '+(hx+r)+' '+hy+' A '+r+' '+r+' 0 0 0 '+hx+' '+(hy-r)+
+        '" fill="none" stroke="#8a6d3b" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+hx+'" y2="'+(hy-r)+'" stroke="#6b4a26" stroke-width="4"/>';
+      out+='<text x="'+X(m.hx+0.45)+'" y="'+(hy+22)+'" font-size="13" font-weight="bold" fill="#7a3b1e" text-anchor="middle">'+m.label+'</text>';
+    }else{
+      out+='<rect x="'+X(m.x)+'" y="'+Y(m.z)+'" width="'+(m.w*S)+'" height="'+(m.d*S)+
+        '" fill="'+(m.t==='tv'?'#33302a':'#7d9b8a')+'" stroke="#4a4232" stroke-width="1.6" rx="4"/>';
+      var ly=m.t==='tv'?Y(m.z)-8:Y(m.z+m.d)+18;
+      out+='<text x="'+X(m.x+m.w/2)+'" y="'+ly+'" font-size="13" font-weight="bold" fill="#5a3a1e" text-anchor="middle">'+m.label+'</text>';
+    }
+  });
+  /* outer wall */
+  out+='<rect x="'+X(-5)+'" y="'+Y(-5)+'" width="500" height="500" fill="none" stroke="#3d3423" stroke-width="4"/>';
+  function dimH(segs,y,labelY){
+    segs.forEach(function(sg){
+      out+='<line x1="'+X(sg[0])+'" y1="'+y+'" x2="'+X(sg[1])+'" y2="'+y+'" stroke="#8a6d3b" stroke-width="1.6"/>';
+      [sg[0],sg[1]].forEach(function(m){
+        out+='<line x1="'+X(m)+'" y1="'+(y-6)+'" x2="'+X(m)+'" y2="'+(y+6)+'" stroke="#8a6d3b" stroke-width="1.6"/>';});
+      out+='<text x="'+X((sg[0]+sg[1])/2)+'" y="'+labelY+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle">'+
+        (sg[1]-sg[0]).toFixed(1)+'米</text>';
+    });
+  }
+  function dimV(segs,x,labelX){
+    segs.forEach(function(sg){
+      out+='<line x1="'+x+'" y1="'+Y(sg[0])+'" x2="'+x+'" y2="'+Y(sg[1])+'" stroke="#8a6d3b" stroke-width="1.6"/>';
+      [sg[0],sg[1]].forEach(function(m){
+        out+='<line x1="'+(x-6)+'" y1="'+Y(m)+'" x2="'+(x+6)+'" y2="'+Y(m)+'" stroke="#8a6d3b" stroke-width="1.6"/>';});
+      var cy=Y((sg[0]+sg[1])/2);
+      out+='<text x="'+labelX+'" y="'+cy+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle" '+
+        'transform="rotate(-90 '+labelX+' '+cy+')">'+(sg[1]-sg[0]).toFixed(1)+'米</text>';
+    });
+  }
+  dimH(plan.top,52,38);
+  dimV(plan.left,82,62);
+  dimV(plan.right,638,660);
+  out+='<text x="360" y="606" font-size="15" font-weight="bold" fill="#7a5c22" text-anchor="middle">总长 10.0米 · 南 ↓</text>';
+  out+='</svg>';
+  return out;
+}
+document.getElementById('planBody').innerHTML=PLANS.map(function(plan){
+  return '<div class="planFloor"><h3>'+plan.title+'</h3>'+planSVG(plan)+'</div>';
+}).join('');
+var planOverlay=document.getElementById('planOverlay');
+document.getElementById('planBtn').addEventListener('click',function(){planOverlay.classList.add('open');});
+document.getElementById('planClose').addEventListener('click',function(){planOverlay.classList.remove('open');});
+planOverlay.addEventListener('click',function(e){if(e.target===planOverlay)planOverlay.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')planOverlay.classList.remove('open');});
 
 /* ---------- day / dusk ---------- */
 var lightBase=roomLights.map(function(l){return l.intensity;});
