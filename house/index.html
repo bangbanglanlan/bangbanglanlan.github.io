@@ -107,7 +107,7 @@
 <header class="panel" id="title">
   <div id="compass">南<small>▼ 门向</small></div>
   <h1>乡下别墅 <span class="amber">· 两层半</span></h1>
-  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。客厅系全屋最大间房，26.9㎡；厨房缩细到7.2㎡，空间留俾公厕同楼梯。撳「尺寸平面图」睇每间房几米乘几米。</p>
+  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。一楼客厅26.9㎡最大；二楼两间次卧全部搬去北边，南边东南做客厅，南墙推拉门直通阳台，无窄巷。撳「尺寸平面图」睇每间房几米乘几米。</p>
   <div class="specs">
     <span>占地 100㎡</span><span>建筑约 250㎡</span><span>5 间房</span><span>前院 70㎡</span><span>门向南</span>
   </div>
@@ -146,7 +146,7 @@
       <button id="planClose">关闭</button>
     </div>
     <div id="planBody"></div>
-    <p class="planNote">比例：一楼客厅 4.8×5.6米=26.9㎡系全屋最大，饭厅12.8㎡同客厅连通无墙；一楼主人房21.1㎡（连独立厕所）细过客厅；厨房缩到3.0×2.4米=7.2㎡，腾出空间俾公厕5.3㎡同楼梯前厅。行法：大门入连通大厅 → 走廊 → 双跑楼梯（宽1.0米、踏步260、踢面165）上二楼先到家庭厅（无走廊，约26.0㎡），各间房门直接开向家庭厅；再上三楼楼梯口/书房，唔使穿过任何房间。厨房独立封闭，门开向饭厅；客厅电视靠南墙、梳化靠北墙。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
+    <p class="planNote">比例：一楼客厅 4.8×5.6米=26.9㎡系全屋最大，饭厅12.8㎡同客厅连通无墙；一楼主人房21.1㎡（连独立厕所）细过客厅；厨房缩到3.0×2.4米=7.2㎡，腾出空间俾公厕5.3㎡同楼梯前厅。二楼重排：南边次卧搬去北边，两间次卧全部喺北边（北中A约12.2㎡、东北B 2.6×5.8米=15.1㎡），南边东南改做客厅 5.0×4.2米=21.0㎡，南墙3.4米推拉门直通阳台；家庭厅同客厅连成一片开放空间约35.0㎡，无1.2米窄巷，最窄处1.7米，楼梯上到家庭厅再直入客厅出阳台，唔使入主人房。主人房留西南 5.0×4.2米=21.0㎡（连厕所），阳台西段俾主人房、东段俾客厅，中间有分隔栏。行法：大门入连通大厅 → 走廊 → 双跑楼梯（宽1.0米、踏步260、踢面165）上二楼家庭厅；再上三楼楼梯口/书房，唔使穿过任何房间。厨房独立封闭，门开向饭厅；客厅电视靠南墙、梳化靠北墙。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
   </div>
 </div>
 <div id="hint">拖动旋转 · 双指/滚轮缩放 · 点右边房间飞入去睇</div>
@@ -208,7 +208,7 @@ function roomLight(x,y,z,inten){
   var l=new THREE.PointLight(0xffc98a,inten||14,11,1.8);
   l.position.set(x,y,z);scene.add(l);roomLights.push(l);return l;
 }
-roomLight(-1.5,2.9,1.2,22);roomLight(0,6.2,0.4,22);
+roomLight(-1.5,2.9,1.2,22);roomLight(0,6.2,0.4,22);roomLight(2.5,6.2,2.9,20);roomLight(-2.5,6.2,2.9,16);
 roomLight(-1.5,9.3,-1.6,16);roomLight(0,2.6,9.2,12); /* yard lantern glow */
 
 /* ---------- canvas textures ---------- */
@@ -499,14 +499,26 @@ for(var fl=1;fl<=2;fl++){
   [[-5.13,-5.13],[5.13,-5.13],[-5.13,5.13],[5.13,5.13]].forEach(function(c){
     box(g,0.42,FH,0.42,c[0],y+FH/2,c[1],MAT.stone);
   });
-  /* side + north windows */
-  windowUnit(g,-5.28,y+1.85,-2.6,1.7,1.5,-Math.PI/2);
-  windowUnit(g,-5.28,y+1.85,2.6,1.9,1.6,-Math.PI/2);
-  windowUnit(g,5.28,y+1.85,-2.6,1.7,1.5,Math.PI/2);
-  windowUnit(g,5.28,y+1.85,2.6,1.9,1.6,Math.PI/2);
-  windowUnit(g,-3,y+1.9,-5.28,1.8,1.4,Math.PI);
-  windowUnit(g,3.1,y+1.9,-5.28,1.8,1.4,Math.PI);
-  windowUnit(g,0,y+2.15,-5.28,1.0,0.9,Math.PI);
+  /* side + north windows, placed per floor so no window lands in a bathroom wall run */
+  if(fl===1){
+    windowUnit(g,-5.28,y+1.85,-2.6,1.7,1.5,-Math.PI/2);
+    windowUnit(g,-5.28,y+1.85,2.6,1.9,1.6,-Math.PI/2);
+    windowUnit(g,5.28,y+1.85,-2.6,1.7,1.5,Math.PI/2);
+    windowUnit(g,5.28,y+1.85,2.6,1.9,1.6,Math.PI/2);
+    windowUnit(g,-3,y+1.9,-5.28,1.8,1.4,Math.PI);
+    windowUnit(g,3.1,y+1.9,-5.28,1.8,1.4,Math.PI);
+    windowUnit(g,0,y+2.15,-5.28,1.0,0.9,Math.PI);
+  }else{
+    /* F2: bath west, master west-south, bed B east-north, living east-south,
+       stair + both north bedrooms on the north wall */
+    windowUnit(g,-5.28,y+1.95,-1.4,1.5,1.2,-Math.PI/2);
+    windowUnit(g,-5.28,y+1.85,3.9,1.9,1.6,-Math.PI/2);
+    windowUnit(g,5.28,y+1.85,-2.6,1.7,1.5,Math.PI/2);
+    windowUnit(g,5.28,y+1.85,2.9,1.9,1.6,Math.PI/2);
+    windowUnit(g,-3.3,y+1.9,-5.28,1.5,1.3,Math.PI);
+    windowUnit(g,1.1,y+1.9,-5.28,1.8,1.4,Math.PI);
+    windowUnit(g,3.7,y+1.9,-5.28,1.8,1.4,Math.PI);
+  }
 }
 /* south facade floor 1: dining window west, centre door, living TV wall east
    with a window each side of the TV so the screen is not in front of glass */
@@ -530,20 +542,29 @@ windowUnit(floorG[1],-5.28,FY[1]+1.95,0.6,1.6,1.3,-Math.PI/2);
   });
   var plaque=box(g,1.15,0.42,0.07,1.62,y+2.45,5.32,MAT.woodDark);
 })();
-/* south facade floor 2: master sliding door to balcony + study window */
-windowUnit(southG[2],-2.6,FY[2]+1.62,5.28,3.1,2.55,0);
-windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
-/* balcony (floor 2, south-west) */
+/* south facade floor 2: TWO sliding doors to the balcony --
+   master west, and the family living room east, so the living room
+   opens straight onto the balcony without going through a bedroom */
+windowUnit(southG[2],-2.7,FY[2]+1.62,5.28,2.4,2.55,0);
+windowUnit(southG[2],2.7,FY[2]+1.62,5.28,3.4,2.55,0);
+/* balcony (floor 2, full south front; divider at x=0 between
+   the master section west and the living-room section east) */
 (function balcony(){
   var g=floorG[2],y=FY[2];
-  box(g,5.9,0.26,1.85,-2.2,y-0.13,6.1,MAT.trim);
-  box(g,5.7,0.07,1.7,-2.2,y+0.03,6.1,MAT.stone);
-  railing(g,-5.05,6.95,0.65,6.95,y);
+  box(g,10.3,0.26,1.85,0,y-0.13,6.1,MAT.trim);
+  box(g,10.1,0.07,1.7,0,y+0.03,6.1,MAT.stone);
+  railing(g,-5.05,6.95,5.05,6.95,y);
   railing(g,-5.05,5.25,-5.05,6.95,y);
-  railing(g,0.65,5.25,0.65,6.95,y);
+  railing(g,5.05,5.25,5.05,6.95,y);
+  railing(g,0,5.25,0,6.95,y);                                       /* divider */
   cyl(g,0.32,0.4,0.5,-4.5,y+0.25,6.5,M(0xa85f43,0.9),14);
   sph(g,0.52,-4.5,y+0.95,6.5,MAT.leaf2,0.9);
-  rbox(g,0.62,0.5,0.6,-0.2,y+0.32,6.45,M(0x7d9b76,0.9));
+  rbox(g,0.62,0.5,0.6,-0.55,y+0.32,6.45,M(0x7d9b76,0.9));
+  rbox(g,0.62,0.5,0.6,0.75,y+0.32,6.45,M(0x8a6f5c,0.9));             /* living-side chair */
+  rbox(g,0.62,0.5,0.6,1.75,y+0.32,6.45,M(0x8a6f5c,0.9));
+  cyl(g,0.34,0.34,0.07,1.25,y+0.58,6.45,MAT.wood,18);
+  cyl(g,0.32,0.4,0.5,4.5,y+0.25,6.5,M(0xa85f43,0.9),14);
+  sph(g,0.52,4.5,y+0.95,6.5,MAT.leaf2,0.9);
 })();
 
 /* floor 3: half floor on north side, terrace on south side */
@@ -625,26 +646,35 @@ windowUnit(southG[2],2.85,FY[2]+1.85,5.28,3.0,1.9,0);
   wallSeg(floorG[1],-1.0,-2.45,0.9,false,y1,3.05);                   /* lobby east, door gap z -2.0..-1.2 */
   wallSeg(floorG[1],-1.0,-0.9,0.6,false,y1,3.05);
   uStairs(floorG[1],y1);
-  /* ---- F2: NO corridor. Family hall = south of stair well + entry
-     strip east of the well + whole middle strip, about 26.0 sqm.
-     master SW 4.4x4.0 + ensuite 2.2x2.0 | bath/laundry N-mid 2.0x4.8
-     bed NE 3.6x4.8 | bed SE 4.4x4.0 + wardrobe 1.2x4.0 ---- */
-  wallSeg(floorG[2],-0.6,-2.6,4.8,false,y2,3.05);                    /* hall east | bath/laundry west */
-  wallSeg(floorG[2],2.1,-0.2,3.8,true,y2,3.05);                      /* laundry door gap x -0.6..0.2, bed NE door gap x 4.0..4.8 */
-  wallSeg(floorG[2],4.9,-0.2,0.2,true,y2,3.05);
-  wallSeg(floorG[2],1.4,-2.6,4.8,false,y2,3.05);                     /* bath | bed NE */
-  wallSeg(floorG[2],0.8,-2.4,1.2,true,y2,3.05);                      /* bath | laundry, toilet door gap x -0.6..0.2 */
-  wallSeg(floorG[2],-3.9,1.0,2.2,true,y2,3.05);                      /* ensuite north solid */
-  wallSeg(floorG[2],-2.1,1.0,1.4,true,y2,3.05);                      /* master north, door gap x -1.4..-0.6 to hall */
-  wallSeg(floorG[2],0.2,1.0,1.6,true,y2,3.05);                       /* hall strip south | wardrobe, bed SE door gap x 1.0..1.8 */
-  wallSeg(floorG[2],3.4,1.0,3.2,true,y2,3.05);
-  wallSeg(floorG[2],-2.8,2.0,2.0,false,y2,3.05);                     /* master ensuite east */
-  wallSeg(floorG[2],-4.3,3.0,1.4,true,y2,3.05);                      /* master ensuite south, door gap x -3.6..-2.8 */
-  wallSeg(floorG[2],-0.6,3.0,4.0,false,y2,3.05);                     /* master east | SE wardrobe strip */
-  wallSeg(floorG[2],0.6,1.6,1.2,false,y2,3.05);                      /* wardrobe | bed SE, opening z 2.2..3.8 */
-  wallSeg(floorG[2],0.6,4.4,1.2,false,y2,3.05);
+  /* ---- F2 REDONE: south secondary moved NORTH, living room SE
+     straight out to the balcony, NO narrow alley.
+     Both secondaries are on the north side: A north-middle
+     2.6x4.1 + wardrobe lobe by the stair (about 12.2 sqm),
+     B north-east 2.6x5.8=15.1. Master stays SW 5.0x4.2=21.0
+     incl. ensuite 2.2x2.0. Bath/laundry west 2.6x3.7=9.6.
+     The rest is ONE open hall+living space (about 35.0 sqm):
+     stair landing -> family hall (2.2m wide) -> central hall
+     (1.7m at its narrowest, open south over a 2.4m opening) ->
+     living room SE 5.0x4.2=21.0 with a 3.4m sliding door in
+     the south wall straight onto the balcony. No 1.2m strip,
+     and nobody crosses a bedroom to reach the balcony. ---- */
+  wallSeg(floorG[2],-3.7,-2.9,2.6,true,y2,3.05);                    /* bath north | stair well */
+  wallSeg(floorG[2],-2.4,-2.35,1.1,false,y2,3.05);                  /* bath east, door gap z -1.8..-1.0 */
+  wallSeg(floorG[2],-2.4,-0.1,1.8,false,y2,3.05);
+  wallSeg(floorG[2],-1.61,-4.45,1.1,false,y2,3.05);                 /* bed A wardrobe lobe west | stair well */
+  wallSeg(floorG[2],-0.905,-3.9,1.41,true,y2,3.05);                 /* lobe south | stair landing */
+  wallSeg(floorG[2],-0.2,-2.4,3.0,false,y2,3.05);                   /* bed A west | landing + hall */
+  wallSeg(floorG[2],0.0,-0.9,0.4,true,y2,3.05);                     /* bed A south, door gap x 0.2..1.0 */
+  wallSeg(floorG[2],1.7,-0.9,1.4,true,y2,3.05);
+  wallSeg(floorG[2],2.4,-2.6,4.8,false,y2,3.05);                    /* bed A | bed B, then hall | bed B door gap z -0.2..0.6 */
+  wallSeg(floorG[2],2.4,0.7,0.2,false,y2,3.05);
+  wallSeg(floorG[2],3.7,0.8,2.6,true,y2,3.05);                      /* bed B south | living room */
+  wallSeg(floorG[2],-2.9,0.8,4.2,true,y2,3.05);                     /* bath+master north | hall, master door gap x -0.8..0 */
+  wallSeg(floorG[2],0,2.9,4.2,false,y2,3.05);                        /* master east | living room */
+  wallSeg(floorG[2],-2.8,1.8,2.0,false,y2,3.05);                     /* master ensuite east */
+  wallSeg(floorG[2],-4.3,2.8,1.4,true,y2,3.05);                     /* ensuite south, door gap x -3.6..-2.8 */
   uStairs(floorG[2],y2);
-  railing(floorG[2],-4.95,-2.9,-1.95,-2.9,y2);                       /* guard along stair well */
+  railing(floorG[2],-2.4,-2.9,-1.61,-2.9,y2);                       /* guard where hall meets stair well */
   /* ---- F3: landing/study W+S of well | L bedroom about 17.1 sqm
      + dressing niche | bath 2.8x2.6 + sitting 2.8x2.4 | terrace S ---- */
   wallSeg(floorG[3],-1.6,-2.15,1.5,false,y3,2.85);                   /* study | bedroom, door gap z -1.4..-0.6 */
@@ -875,53 +905,56 @@ function bookshelf(parent,x,y,z,ry){
   plantPot(g,-1.35,y,-0.95,0.8);
   ceilLamp(g,-1.85,y,-1.75);ceilLamp(g,-0.4,y,-1.8);
 })();
-/* ---- floor 2 furnishing: stair arrives in family hall NW ---- */
+/* ---- floor 2 furnishing: secondaries north, living SE to balcony ---- */
 (function furnish2(){
   var g=floorG[2],y=FY[2];
-  /* family hall, no corridor: south of the stair well plus the entry
-     strip and the whole middle strip, about 26.0 sqm in all.
-     Sofa faces east to the TV on the bath wall. */
-  sofa(g,-3.35,y,-1.5,Math.PI/2,0x8a6f5c,2.4);
-  tvUnit(g,-0.92,y,-1.5,-Math.PI/2);
-  rbox(g,0.6,0.4,1.2,-2.1,y+0.28,-1.5,MAT.wood);
-  bookshelf(g,-4.72,y,-1.5,Math.PI/2);
-  plantPot(g,-1.05,y,-0.45,0.9);
-  rug(g,-2.75,y,-1.5,3.0,2.8,0x7d8a76);
-  rug(g,-0.2,y,0.4,8.8,0.92,0x9a7a5c);
-  ceilLamp(g,-2.8,y,-1.6);
-  ceilLamp(g,-3.4,y,0.4);
-  /* master SW: 4.4 x 4.0 m + ensuite 2.2 x 2.0 m, balcony south;
-     wardrobe now inside the room, clear of the door swing */
-  bathCompact(g,-3.9,y,2.0,2.2,2.0);
-  wardrobe(g,-2.1,y,1.34,0,1.35);
-  bed(g,-1.65,y,3.35,-Math.PI/2,0xb0503c,1.9);
-  deskSet(g,-4.58,y,3.85,Math.PI/2);
-  rug(g,-2.7,y,3.35,3.0,2.6,0xb08a6a);
-  ceilLamp(g,-2.8,y,3.2);
-  /* public bath + laundry N-mid: 2.0 x 4.8 m (bath 2.0x2.6, laundry/vanity 2.0x2.2) */
-  bathCompact(g,0.4,y,-3.7,2.0,2.6);
-  rbox(g,0.62,0.85,0.6,-0.15,y+0.5,-1.85,M(0xe8eaec,0.45,0.25));
-  rbox(g,0.62,0.85,0.6,0.55,y+0.5,-1.85,M(0xdfe3e6,0.45,0.25));
-  cyl(g,0.24,0.24,0.06,-0.15,y+0.95,-1.85,MAT.black,18);
-  cyl(g,0.24,0.24,0.06,0.55,y+0.95,-1.85,MAT.black,18);
-  box(g,1.15,0.07,0.55,0.78,y+0.98,-0.62,M(0xe4ddcc,0.7));           /* vanity counter, clear of the door swing */
-  /* bedroom NE: 3.6 x 4.8 m */
-  bed(g,3.2,y,-3.8,0,0x5d7d9b,1.6);
-  wardrobe(g,1.75,y,-2.7,Math.PI/2,2.2);                             /* west wall, clear of the door swing */
-  deskSet(g,2.1,y,-0.7,Math.PI);
-  rug(g,3.2,y,-2.5,2.6,3.0,0x93a5b5);
-  ceilLamp(g,3.2,y,-2.6);
-  /* bedroom SE: 4.4 x 4.0 m + wardrobe strip 1.2 x 4.0 m */
-  wardrobe(g,0,y,3.0,-Math.PI/2,3.2);
-  bed(g,3.85,y,3.0,-Math.PI/2,0xd9a441,1.7);
-  deskSet(g,1.45,y,4.45,Math.PI);
-  rug(g,3.1,y,3.0,3.0,2.8,0xc9b083);
-  plantPot(g,4.55,y,1.55,0.9);
-  ceilLamp(g,2.9,y,3.0);
-  /* east end of the hall strip */
-  ceilLamp(g,1.8,y,0.4);
-  ceilLamp(g,4.0,y,0.4);
-  plantPot(g,4.55,y,0.42,0.75);
+  /* open family hall: stair landing south into a 2.2m-wide hall,
+     then the central hall (1.7m narrowest) open to the living room.
+     Kept clear of furniture so the route to the balcony reads wide. */
+  rug(g,0,y,-0.05,4.2,1.45,0x9a7a5c);
+  plantPot(g,-2.0,y,-2.5,0.85);
+  rbox(g,0.42,0.45,1.5,-2.12,y+0.3,0.05,MAT.woodLight);              /* bench by bath wall */
+  ceilLamp(g,-1.3,y,-1.9);
+  ceilLamp(g,0.4,y,-0.05);
+  /* living room SE: 5.0 x 4.2 m = 21.0 sqm, 3.4m sliding door in
+     the south wall straight onto the balcony (east section).
+     Sofa west facing the TV on the east wall, clear of the door. */
+  rug(g,2.7,y,2.9,3.6,3.1,0x7d8a76);
+  sofa(g,0.85,y,2.9,Math.PI/2,0x6b7f74,2.7);
+  tvUnit(g,4.72,y,2.9,-Math.PI/2);
+  rbox(g,0.62,0.4,1.25,2.35,y+0.28,2.9,MAT.wood);
+  sofa(g,3.85,y,1.5,0,0x8a6f5c,1.1);
+  plantPot(g,0.45,y,1.25,0.85);
+  plantPot(g,4.55,y,4.55,0.95);
+  ceilLamp(g,2.5,y,2.9);
+  /* master SW: 5.0 x 4.2 m = 21.0 sqm incl. ensuite 2.2 x 2.0 m,
+     own sliding door to the west section of the balcony */
+  bathCompact(g,-3.9,y,1.8,2.2,2.0);
+  wardrobe(g,-1.7,y,1.14,0,1.9);
+  bed(g,-1.9,y,3.55,-Math.PI/2,0xb0503c,1.9);
+  plantPot(g,-0.5,y,4.55,0.85);
+  rug(g,-2.3,y,3.55,3.1,2.7,0xb08a6a);
+  plantPot(g,-4.55,y,4.55,0.9);
+  ceilLamp(g,-2.5,y,3.1);
+  /* secondary A north-middle (the one moved from the south):
+     2.6 x 4.1 m + wardrobe lobe by the stair, about 12.2 sqm */
+  wardrobe(g,-0.9,y,-4.65,0,1.3);
+  bed(g,1.1,y,-3.75,0,0x5d7d9b,1.5);
+  deskSet(g,2.0,y,-1.9,-Math.PI/2);
+  rug(g,1.1,y,-2.2,2.1,2.4,0x93a5b5);
+  ceilLamp(g,1.1,y,-2.9);
+  /* secondary B north-east: 2.6 x 5.8 m = 15.1 sqm */
+  bed(g,3.7,y,-3.85,0,0xd9a441,1.6);
+  wardrobe(g,2.75,y,-1.6,Math.PI/2,2.2);
+  deskSet(g,3.95,y,0.32,Math.PI);
+  rug(g,3.7,y,-2.1,2.1,2.8,0xc9b083);
+  ceilLamp(g,3.7,y,-2.1);
+  /* public bath + laundry west: 2.6 x 3.7 m = 9.6 sqm,
+     door east into the family hall */
+  bathCompact(g,-3.7,y,-1.05,2.6,3.7);
+  rbox(g,0.62,0.85,0.6,-4.55,y+0.5,0.35,M(0xe8eaec,0.45,0.25));      /* washer */
+  cyl(g,0.24,0.24,0.06,-4.55,y+0.95,0.35,MAT.black,18);
+  ceilLamp(g,-3.7,y,-1.05);
 })();
 /* ---- floor 3 + terrace furnishing ---- */
 (function furnish3(){
@@ -982,14 +1015,13 @@ var DOORS={
   {hx:-1.0,hz:-2.0,dx:0, dz:1,w:0.8,ox:-1,oz:0, label:'楼梯间门',lx:-1.82,lz:-1.32}
  ],
  2:[
-  {hx:-0.6,hz:1.0, dx:-1,dz:0,w:0.8,ox:0,oz:1, label:'主人房门',  lx:-1.0,lz:0.6},
-  {hx:-2.8,hz:3.0, dx:-1,dz:0,w:0.8,ox:0,oz:1, label:'厕所门',    lx:-4.35,lz:3.45},
-  {hx:-0.6,hz:-0.2,dx:1, dz:0,w:0.8,ox:0,oz:-1,label:'公厕门',    lx:-0.2,lz:0.4},
-  {hx:-0.6,hz:-2.4,dx:1, dz:0,w:0.8,ox:0,oz:-1,label:'厕所门',    lx:-0.25,lz:-1.82},
-  {hx:4.8, hz:-0.2,dx:-1,dz:0,w:0.8,ox:0,oz:-1,label:'北次卧门',  lx:4.4, lz:0.4},
-  {hx:1.0, hz:1.0, dx:1, dz:0,w:0.8,ox:0,oz:1, label:'东南次卧门',lx:2.4, lz:1.38},
-  {kind:'open',hx:0.6,hz:2.2,dx:0,dz:1,w:1.6,label:'衣帽间开口',lx:1.5, lz:3.02,lintel:0},
-  {kind:'slide',hx:-4.15,hz:5,dx:1,dz:0,w:3.1,label:'阳台门',    lx:-2.6,lz:4.66}
+  {hx:-0.8,hz:0.8, dx:1, dz:0,w:0.8,ox:0,oz:1, label:'主人房门',    lx:-0.4,lz:0.32},
+  {hx:-2.8,hz:2.8, dx:-1,dz:0,w:0.8,ox:0,oz:-1,label:'厕所门',      lx:-3.9,lz:3.3},
+  {hx:0.2, hz:-0.9,dx:1, dz:0,w:0.8,ox:0,oz:-1,label:'北次卧A门',   lx:0.6,lz:-0.42},
+  {hx:2.4, hz:-0.2,dx:0, dz:1,w:0.8,ox:1,oz:0, label:'北次卧B门',   lx:1.82,lz:0.2},
+  {hx:-2.4,hz:-1.8,dx:0, dz:1,w:0.8,ox:-1,oz:0,label:'公厕门',      lx:-1.82,lz:-1.4},
+  {kind:'slide',hx:-3.9,hz:5,dx:1,dz:0,w:2.4,label:'主人房阳台门',lx:-2.7,lz:4.6},
+  {kind:'slide',hx:1.0, hz:5,dx:1,dz:0,w:3.4,label:'客厅阳台门',  lx:2.7, lz:4.6}
  ],
  3:[
   {hx:-1.6, hz:-1.4,dx:0,dz:1, w:0.8,ox:1,oz:0, label:'卧室门',lx:-2.38,lz:-0.92},
@@ -1039,7 +1071,7 @@ var DOORS={
     });
   }
   /* handles on the floor-2 balcony sliding door */
-  [-2.72,-2.48].forEach(function(x){box(southG[2],0.05,0.85,0.06,x,FY[2]+1.35,5.48,MAT.black);});
+  [-2.82,-2.58,2.58,2.82].forEach(function(x){box(southG[2],0.05,0.85,0.06,x,FY[2]+1.35,5.48,MAT.black);});
 })();
 
 /* dimension lines along the four edges of the house (segment lengths in metres) */
@@ -1077,7 +1109,7 @@ label('院 10×7米 = 70㎡',-3.5,2.35,12.9,1.0);
 var ROOMS=[
  {grp:'全屋',name:'全景',size:'10.0×10.0米 · 占地100㎡',floor:3,roof:true,view:'outside',
   cam:(innerWidth<760?[23.5,18,41]:[17.5,11.5,27]),tgt:[0,innerWidth<760?4.1:3.6,2.2],
-  desc:'两层半，10米×10米，大门向南。屋四边有分段尺寸线（4.0+1.2+4.8=10米）。今次按专业比例重排：客厅26.9㎡最大，一楼房21.1㎡，厨房缩到7.2㎡，空间留俾公厕同双跑楼梯；上二楼先到家庭厅，唔使穿过房间。'},
+  desc:'两层半，10米×10米，大门向南。屋四边有分段尺寸线（4.0+1.2+4.8=10米）。今次按专业比例重排：客厅26.9㎡最大，一楼房21.1㎡，厨房缩到7.2㎡，空间留俾公厕同双跑楼梯；二楼两间次卧全去北边，东南客厅直通阳台，无窄巷，唔使穿过房间。'},
  {grp:'全屋',name:'前院',size:'10×7米 = 70㎡',floor:3,roof:true,view:'outside',
   cam:[10.5,6.0,22.5],tgt:[-0.6,1.1,8.6],
   desc:'门前70方院：中间石板路入屋，左边草地大树同秋千、饮茶台，右边停车位，花圃围边。围墙大门两边有灯柱，夜晚返屋企好认路。'},
@@ -1096,21 +1128,24 @@ var ROOMS=[
  {grp:'一楼',name:'楼梯 + 公厕',size:'公厕2.3×2.3米 · 5.3㎡',floor:1,roof:false,view:'cut',
   cam:[6.0,14.5,10.0],tgt:[-2.9,1.0,-2.6],
   desc:'厨房缩细之后，西北角空间大咗：公厕 2.3 × 2.3米 = 5.3㎡，有淋浴同扶手，老人家用都安全；旁边楼梯前厅1.7×2.3米。楼梯改做双跑标准梯：宽1.0米、踏步260毫米、踢面165毫米，唔再系斜到企唔稳嗰种，上到二楼先系家庭厅。'},
- {grp:'二楼',name:'家庭厅',size:'约26.0㎡ · 无走廊',floor:2,roof:false,view:'cut',
-  cam:[5.5,13.5,13.0],tgt:[-1.4,4.6,-1.2],
-  desc:'二楼唔做走廊：家庭厅喺楼梯间南边连通成个中部，约26.0㎡，楼梯上到嚟先到呢度，楼梯井边有栏杆。主人房、两间次卧同公厕嘅门全部直接开向家庭厅，唔浪费地方。'},
- {grp:'二楼',name:'二楼主人房',size:'4.4×4.0米·17.6㎡ + 厕所2.2×2.0米·4.4㎡',floor:2,roof:false,view:'cut',
-  cam:[4.8,11.2,13.8],tgt:[-2.6,4.7,2.8],
-  desc:'二楼西南角主人房 4.4 × 4.0米（17.6㎡），房入面有衣柜同独立厕所 2.2 × 2.0米（4.4㎡）。向南出阳台望住个院，房门直接开向家庭厅。'},
- {grp:'二楼',name:'北边次卧',size:'3.6×4.8米 · 17.3㎡',floor:2,roof:false,view:'cut',
-  cam:[-1.0,12.6,11.5],tgt:[3.2,4.6,-2.6],
-  desc:'二楼东北角次卧 3.6米阔 × 4.8米深（17.3㎡），1.6米床、衣柜同书台。房门向南直接开向家庭厅，隔篱就系公厕同洗衣区。'},
- {grp:'二楼',name:'东南次卧',size:'4.4×4.0米·17.6㎡ + 衣帽间1.2×4.0米·4.8㎡',floor:2,roof:false,view:'cut',
-  cam:[-3.0,11.6,14.0],tgt:[2.8,4.7,3.0],
-  desc:'二楼东南角次卧 4.4 × 4.0米（17.6㎡），另有衣帽间带 1.2 × 4.0米（4.8㎡）。南窗采光好，房门向北直接开向家庭厅。'},
- {grp:'二楼',name:'公厕 + 洗衣',size:'公厕2.0×2.6米·5.2㎡ + 洗衣2.0×2.2米·4.4㎡',floor:2,roof:false,view:'cut',
-  cam:[5.5,13.5,10.5],tgt:[0.4,4.6,-2.8],
-  desc:'二楼北边中间：公厕 2.0 × 2.6米（5.2㎡，淋浴、坐厕、洗手台），南边洗衣区 2.0 × 2.2米（4.4㎡），合共 2.0 × 4.8米（9.6㎡）。门口直接开向家庭厅，几间房共用方便。'},
+ {grp:'二楼',name:'二楼客厅',size:'5.0×4.2米 · 21.0㎡',floor:2,roof:false,view:'cut',
+  cam:[-3.5,11.6,14.5],tgt:[2.4,4.7,2.4],
+  desc:'二楼客厅搬去东南角：5.0 × 4.2米（21.0㎡），南墙有3.4米阔推拉门，打开就直出阳台东段，唔使入主人房、唔使穿过任何房间。梳化向东望电视，阳台门前留空，行出去望住个院。'},
+ {grp:'二楼',name:'家庭厅',size:'连客厅约35.0㎡ · 无窄巷',floor:2,roof:false,view:'cut',
+  cam:[5.5,13.5,13.0],tgt:[-0.6,4.6,-0.6],
+  desc:'二楼无窄巷：楼梯上到家庭厅（2.2米阔），同中部厅、东南客厅连成一片开放空间约35.0㎡，最窄处都有1.7米，唔再系以前条1.2米窄带。主人房、两间北边次卧同公厕嘅门全部直接开向家庭厅/客厅。'},
+ {grp:'二楼',name:'二楼主人房',size:'5.0×4.2米·21.0㎡ + 厕所2.2×2.0米·4.4㎡',floor:2,roof:false,view:'cut',
+  cam:[4.8,11.2,13.8],tgt:[-2.5,4.7,2.9],
+  desc:'二楼西南角主人房 5.0 × 4.2米（21.0㎡），房入面有衣柜同独立厕所 2.2 × 2.0米（4.4㎡）。向南出阳台西段，同客厅阳台中间有分隔栏，各自出入唔干扰；房门向北直接开向家庭厅。'},
+ {grp:'二楼',name:'北边次卧A',size:'2.6×4.1米 · 约12.2㎡',floor:2,roof:false,view:'cut',
+  cam:[-2.5,12.6,11.5],tgt:[0.9,4.6,-2.9],
+  desc:'南边嗰间次卧搬咗去北边中间：2.6 × 4.1米，连楼梯边衣柜位约12.2㎡。北窗采光，1.5米床、衣柜同书台，房门向南直接开向家庭厅。南边再无次卧挡住客厅出阳台。'},
+ {grp:'二楼',name:'北边次卧B',size:'2.6×5.8米 · 15.1㎡',floor:2,roof:false,view:'cut',
+  cam:[-1.0,12.6,11.5],tgt:[3.7,4.6,-2.1],
+  desc:'二楼东北角次卧 2.6米阔 × 5.8米深（15.1㎡），1.6米床、衣柜同书台，北窗同东窗采光。房门向西直接开向家庭厅，唔使行窄巷。'},
+ {grp:'二楼',name:'公厕 + 洗衣',size:'2.6×3.7米 · 9.6㎡',floor:2,roof:false,view:'cut',
+  cam:[5.5,13.5,10.5],tgt:[-3.7,4.6,-1.05],
+  desc:'二楼西边公厕连洗衣区 2.6 × 3.7米（9.6㎡）：淋浴、坐厕、洗手台同洗衣机一间过。门口向东直接开向家庭厅，两间北边次卧共用方便。'},
  {grp:'三楼 · 半层',name:'三楼卧室',size:'约17.1㎡ + 厕所2.8×2.6米·7.3㎡',floor:3,roof:false,view:'cut',
   cam:[5.0,14.8,12.0],tgt:[0,7.9,-2.2],
   desc:'三楼卧室约17.1㎡（L形），南北都有窗，另有衣帽间。楼梯上到楼梯口/书房（约13.4㎡），卧室门同露台门都喺书房边，唔使穿过房间；东边有厕所 2.8 × 2.6米（7.3㎡）同小厅 2.8 × 2.4米（6.7㎡）。'},
@@ -1190,23 +1225,24 @@ var PLANS=[
    {t:'sofa',x:1.0,z:-0.6,w:3.2,d:1.0,label:'梳化（靠北墙）'},
    {t:'tv',x:1.62,z:4.68,w:1.96,d:0.32,label:'电视（南墙）'}
   ]},
- {title:'二楼平面 · 无走廊，家庭厅加大',
-  top:[[-5,-0.6],[-0.6,1.4],[1.4,5]],
-  left:[[-5,-2.9],[-2.9,1.0],[1.0,5]],
-  right:[[-5,-0.2],[-0.2,1.0],[1.0,5]],
+ {title:'二楼平面 · 次卧全去北边，客厅直通阳台，无窄巷',
+  top:[[-5,-1.61],[-1.61,-0.2],[-0.2,2.4],[2.4,5]],
+  left:[[-5,-2.9],[-2.9,0.8],[0.8,5]],
+  right:[[-5,0.8],[0.8,5]],
   rooms:[
-   {n:'家庭厅',pts:[[-5,-2.9],[-1.61,-2.9],[-1.61,-5],[-0.6,-5],[-0.6,-0.2],[5,-0.2],[5,1.0],[-5,1.0]],
-    lx:-2.8,lz:-1.55,c:'#f2c894',dims:'约26.0㎡ · 无走廊'},
+   {n:'家庭厅 + 客厅（连通开放）',pts:[[-1.61,-3.9],[-0.2,-3.9],[-0.2,-0.9],[2.4,-0.9],[2.4,0.8],[5,0.8],[5,5],[0,5],[0,0.8],[-2.4,0.8],[-2.4,-2.9],[-1.61,-2.9]],
+    lx:2.5,lz:2.5,c:'#f2c894',dims:'约35.0㎡ · 无窄巷，最窄1.7米'},
    {n:'楼梯间（双跑）',x:-5,z:-5,w:3.39,d:2.1,c:'#d9c7a7',one:1},
-   {n:'二楼主人房',x:-5,z:1.0,w:4.4,d:4.0,c:'#bcd3e8',ly:0.85},
-   {n:'主人房厕所',x:-5,z:1.0,w:2.2,d:2.0,c:'#a8d8d0'},
-   {n:'公厕',x:-0.6,z:-5,w:2.0,d:2.6,c:'#a8d8d0'},
-   {n:'洗衣区',x:-0.6,z:-2.4,w:2.0,d:2.2,c:'#c4e2dc',ly:0.45},
-   {n:'北边次卧',x:1.4,z:-5,w:3.6,d:4.8,c:'#bcd3e8'},
-   {n:'东南次卧',x:0.6,z:1.0,w:4.4,d:4.0,c:'#bcd3e8'},
-   {n:'衣帽间',x:-0.6,z:1.0,w:1.2,d:4.0,c:'#d8cbe8',vert:1}
+   {n:'北边次卧A',pts:[[-1.61,-5],[2.4,-5],[2.4,-0.9],[-0.2,-0.9],[-0.2,-3.9],[-1.61,-3.9]],
+    lx:1.1,lz:-2.9,c:'#bcd3e8',dims:'约12.2㎡ · 南边搬来'},
+   {n:'北边次卧B',x:2.4,z:-5,w:2.6,d:5.8,c:'#bcd3e8'},
+   {n:'公厕 + 洗衣',x:-5,z:-2.9,w:2.6,d:3.7,c:'#a8d8d0'},
+   {n:'二楼主人房',x:-5,z:0.8,w:5.0,d:4.2,c:'#bcd3e8',ly:0.95},
+   {n:'主人房厕所',x:-5,z:0.8,w:2.2,d:2.0,c:'#a8d8d0'}
   ],
-  labels:[{t:'家庭厅中部连通 10×1.2米（无走廊）',x:2.35,z:0.4}],
+  labels:[{t:'家庭厅',x:-1.3,z:-1.9},
+          {t:'客厅 5.0×4.2米 · 21.0㎡',x:2.5,z:3.55},
+          {t:'推拉门直出阳台 ↓',x:2.7,z:4.25}],
   doors:DOORS[2]},
  {title:'三楼平面 · 半层房 + 大露台',
   top:[[-5,-0.7],[-0.7,2.2],[2.2,5]],
