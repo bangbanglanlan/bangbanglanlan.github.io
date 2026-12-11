@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>乡下别墅设计 · 两层半南向小院</title>
+<title>乡下别墅设计 · 按最新三层平面图</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#101722;
@@ -16,8 +16,7 @@
   .panel{position:fixed;z-index:5;background:rgba(16,20,28,.72);backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,214,150,.22);border-radius:16px;
     box-shadow:0 12px 40px rgba(0,0,0,.45)}
-  /* title */
-  #title{top:14px;left:14px;padding:14px 16px 12px;max-width:320px}
+  #title{top:14px;left:14px;padding:14px 16px 12px;max-width:340px}
   #title h1{margin:0;font-size:21px;letter-spacing:.04em;font-weight:700}
   #title h1 .amber{color:#ffbe6b}
   #title p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:#cfc7b4}
@@ -28,8 +27,7 @@
     border:1px solid rgba(255,214,150,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;
     font-size:13px;font-weight:700;color:#ffbe6b;background:rgba(0,0,0,.3)}
   #compass small{font-size:9px;color:#cfc7b4;font-weight:400;line-height:1}
-  /* room list */
-  #rooms{top:14px;right:14px;width:196px;padding:12px 10px;max-height:calc(100% - 120px);overflow-y:auto}
+  #rooms{top:14px;right:14px;width:205px;padding:12px 10px;max-height:calc(100% - 120px);overflow-y:auto}
   #rooms h2{margin:2px 6px 8px;font-size:12px;letter-spacing:.22em;color:#b8ae97;font-weight:600}
   #rooms .grp{margin:10px 6px 4px;font-size:11px;color:#8f97a8;letter-spacing:.14em}
   #rooms button{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;
@@ -38,7 +36,6 @@
   #rooms button small{color:#9aa3b5;font-size:11px;white-space:nowrap}
   #rooms button:hover{background:rgba(255,190,107,.1)}
   #rooms button.on{background:rgba(255,190,107,.18);border-color:rgba(255,190,107,.45);color:#ffe2b8}
-  /* bottom bar */
   #bar{left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     display:flex;gap:8px;padding:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw}
   .seg{display:flex;background:rgba(255,255,255,.06);border-radius:11px;padding:3px;gap:3px}
@@ -47,15 +44,13 @@
   #bar .plain{border:1px solid rgba(255,214,150,.35);background:transparent;color:#ffd9a3;
     border-radius:11px;padding:7px 14px;font-size:13.5px}
   #bar .plain:hover{background:rgba(255,190,107,.12)}
-  /* info card */
   #info{left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-    width:300px;padding:14px 16px}
+    width:310px;padding:14px 16px}
   #info h3{margin:0;font-size:17px}
   #info h3 span{color:#ffbe6b;font-size:13px;margin-left:8px;font-weight:600}
   #info p{margin:7px 0 0;font-size:13px;line-height:1.7;color:#d8d0bd}
   #hint{position:fixed;z-index:4;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     font-size:11.5px;color:rgba(235,228,210,.75);text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
-  /* dimension floor plans */
   #planOverlay{position:fixed;inset:0;z-index:30;display:none;background:rgba(8,11,16,.74);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:14px}
   #planOverlay.open{display:block}
@@ -80,7 +75,6 @@
     #title .specs{margin-top:6px;gap:5px}
     #title .specs span{font-size:10px;padding:2px 6px}
     #compass{width:36px;height:36px;top:8px;right:8px}
-    /* room names sit above the roof, clear of the ground floor */
     #rooms{top:104px;right:10px;left:10px;width:auto;bottom:auto;
       max-height:none;padding:7px;overflow:visible}
     #rooms h2,#rooms .grp{display:none}
@@ -106,10 +100,10 @@
 
 <header class="panel" id="title">
   <div id="compass">南<small>▼ 门向</small></div>
-  <h1>乡下别墅 <span class="amber">· 两层半</span></h1>
-  <p>10米 × 10米正方形，占地100㎡，大门向南，门前70㎡院子。一楼客厅26.9㎡最大，公厕藏在三跑楼梯下面；二楼：公厕缩细到2.5×3.0米，东北房放大到4.0×3.0米；西面房间北面有实墙，墙北面留1米阔通道去楼梯口；东边小厅同西南厅拆墙连通，中间留1.5米阔开口、无墙隔住；大房向南出阳台，二楼无餐厅；三楼北边4米深房带，南边6×10米大露台。一、二、三楼楼梯井上下对齐，全部三跑梯。屋入面每层都有人活动，院有人淋花同洗车，三楼露台有人烧烤，成间屋有返居家气息。撳「尺寸平面图」睇每间房几米乘几米。</p>
+  <h1>乡下别墅 <span class="amber">· 最新平面图版</span></h1>
+  <p>按最新三层平面图重做：一楼10×10米，西边餐厅4.0×3.5、厨房2.0×3.5、三跑梯4.0×3.5（洗手间1.5×1.2在梯下），中间1.5米走道，东边客厅6.0×5.0、卧室4.0×5.0。二楼11.2×10米，比一楼向南长1.2米：茶厅3.0×3.5带1.2×5.0阳台、主人房4.2×5.0南墙同阳台齐平无阳台、小客厅、东北房4.0×3.5、公共厕所2.3×1.5，茶厅同走道无墙连通。三楼南边6×10米大露台，北边卧室4.0×3.5（门向西）、卫生间2.5×1.5往东移1.5米、中间留1.5米阔通道去储物间1.2×1.8，露台门开在通道南端。整间屋北墙三层都无窗。</p>
   <div class="specs">
-    <span>占地 100㎡</span><span>建筑约 240㎡</span><span>5 间房</span><span>前院 70㎡</span><span>门向南</span><span>每层有人活动</span>
+    <span>一楼 10×10米</span><span>二楼 11.2×10米</span><span>三楼露台 60㎡</span><span>前院 70㎡</span><span>门向南</span><span>北墙无窗</span>
   </div>
 </header>
 
@@ -140,13 +134,13 @@
   <div id="planCard">
     <div id="planHead">
       <div>
-        <h2>尺寸平面图 · 每间几米乘几米</h2>
-        <p>成间屋 10.0 × 10.0 米。图边数字系分段长度，加埋啱啱好 10 米；房入面写明长 × 宽同面积。<b style="color:#ff9d7a">红色门扇加虚线弧系门口位置同开门方向</b>，每个房间同每个厕所都标咗；写「开口」系无门扇嘅开放式入口。</p>
+        <h2>最新尺寸平面图 · 三层</h2>
+        <p>北在上、南在下。一楼10×10米；二楼11.2×10米，向南多1.2米（西边阳台、东边主人房南墙齐平）；三楼10×10米，南边大露台、北边房带，卫生间东移1.5米留通道去储物间。北墙三层都无窗。红色系门口位置。</p>
       </div>
       <button id="planClose">关闭</button>
     </div>
     <div id="planBody"></div>
-    <p class="planNote">一楼其余不变：客厅4.8×5.6米=26.9㎡全屋最大，饭厅12.8㎡连通无墙，主人房21.1㎡，厨房3.0×2.4米=7.2㎡。楼梯改三跑梯：楼梯井3.5×3.0米=10.5㎡在西北角，东、北、西三段梯加两个休息平台，一、二、三楼上下对齐；一楼公厕约3.5㎡放在西段梯同休息平台下面，门口向东开向楼梯厅，唔挡楼梯入口，原公厕位置变成楼梯厅。二楼今次改动：北边中间公厕+洗衣缩细到2.5×3.0米=7.5㎡（原10.5㎡），腾出1米俾东北房放大到4.0×3.0米=12.0㎡（原9.0㎡），两间房门都向南开向小厅。西面房间4.0×3.0米=12.0㎡，北面起实墙（无门无开口），同楼梯、通道完全隔开，房门改喺东墙开向小厅；北墙以北留1.0米阔通道（4.0×1.0米）沿楼梯南边直达楼梯口，落楼梯到二楼就入通道、向东入小厅，唔使穿过任何房间，通道同小厅之间无墙围住。东边小厅6.0×3.5米=21.0㎡夹喺大房（南）同东北房（北）中间，同西南厅5.5×3.0米=16.5㎡之间拆墙连通：中间留1.5米阔开口（连通位约0.8㎡），无墙、无门，两个厅系同一个开放空间；西南厅推拉门出阳台西段。大房4.5×3.5米=15.8㎡向南不变，东南角套厕1.9×1.7米，推拉门出阳台东段，房门喺北墙西端开向小厅。二楼无餐厅。面积：通道4.0+小厅21.0+连通位0.8+西南厅16.5+西面房间12.0+大房15.8+东北房12.0+公厕洗衣7.5+楼梯10.5=100㎡（小计四舍五入）。三楼：北边4.0米深房带分段3.5（楼梯+储藏）+1.5（厕所）+5.0（卧室4.0×5.0米=20.0㎡）=10米，三跑楼梯同二楼对齐，南边1.0米阔储藏前厅通去厕所、卧室同露台；南边大露台6.0×10米=60㎡。每层各区面积加埋啱啱100㎡。尺寸按分区墙线计，装修净尺寸要再扣墙身厚度。</p>
+    <p class="planNote">一楼：西排餐厅4.0＋厨房2.0＋三跑梯4.0＝10米，走道1.5米，东排客厅6.0＋卧室4.0＝10米，洗手间1.5×1.2米在三跑梯下。二楼：西排阳台1.2＋茶厅3.0＋卧室3.0＋三跑梯4.0＝11.2米，东排主人房4.2＋小客厅3.0＋东北房4.0＝11.2米，公共厕所2.3×1.5米，主人房卫生间在东南角。三楼：露台6.0＋北边房带4.0＝10米，房带内三跑梯3.5＋通道1.5＋卫生间1.5＋卧室3.5＝10米宽，卫生间2.5×1.5米靠北墙、前面系过道，通道向北直通储物间（1.2×1.8米，门开东墙）。</p>
   </div>
 </div>
 <div id="hint">拖动旋转 · 双指/滚轮缩放 · 点右边房间飞入去睇</div>
@@ -159,7 +153,10 @@ function init(){
 var errBox=document.getElementById('err');
 window.addEventListener('error',function(e){errBox.style.display='block';errBox.textContent='出错：'+(e.message||e.type);});
 
-/* ---------- renderer / scene ---------- */
+/* Coordinates: x west(-5)..east(5), z north(-5)..south.
+   F1 z -5..5, F2 z -5..6.2 (1.2m longer to the south), F3 z -5..5. */
+var FY=[0,0.35,3.65,6.95],FH=3.3;
+
 var container=document.getElementById('scene');
 var softwareGL=false;
 try{var probe=document.createElement('canvas');
@@ -169,7 +166,6 @@ try{var probe=document.createElement('canvas');
   softwareGL=/swiftshader|software|llvmpipe/i.test(rname);}catch(e){}
 var renderer=new THREE.WebGLRenderer({antialias:!softwareGL,powerPreference:'high-performance'});
 renderer.setPixelRatio(softwareGL?0.7:Math.min(window.devicePixelRatio||1,1.75));
-var dirty=true;
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=!softwareGL;
 renderer.shadowMap.type=THREE.PCFShadowMap;
@@ -181,19 +177,14 @@ container.appendChild(renderer.domElement);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x1b2a44);
 scene.fog=new THREE.Fog(0x1b2a44,55,130);
-
 var camera=new THREE.PerspectiveCamera(innerWidth<760?56:46,innerWidth/innerHeight,0.1,300);
-if(innerWidth<760)camera.position.set(23.5,18,41);else camera.position.set(17.5,11.5,27);
-
+if(innerWidth<760)camera.position.set(24,18.5,42);else camera.position.set(18,11.5,28);
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.target.set(0,innerWidth<760?4.1:3.6,2.2);
+controls.target.set(0,innerWidth<760?4.1:3.6,2.4);
 controls.enableDamping=true;controls.dampingFactor=0.06;
-controls.maxPolarAngle=Math.PI*0.52;controls.minDistance=4;controls.maxDistance=60;
+controls.maxPolarAngle=Math.PI*0.52;controls.minDistance=4;controls.maxDistance=62;
 controls.enablePan=true;
-controls.addEventListener('change',function(){dirty=true;});
 
-
-/* ---------- lights ---------- */
 var hemi=new THREE.HemisphereLight(0xbfd4ff,0x3a4a38,0.55);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffb877,1.5);
 sun.position.set(-22,20,26);sun.castShadow=true;
@@ -208,10 +199,10 @@ function roomLight(x,y,z,inten){
   var l=new THREE.PointLight(0xffc98a,inten||14,11,1.8);
   l.position.set(x,y,z);scene.add(l);roomLights.push(l);return l;
 }
-roomLight(-1.5,2.9,1.2,22);roomLight(-2.25,6.2,3.5,18);roomLight(-3,6.2,0.5,16);roomLight(2.4,6.2,2.7,16);roomLight(2.6,6.2,-0.25,14);roomLight(3,6.2,-3.5,12);roomLight(-0.25,6.2,-3.5,10);roomLight(-3,6.2,-1.5,8);
-roomLight(2.5,9.3,-3,16);roomLight(-3.2,9.3,-2.2,12);roomLight(0,2.6,9.2,12); /* yard lantern glow */
+roomLight(-3.2,2.9,3,16);roomLight(2.5,2.9,2,20);roomLight(2.5,2.9,-3,14);roomLight(-3.2,2.9,0,10);
+roomLight(-3.2,6.2,3.5,16);roomLight(2.5,6.2,4,16);roomLight(2.5,6.2,0.5,14);roomLight(3.2,6.2,-3,12);
+roomLight(2.5,9.3,-3,16);roomLight(0,2.6,9.4,12);
 
-/* ---------- canvas textures ---------- */
 function canvasTex(w,h,draw,rx,ry){
   var c=document.createElement('canvas');c.width=w;c.height=h;
   draw(c.getContext('2d'),w,h);
@@ -222,17 +213,14 @@ function canvasTex(w,h,draw,rx,ry){
 var woodFloorTex=canvasTex(256,256,function(g,w,h){
   g.fillStyle='#a97c50';g.fillRect(0,0,w,h);
   for(var i=0;i<6;i++){g.fillStyle=i%2?'#b08255':'#9d7247';g.fillRect(0,i*43,w,42);
-    g.strokeStyle='rgba(70,45,25,.55)';g.beginPath();g.moveTo(0,i*43);g.lineTo(w,i*43);g.stroke();
-    g.strokeStyle='rgba(90,58,32,.35)';
-    for(var j=0;j<7;j++){var y=i*43+6+Math.random()*32;g.beginPath();g.moveTo(0,y);
-      g.bezierCurveTo(w*.3,y+3,w*.6,y-3,w,y+2);g.stroke();}}
+    g.strokeStyle='rgba(70,45,25,.55)';g.beginPath();g.moveTo(0,i*43);g.lineTo(w,i*43);g.stroke();}
 },3,3);
 var roofTex=canvasTex(256,256,function(g,w,h){
   g.fillStyle='#3d454e';g.fillRect(0,0,w,h);
-  for(var y=0;y<h;y+=26){for(var x=0;x<w;x+=22){
+  for(var y=0;y<h;y+=26)for(var x=0;x<w;x+=22){
     g.fillStyle=((x+y)/22)%2?'#46505a':'#39424b';
     g.beginPath();g.arc(x+11,y+26,11,Math.PI,0);g.fill();
-    g.strokeStyle='rgba(12,16,20,.6)';g.stroke();}}
+    g.strokeStyle='rgba(12,16,20,.6)';g.stroke();}
 },6,3);
 var grassTex=canvasTex(256,256,function(g,w,h){
   g.fillStyle='#4a7a3c';g.fillRect(0,0,w,h);
@@ -251,18 +239,13 @@ var wallTex=canvasTex(128,128,function(g,w,h){
     g.fillRect(Math.random()*w,Math.random()*h,2,2);}
 },2,1);
 
-/* ---------- materials & helpers ---------- */
 function M(color,rough,metal,extra){
   var o={color:color,roughness:rough==null?0.85:rough,metalness:metal||0};
   if(extra)for(var k in extra)o[k]=extra[k];
   if(softwareGL){delete o.roughness;delete o.metalness;return new THREE.MeshLambertMaterial(o);}
   return new THREE.MeshStandardMaterial(o);
 }
-var MAT={
-  wall:M(0xffffff,0.92,0,{map:wallTex}),
-  wallIn:M(0xf6efe0,0.95),
-  trim:M(0x54453a,0.8)
-};
+var MAT={wall:M(0xffffff,0.92,0,{map:wallTex}),wallIn:M(0xf6efe0,0.95),trim:M(0x54453a,0.8)};
 MAT.wood=M(0x8a5f3c,0.75);MAT.woodDark=M(0x5f4028,0.8);MAT.woodLight=M(0xc49a6b,0.8);
 MAT.floor=M(0xffffff,0.65,0,{map:woodFloorTex});
 MAT.roof=M(0xffffff,0.9,0,{map:roofTex});
@@ -273,7 +256,6 @@ MAT.glassWarm=M(0xffc06a,0.15,0,{emissive:0xffa63e,emissiveIntensity:1.15,transp
 MAT.glassDay=M(0x9fc6d8,0.08,0.1,{transparent:true,opacity:0.55});
 MAT.leaf=M(0x3e7031,0.95);MAT.leaf2=M(0x548544,0.95);MAT.trunk=M(0x5d4230,0.95);
 MAT.lamp=M(0xffe2ae,0.4,0,{emissive:0xffc36b,emissiveIntensity:2.2});
-MAT.red=M(0x9e3b2e,0.7);
 
 function box(parent,w,h,d,x,y,z,mat,ry){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
@@ -294,14 +276,32 @@ function sph(parent,r,x,y,z,mat,sy){
   m.position.set(x,y,z);if(sy)m.scale.y=sy;
   m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
 }
+function grp(parent,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
+/* interior partition along x (constant z) / along z (constant x) */
+function wallX(parent,x1,x2,z,yBase,h,mat){
+  return box(parent,Math.abs(x2-x1),h,0.14,(x1+x2)/2,yBase+h/2,z,mat||MAT.wallIn);
+}
+function wallZ(parent,z1,z2,x,yBase,h,mat){
+  return box(parent,0.14,h,Math.abs(z2-z1),x,yBase+h/2,(z1+z2)/2,mat||MAT.wallIn);
+}
+function label(text,x,y,z,scale){
+  var c=document.createElement('canvas');c.width=512;c.height=112;
+  var g=c.getContext('2d');
+  g.fillStyle='rgba(14,18,26,0.72)';
+  g.beginPath();g.roundRect(6,14,500,84,42);g.fill();
+  g.strokeStyle='rgba(255,190,107,0.75)';g.lineWidth=3;g.stroke();
+  g.fillStyle='#ffe2b8';g.font='bold 42px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,58);
+  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+  sp.position.set(x,y,z);sp.scale.set(3.4*(scale||1),0.95*(scale||1),1);scene.add(sp);return sp;
+}
+
 /* ---------- environment ---------- */
-var FY=[0,0.35,3.65,6.95], FH=3.3;
 var ground=new THREE.Mesh(new THREE.CircleGeometry(85,48),M(0x39543a,1,0,{map:grassTex}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-
-var hills=new THREE.Group();scene.add(hills);
 [[-38,-46,30,9],[6,-58,42,12],[44,-40,30,8],[-56,-8,26,7],[58,4,28,7]].forEach(function(h){
-  var m=sph(hills,h[2],h[0],-h[2]+h[3],h[1],M(0x2c4638,1),0.32);m.castShadow=false;
+  var m=sph(scene,h[2],h[0],-h[2]+h[3],h[1],M(0x2c4638,1),0.32);m.castShadow=false;
 });
 function tree(parent,x,z,s,leafMat){
   var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);parent.add(g);
@@ -317,66 +317,43 @@ var swayTrees=[];
  [-20,-2,1.9],[21,-4,1.8],[-13,20,1.05],[15,21,1.1],[-20,15,1.5],[22,17,1.4]].forEach(function(t){
   swayTrees.push(tree(scene,t[0],t[1],t[2]));
 });
-/* neighbour houses far away */
 function neighbour(x,z,ry){
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
   box(g,7,4.6,6,0,2.3,0,M(0xd9d2c2,0.95));
-  var roof=box(g,8,0.22,4.4,0,5.6,-1.55,M(0x454e57,0.9));roof.rotation.x=0.62;
-  var roof2=box(g,8,0.22,4.4,0,5.6,1.55,M(0x454e57,0.9));roof2.rotation.x=-0.62;
+  var r1=box(g,8,0.22,4.4,0,5.6,-1.55,M(0x454e57,0.9));r1.rotation.x=0.62;
+  var r2=box(g,8,0.22,4.4,0,5.6,1.55,M(0x454e57,0.9));r2.rotation.x=-0.62;
   [[-1.8,2.8],[1.6,2.8],[-1.8,1.2],[1.6,1.2]].forEach(function(w){
     box(g,1.1,1.2,0.08,w[0],w[1],3.04,MAT.glassWarm);
   });
 }
 neighbour(-24,-18,0.5);neighbour(25,-20,-0.4);neighbour(-27,4,1.2);
-
-/* stars + moon */
 var starGeo=new THREE.BufferGeometry(),starPos=[];
 for(var i=0;i<700;i++){var a=Math.random()*Math.PI*2,e=Math.random()*0.9+0.12,r=110;
   starPos.push(Math.cos(a)*r*Math.cos(e),Math.sin(e)*r,Math.sin(a)*r*Math.cos(e));}
 starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
-var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:0.55,sizeAttenuation:true,transparent:true,opacity:0.9}));
+var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:0.55,transparent:true,opacity:0.9}));
 scene.add(stars);
 var moon=sph(scene,3.2,-46,42,-70,M(0xf4ecd8,0.6,0,{emissive:0xe8dfc2,emissiveIntensity:0.9}));moon.castShadow=false;
-
-/* fireflies */
 var ffGeo=new THREE.BufferGeometry(),ffPos=[],ffSeed=[];
-for(var i2=0;i2<70;i2++){ffPos.push((Math.random()-0.5)*22,0.5+Math.random()*2.6,4+Math.random()*11);ffSeed.push(Math.random()*10);}
+for(var i2=0;i2<70;i2++){ffPos.push((Math.random()-0.5)*22,0.5+Math.random()*2.6,5+Math.random()*10);ffSeed.push(Math.random()*10);}
 ffGeo.setAttribute('position',new THREE.Float32BufferAttribute(ffPos,3));
 var fireflies=new THREE.Points(ffGeo,new THREE.PointsMaterial({color:0xffd98a,size:0.14,transparent:true,opacity:0.95,depthWrite:false}));
 scene.add(fireflies);
 
-/* text label sprite */
-function label(text,x,y,z,scale){
-  var c=document.createElement('canvas');c.width=512;c.height=112;
-  var g=c.getContext('2d');
-  g.fillStyle='rgba(14,18,26,0.72)';
-  g.beginPath();g.roundRect(6,14,500,84,42);g.fill();
-  g.strokeStyle='rgba(255,190,107,0.75)';g.lineWidth=3;g.stroke();
-  g.fillStyle='#ffe2b8';g.font='bold 44px "PingFang SC","Microsoft YaHei",sans-serif';
-  g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,58);
-  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
-  sp.position.set(x,y,z);sp.scale.set(3.4*(scale||1),0.95*(scale||1),1);scene.add(sp);return sp;
-}
-
-/* ---------- yard (10 x 7 = 70 sqm, south) ---------- */
+/* ---------- yard (10 x 7 = 70 sqm, south of the house) ---------- */
 var yard=new THREE.Group();scene.add(yard);
-box(yard,10.6,0.14,7.6,0,0.07,8.55,MAT.grass);                       /* lawn base */
-box(yard,1.9,0.2,6.6,0,0.1,8.8,MAT.stone);                            /* centre path */
-for(var s=0;s<6;s++) box(yard,1.5,0.1,0.72,0,0.23,6.15+s*1.05,M(0xb9b2a2,0.95));
-box(yard,3.3,0.18,4.7,3.15,0.12,9.35,MAT.stone);                      /* parking pad east */
-box(yard,3.5,0.1,1.1,-3.1,0.16,6.15,M(0x6d4c33,0.95));                /* flower bed west */
-box(yard,1.0,0.1,4.6,-4.55,0.16,9.4,M(0x6d4c33,0.95));
-box(yard,3.3,0.1,0.8,3.15,0.16,6.35,M(0x6d4c33,0.95));
+box(yard,10.6,0.14,7.6,0,0.07,8.9,MAT.grass);
+box(yard,1.9,0.2,6.4,-0.15,0.1,9.2,MAT.stone);
+for(var s=0;s<6;s++) box(yard,1.5,0.1,0.72,-0.15,0.23,6.6+s*1.05,M(0xb9b2a2,0.95));
+box(yard,3.3,0.18,4.7,3.15,0.12,9.6,MAT.stone);
+box(yard,3.5,0.1,1.1,-3.1,0.16,6.6,M(0x6d4c33,0.95));
+box(yard,1.0,0.1,4.6,-4.55,0.16,9.7,M(0x6d4c33,0.95));
 var flowerCols=[0xe86a7a,0xf2b84b,0xf6f0e0,0xc95f9e,0xe8834b];
 function flowers(cx,cz,w,d,n){
-  for(var i=0;i<n;i++){
-    var x=cx+(Math.random()-0.5)*w,z=cz+(Math.random()-0.5)*d;
-    sph(yard,0.13,x,0.42,z,M(flowerCols[i%5],0.7),0.85);
-  }
+  for(var i=0;i<n;i++)
+    sph(yard,0.13,cx+(Math.random()-0.5)*w,0.42,cz+(Math.random()-0.5)*d,M(flowerCols[i%5],0.7),0.85);
 }
-flowers(-3.1,6.15,3.2,0.9,26);flowers(-4.55,9.4,0.8,4.3,30);flowers(3.15,6.35,3.1,0.6,18);
-/* fence + gate */
+flowers(-3.1,6.6,3.2,0.9,26);flowers(-4.55,9.7,0.8,4.3,30);
 function fenceRun(x1,z1,x2,z2){
   var len=Math.hypot(x2-x1,z2-z1),ang=Math.atan2(z2-z1,x2-x1);
   var g=new THREE.Group();g.position.set((x1+x2)/2,0,(z1+z2)/2);g.rotation.y=-ang;yard.add(g);
@@ -386,34 +363,28 @@ function fenceRun(x1,z1,x2,z2){
   var n=Math.max(2,Math.round(len/0.85));
   for(var i=0;i<=n;i++) box(g,0.05,0.66,0.05,-len/2+len*i/n,0.95,0,MAT.black);
 }
-fenceRun(-5.3,12.3,-2.1,12.3);fenceRun(2.1,12.3,5.3,12.3);
-fenceRun(-5.3,5.2,-5.3,12.3);fenceRun(5.3,5.2,5.3,12.3);
-[-2.1,2.1].forEach(function(x){
-  box(yard,0.55,1.9,0.55,x,0.95,12.3,MAT.wall);
-  box(yard,0.75,0.16,0.75,x,1.98,12.3,MAT.trim);
-  sph(yard,0.17,x,2.28,12.3,MAT.lamp);
+fenceRun(-5.3,12.5,-2.2,12.5);fenceRun(1.9,12.5,5.3,12.5);
+fenceRun(-5.3,5.4,-5.3,12.5);fenceRun(5.3,6.4,5.3,12.5);
+[-2.2,1.9].forEach(function(x){
+  box(yard,0.55,1.9,0.55,x,0.95,12.5,MAT.wall);
+  box(yard,0.75,0.16,0.75,x,1.98,12.5,MAT.trim);
+  sph(yard,0.17,x,2.28,12.5,MAT.lamp);
 });
 [-1,1].forEach(function(side){
-  var gate=new THREE.Group();gate.position.set(side*1.85,0,12.3);gate.rotation.y=side*-0.5;yard.add(gate);
+  var gate=new THREE.Group();gate.position.set(side<0?-2.0:1.7,0,12.5);gate.rotation.y=side*-0.5;yard.add(gate);
   box(gate,1.8,0.08,0.06,-side*0.9,1.32,0,MAT.black);
   box(gate,1.8,0.08,0.06,-side*0.9,0.45,0,MAT.black);
   for(var i=0;i<6;i++) box(gate,0.05,0.95,0.05,-side*(0.18+i*0.3),0.88,0,MAT.black);
 });
-/* yard tree + swing + tea table */
-var yardTree=tree(yard,-3.5,9.6,1.35);swayTrees.push(yardTree);
-box(yard,1.5,0.09,0.45,-3.5,0.85,10.75,MAT.wood);
-[-0.65,0.65].forEach(function(dx){cyl(yard,0.025,0.025,1.5,-3.5+dx,1.6,10.75,MAT.black,8);});
-cyl(yard,0.55,0.55,0.08,-3.2,0.78,7.35,MAT.white,24);
-cyl(yard,0.06,0.08,0.75,-3.2,0.4,7.35,MAT.black,10);
-[[-4.15,7.35],[-2.25,7.35]].forEach(function(p){
-  rbox(yard,0.5,0.09,0.48,p[0],0.5,p[1],M(0x7d9b76,0.9));
-  box(yard,0.5,0.55,0.08,p[0],0.85,p[1]+(p[0]<-3?0.22:-0.22),M(0x7d9b76,0.9));
-});
-var umbrella=cyl(yard,1.35,1.5,0.32,-3.2,2.35,7.35,M(0xe8ddc4,0.9),10);
-cyl(yard,0.035,0.035,2.3,-3.2,1.15,7.35,MAT.woodDark,8);
-/* car on parking pad */
+var yardTree=tree(yard,-3.5,9.9,1.35);swayTrees.push(yardTree);
+box(yard,1.5,0.09,0.45,-3.5,0.85,11.05,MAT.wood);
+[-0.65,0.65].forEach(function(dx){cyl(yard,0.025,0.025,1.5,-3.5+dx,1.6,11.05,MAT.black,8);});
+cyl(yard,0.55,0.55,0.08,-3.2,0.78,7.7,MAT.white,24);
+cyl(yard,0.06,0.08,0.75,-3.2,0.4,7.7,MAT.black,10);
+cyl(yard,1.35,1.5,0.32,-3.2,2.35,7.7,M(0xe8ddc4,0.9),10);
+cyl(yard,0.035,0.035,2.3,-3.2,1.15,7.7,MAT.woodDark,8);
 (function car(){
-  var g=new THREE.Group();g.position.set(3.15,0,9.4);yard.add(g);
+  var g=new THREE.Group();g.position.set(3.15,0,9.65);yard.add(g);
   var paint=M(0x37506e,0.32,0.55);
   rbox(g,1.78,0.62,4.15,0,0.62,0,paint);
   rbox(g,1.62,0.58,2.15,0,1.18,-0.18,M(0x1c2733,0.18,0.3));
@@ -425,6 +396,7 @@ cyl(yard,0.035,0.035,2.3,-3.2,1.15,7.35,MAT.woodDark,8);
   box(g,1.5,0.16,0.08,0,0.68,2.09,MAT.lamp);
   box(g,1.5,0.13,0.08,0,0.72,-2.09,M(0xb03a30,0.4,0,{emissive:0x7a1d16,emissiveIntensity:0.8}));
 })();
+
 /* ---------- house shell ---------- */
 var house=new THREE.Group();scene.add(house);
 var floorG=[null,new THREE.Group(),new THREE.Group(),new THREE.Group()];
@@ -433,9 +405,9 @@ for(var f=1;f<=3;f++){house.add(floorG[f]);floorG[f].add(southG[f]);}
 var roofG=new THREE.Group();house.add(roofG);
 var glassMeshes=[];
 
-box(house,11.1,0.36,11.1,0,0.18,0,MAT.stone);                        /* plinth */
-box(house,2.6,0.18,1.0,0,0.12,5.95,MAT.stone);                       /* door steps */
-box(house,2.2,0.18,0.7,0,0.28,5.7,MAT.stone);
+box(house,11.1,0.36,11.1,0,0.18,0,MAT.stone);
+box(house,2.6,0.18,1.0,-0.15,0.12,5.95,MAT.stone);
+box(house,2.2,0.18,0.7,-0.15,0.28,5.7,MAT.stone);
 
 function windowUnit(parent,x,y,z,w,h,ry){
   var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);
@@ -447,56 +419,6 @@ function windowUnit(parent,x,y,z,w,h,ry){
   box(g,w+0.3,0.09,0.22,0,-h/2-0.1,0.05,MAT.trim);
   return g;
 }
-function wallSeg(parent,cx,cz,len,alongX,yBase,h,mat){
-  if(alongX) box(parent,len,h,0.16,cx,yBase+h/2,cz,mat||MAT.wallIn);
-  else box(parent,0.16,h,len,cx,yBase+h/2,cz,mat||MAT.wallIn);
-}
-function stairs(parent,yBase){
-  for(var i=0;i<11;i++)
-    box(parent,1.05,0.16,0.34,-0.62,yBase+0.18+i*0.29,0.55-i*0.27,MAT.woodLight);
-  for(var j=0;j<6;j++)
-    cyl(parent,0.03,0.03,0.85,-0.14,yBase+0.75+j*0.58,0.45-j*0.54,MAT.black,8);
-  var rail=box(parent,0.06,0.06,3.6,-0.14,yBase+2.25,-0.85,MAT.woodDark);
-  rail.rotation.x=0.82;
-}
-/* Three-flight stair (三跑梯) in the NW well, identical on every
-   floor so the wells align: x -5..-1.5 (3.5m), z -5..-2 (3.0m).
-   Flight 1 east side rises north, flight 2 north side rises west,
-   flight 3 west side rises south; two landings (NE, NW).
-   20 risers of 165mm for the 3.3m floor height, split 7+6+7,
-   tread 280mm, flight width 900mm. Entry at the south-east
-   corner, arrival at the south-west corner. On floor 1 the
-   public toilet sits under flight 3 and the NW landing. */
-function threeFlightStairs(parent,yBase){
-  var i,top;
-  for(i=0;i<6;i++){ /* flight 1, east, foot at south */
-    top=yBase+0.165*(i+1);
-    box(parent,0.9,0.16,0.3,-1.95,top-0.08,-2.56-i*0.28,MAT.woodLight);
-  }
-  box(parent,0.9,0.16,0.92,-1.95,yBase+1.155-0.08,-4.55,MAT.woodLight); /* NE landing */
-  for(i=0;i<5;i++){ /* flight 2, north, rises west */
-    top=yBase+1.155+0.165*(i+1);
-    box(parent,0.3,0.16,0.9,-2.54-i*0.28,top-0.08,-4.55,MAT.woodLight);
-  }
-  box(parent,1.22,0.16,0.92,-4.4,yBase+2.145-0.08,-4.55,MAT.woodLight); /* NW landing */
-  for(i=0;i<6;i++){ /* flight 3, west, rises south */
-    top=yBase+2.145+0.165*(i+1);
-    box(parent,0.9,0.16,0.3,-4.55,top-0.08,-3.96+i*0.28,MAT.woodLight);
-  }
-  /* stringers on the open (inner) edges */
-  var st1=box(parent,0.08,0.22,1.95,-2.42,yBase+0.52,-3.26,MAT.woodDark);st1.rotation.x=-0.53;
-  var st2=box(parent,1.65,0.22,0.08,-3.1,yBase+1.58,-4.08,MAT.woodDark);st2.rotation.z=-0.53;
-  var st3=box(parent,0.08,0.22,1.95,-4.08,yBase+2.6,-3.26,MAT.woodDark);st3.rotation.x=0.53;
-  /* handrail posts + sloped rails on the inner edges */
-  for(i=0;i<4;i++){
-    cyl(parent,0.028,0.028,0.85,-2.42,yBase+0.55+i*0.33,-2.6-i*0.42,MAT.black,8);
-    cyl(parent,0.028,0.028,0.85,-2.6-i*0.42,yBase+1.72+i*0.165,-4.08,MAT.black,8);
-    cyl(parent,0.028,0.028,0.85,-4.08,yBase+2.72+i*0.33,-3.92+i*0.42,MAT.black,8);
-  }
-  var hr1=box(parent,0.06,0.06,1.95,-2.42,yBase+1.42,-3.26,MAT.woodDark);hr1.rotation.x=-0.53;
-  var hr2=box(parent,1.65,0.06,0.06,-3.1,yBase+2.48,-4.08,MAT.woodDark);hr2.rotation.z=-0.53;
-  var hr3=box(parent,0.06,0.06,1.95,-4.08,yBase+3.5,-3.26,MAT.woodDark);hr3.rotation.x=0.53;
-}
 function railing(parent,x1,z1,x2,z2,yBase){
   var len=Math.hypot(x2-x1,z2-z1),ang=Math.atan2(z2-z1,x2-x1);
   var g=new THREE.Group();g.position.set((x1+x2)/2,yBase,(z1+z2)/2);g.rotation.y=-ang;parent.add(g);
@@ -505,120 +427,107 @@ function railing(parent,x1,z1,x2,z2,yBase){
   var n=Math.max(2,Math.round(len/0.8));
   for(var i=0;i<=n;i++) box(g,0.045,0.95,0.045,-len/2+len*i/n,0.52,0,MAT.black);
 }
-
-for(var fl=1;fl<=2;fl++){
+/* exterior walls: north/west/east stay, south goes in southG for the cut view.
+   zSouth = south face of that floor (F2 reaches 6.2). */
+function shell(fl,zSouth,roomZNorth){
   var y=FY[fl],g=floorG[fl],sg=southG[fl];
-  box(g,10.55,0.3,10.55,0,y-0.15,0,MAT.trim);                        /* slab edge */
-  box(g,10,0.07,10,0,y+0.035,0,MAT.floor);
-  box(g,10.48,FH,0.26,0,y+FH/2,-5.13,MAT.wall);                      /* north */
-  box(g,0.26,FH,10.48,-5.13,y+FH/2,0,MAT.wall);                      /* west */
-  box(g,0.26,FH,10.48,5.13,y+FH/2,0,MAT.wall);                       /* east */
-  box(sg,10.48,FH,0.26,0,y+FH/2,5.13,MAT.wall);                      /* south (cut away) */
-  [[-5.13,-5.13],[5.13,-5.13],[-5.13,5.13],[5.13,5.13]].forEach(function(c){
-    box(g,0.42,FH,0.42,c[0],y+FH/2,c[1],MAT.stone);
-  });
-  /* side + north windows, placed per floor so no window lands in a bathroom wall run */
-  if(fl===1){
-    windowUnit(g,-5.28,y+1.85,-2.6,1.7,1.5,-Math.PI/2);
-    windowUnit(g,-5.28,y+1.85,2.6,1.9,1.6,-Math.PI/2);
-    windowUnit(g,5.28,y+1.85,-2.6,1.7,1.5,Math.PI/2);
-    windowUnit(g,5.28,y+1.85,2.6,1.9,1.6,Math.PI/2);
-    windowUnit(g,-3,y+1.9,-5.28,1.8,1.4,Math.PI);
-    windowUnit(g,3.1,y+1.9,-5.28,1.8,1.4,Math.PI);
-    windowUnit(g,0,y+2.15,-5.28,1.0,0.9,Math.PI);
-  }else{
-    /* F2: west bedroom (north wall solid, passage north of it)
-       + SW hall west; NE bedroom, small hall, master and
-       ensuite east; smaller toilet+laundry and bigger NE
-       bedroom north */
-    windowUnit(g,-5.28,y+1.95,-3.5,1.2,1.1,-Math.PI/2);
-    windowUnit(g,-5.28,y+1.85,0.5,1.9,1.6,-Math.PI/2);
-    windowUnit(g,-5.28,y+1.85,3.5,1.9,1.6,-Math.PI/2);
-    windowUnit(g,5.28,y+1.85,-3.5,1.8,1.5,Math.PI/2);
-    windowUnit(g,5.28,y+1.85,-0.25,1.9,1.6,Math.PI/2);
-    windowUnit(g,5.28,y+1.85,2.35,1.4,1.5,Math.PI/2);
-    windowUnit(g,5.28,y+2.15,4.15,0.9,0.9,Math.PI/2);
-    windowUnit(g,-3.3,y+1.9,-5.28,1.4,1.3,Math.PI);
-    windowUnit(g,-0.25,y+2.15,-5.28,1.0,0.9,Math.PI);
-    windowUnit(g,3.0,y+1.9,-5.28,1.8,1.4,Math.PI);
+  var depth=zSouth+5,cz=(zSouth-5)/2;
+  box(g,10.55,0.3,depth+0.55,0,y-0.15,cz,MAT.trim);
+  box(g,10,0.07,depth,0,y+0.035,cz,MAT.floor);
+  var h=(fl===3?3.0:FH);
+  if(fl<3){
+    box(g,10.48,h,0.26,0,y+h/2,-5.13,MAT.wall);
+    box(g,0.26,h,depth+0.48,-5.13,y+h/2,cz,MAT.wall);
+    box(g,0.26,h,depth+0.48,5.13,y+h/2,cz,MAT.wall);
+    box(sg,10.48,h,0.26,0,y+h/2,zSouth+0.13,MAT.wall);
+    [[-5.13,-5.13],[5.13,-5.13],[-5.13,zSouth+0.13],[5.13,zSouth+0.13]].forEach(function(c){
+      box(g,0.42,h,0.42,c[0],y+h/2,c[1],MAT.stone);
+    });
   }
 }
-/* south facade floor 1: dining window west, centre door, living TV wall east
-   with a window each side of the TV so the screen is not in front of glass */
-windowUnit(southG[1],-3.05,FY[1]+1.8,5.28,2.9,2.1,0);
-windowUnit(southG[1],0.95,FY[1]+1.8,5.28,0.9,2.1,0);
-windowUnit(southG[1],4.25,FY[1]+1.8,5.28,0.9,2.1,0);
-/* enclosed kitchen gets its own west window over the sink */
-windowUnit(floorG[1],-5.28,FY[1]+1.95,0.6,1.6,1.3,-Math.PI/2);
-(function frontDoor(){
-  var g=southG[1],y=FY[1];
-  box(g,1.85,2.75,0.16,0,y+1.38,5.3,MAT.black);
-  [-0.44,0.44].forEach(function(dx){
-    box(g,0.82,2.6,0.1,dx,y+1.32,5.36,M(0x6e3b26,0.55));
-    var gl=box(g,0.5,1.15,0.05,dx,y+1.95,5.42,MAT.glassWarm);glassMeshes.push(gl);
-    sph(g,0.055,dx>0?-0.1:0.1,y+1.15,5.46,M(0xd8b36a,0.3,0.85));
+/* F1 10x10 */
+shell(1,5);
+/* F1 windows: dining W+S, kitchen W, living E+S, bedroom E. North wall: no windows on any floor. */
+(function(){
+  var y=FY[1],g=floorG[1],sg=southG[1];
+  windowUnit(g,-5.28,y+1.85,3.0,2.2,1.6,-Math.PI/2);
+  windowUnit(g,-5.28,y+1.95,0,1.2,1.2,-Math.PI/2);
+  windowUnit(g,5.28,y+1.85,2.0,4.2,1.7,Math.PI/2);
+  windowUnit(g,5.28,y+1.85,-3.0,2.2,1.6,Math.PI/2);
+  windowUnit(sg,-3.25,y+1.8,5.28,1.7,2.0,0);
+  windowUnit(sg,3.0,y+1.8,5.28,2.0,2.1,0);
+  /* main door, south, centred on the corridor (x -0.9..0.6) */
+  box(sg,1.85,2.75,0.16,-0.15,y+1.38,5.3,MAT.black);
+  [-0.59,0.29].forEach(function(dx){
+    box(sg,0.82,2.6,0.1,dx,y+1.32,5.36,M(0x6e3b26,0.55));
+    var gl=box(sg,0.5,1.15,0.05,dx,y+1.95,5.42,MAT.glassWarm);glassMeshes.push(gl);
+    sph(sg,0.055,dx<0?-0.25:-0.05,y+1.15,5.46,M(0xd8b36a,0.3,0.85));
   });
-  box(g,3.1,0.16,1.35,0,y+3.0,5.75,MAT.woodDark);                    /* porch canopy */
-  [-1.35,1.35].forEach(function(dx){
-    cyl(g,0.07,0.07,2.95,dx,y+1.48,6.3,MAT.woodDark,10);
-    sph(g,0.14,dx,y+2.55,5.55,MAT.lamp);
+  sph(sg,0.14,-1.35,y+2.55,5.45,MAT.lamp);
+  sph(sg,0.14,1.05,y+2.55,5.45,MAT.lamp);
+})();
+/* F2 11.2 long: south face z=6.2. West half is the balcony (railing),
+   east half is the master bedroom south wall, flush with the balcony. */
+(function(){
+  var y=FY[2],g=floorG[2],sg=southG[2];
+  box(g,10.55,0.3,11.75,0,y-0.15,0.6,MAT.trim);
+  box(g,10,0.07,10,0,y+0.035,0,MAT.floor);                 /* rooms z -5..5 */
+  box(g,5,0.07,1.2,-2.5,y+0.035,5.6,MAT.stone);            /* balcony floor */
+  box(g,5,0.07,1.2,2.5,y+0.035,5.6,MAT.floor);             /* master extension */
+  box(g,10.48,FH,0.26,0,y+FH/2,-5.13,MAT.wall);
+  box(g,0.26,FH,11.68,-5.13,y+FH/2,0.6,MAT.wall);
+  box(g,0.26,FH,11.68,5.13,y+FH/2,0.6,MAT.wall);
+  box(sg,5.24,FH,0.26,2.62,y+FH/2,6.33,MAT.wall);          /* master south wall */
+  [[-5.13,-5.13],[5.13,-5.13],[5.13,6.33]].forEach(function(c){
+    box(g,0.42,FH,0.42,c[0],y+FH/2,c[1],MAT.stone);
   });
-  var plaque=box(g,1.15,0.42,0.07,1.62,y+2.45,5.32,MAT.woodDark);
+  /* tea hall + corridor wall at z=5, west half: sliding door + glass door */
+  box(sg,0.85,FH,0.26,-4.8,y+FH/2,5.13,MAT.wall);
+  box(sg,1.9,FH,0.26,-0.95,y+FH/2,5.13,MAT.wall);
+  box(sg,2.3,0.62,0.26,-3.25,y+FH-0.31,5.13,MAT.wall);
+  box(sg,1.0,0.62,0.26,-0.75,y+FH-0.31,5.13,MAT.wall);
+  windowUnit(sg,-3.25,y+1.34,5.28,2.3,2.68,0);             /* tea hall sliding door */
+  windowUnit(sg,-0.75,y+1.34,5.28,1.0,2.68,0);             /* corridor glass door */
+  /* balcony railing: south + west, 1.2 x 5.0 */
+  railing(g,-5.05,6.2,0.05,6.2,y);
+  railing(g,-5.05,5.0,-5.05,6.2,y);
+  cyl(g,0.3,0.38,0.5,-4.55,y+0.25,5.75,M(0xa85f43,0.9),14);
+  sph(g,0.5,-4.55,y+0.92,5.75,MAT.leaf2,0.9);
+  rbox(g,0.6,0.5,0.55,-3.4,y+0.32,5.7,M(0x8a6f5c,0.9));
+  rbox(g,0.6,0.5,0.55,-2.2,y+0.32,5.7,M(0x8a6f5c,0.9));
+  cyl(g,0.32,0.32,0.07,-2.8,y+0.58,5.7,MAT.wood,18);
+  /* F2 windows per plan */
+  windowUnit(g,-5.28,y+1.85,3.5,1.4,1.5,-Math.PI/2);       /* tea hall west */
+  windowUnit(g,-5.28,y+1.85,0.5,1.8,1.5,-Math.PI/2);       /* west bedroom */
+  windowUnit(g,-5.28,y+1.9,-3.0,2.4,1.4,-Math.PI/2);       /* stair west */
+  windowUnit(g,5.28,y+1.85,3.5,2.0,1.6,Math.PI/2);         /* master east */
+  windowUnit(g,5.28,y+1.85,0.5,2.0,1.6,Math.PI/2);         /* small living east */
+  windowUnit(g,5.28,y+1.85,-3.0,1.7,1.5,Math.PI/2);        /* NE room east */
+  /* north wall: no windows */
+  windowUnit(sg,2.1,y+1.85,6.48,1.8,1.7,0);                /* master south */
+  windowUnit(sg,4.15,y+2.15,6.48,0.9,0.9,0);               /* ensuite south */
 })();
-/* south facade floor 2 per sketch: SW hall sliding door + window
-   west, master sliding door east, ensuite small window SE corner */
-windowUnit(southG[2],-3.5,FY[2]+1.62,5.28,2.4,2.55,0);
-windowUnit(southG[2],-0.75,FY[2]+1.8,5.28,1.7,1.9,0);
-windowUnit(southG[2],1.8,FY[2]+1.62,5.28,2.2,2.55,0);
-windowUnit(southG[2],4.05,FY[2]+2.15,5.28,1.0,0.9,0);
-/* balcony (floor 2, full south front; one divider at x=0.5:
-   SW-hall section west, master section east) */
-(function balcony(){
-  var g=floorG[2],y=FY[2];
-  box(g,10.3,0.26,1.85,0,y-0.13,6.1,MAT.trim);
-  box(g,10.1,0.07,1.7,0,y+0.03,6.1,MAT.stone);
-  railing(g,-5.05,6.95,5.05,6.95,y);
-  railing(g,-5.05,5.25,-5.05,6.95,y);
-  railing(g,5.05,5.25,5.05,6.95,y);
-  railing(g,0.5,5.25,0.5,6.95,y);                                   /* hall | master divider */
-  cyl(g,0.32,0.4,0.5,-4.55,y+0.25,6.5,M(0xa85f43,0.9),14);
-  sph(g,0.52,-4.55,y+0.95,6.5,MAT.leaf2,0.9);
-  rbox(g,0.62,0.5,0.6,-3.55,y+0.32,6.45,M(0x8a6f5c,0.9));           /* SW-hall-side chairs */
-  rbox(g,0.62,0.5,0.6,-2.05,y+0.32,6.45,M(0x8a6f5c,0.9));
-  cyl(g,0.34,0.34,0.07,-2.8,y+0.58,6.45,MAT.wood,18);
-  rbox(g,0.62,0.5,0.6,1.15,y+0.32,6.45,M(0x7d9b76,0.9));            /* master-side chairs */
-  rbox(g,0.62,0.5,0.6,2.45,y+0.32,6.45,M(0x7d9b76,0.9));
-  cyl(g,0.34,0.34,0.07,1.8,y+0.58,6.45,MAT.wood,18);
-  cyl(g,0.32,0.4,0.5,4.5,y+0.25,6.5,M(0xa85f43,0.9),14);
-  sph(g,0.52,4.5,y+0.95,6.5,MAT.leaf2,0.9);
-})();
-
-/* floor 3 per sketch: 4.0m-deep room band on the north side
-   (stair+storage 3.5 + bath 1.5 + bedroom 5.0 = 10m wide),
-   6.0 x 10m terrace on the south side */
-(function floor3(){
+/* F3: north room band z -5..-1, south terrace z -1..5 */
+(function(){
   var y=FY[3],g=floorG[3],sg=southG[3];
   box(g,10.55,0.3,10.55,0,y-0.15,0,MAT.trim);
-  box(g,10,0.07,4,0,y+0.035,-3,MAT.floor);                           /* room floor */
-  box(g,10,0.07,6,0,y+0.035,2,MAT.stone);                            /* terrace floor */
+  box(g,10,0.07,4,0,y+0.035,-3,MAT.floor);
+  box(g,10,0.07,6,0,y+0.035,2,MAT.stone);
   box(g,10.48,3.0,0.26,0,y+1.5,-5.13,MAT.wall);
   box(g,0.26,3.0,4.3,-5.13,y+1.5,-3,MAT.wall);
   box(g,0.26,3.0,4.3,5.13,y+1.5,-3,MAT.wall);
-  /* room south wall at z=-1, with a 0.9m terrace door from the
-     stair/storage landing (x -4.35..-3.45) */
-  box(sg,0.89,3.0,0.26,-4.795,y+1.5,-1,MAT.wall);
-  box(sg,8.69,3.0,0.26,0.895,y+1.5,-1,MAT.wall);
-  box(sg,0.9,0.8,0.26,-3.9,y+2.6,-1,MAT.wall);                       /* header over terrace door */
-  windowUnit(sg,-2.2,y+1.7,-0.84,1.4,1.4,0);                         /* storage window */
-  windowUnit(sg,-0.75,y+1.9,-0.84,0.8,0.9,0);                        /* lobby window */
-  windowUnit(sg,2.5,y+1.62,-0.84,2.4,2.55,0);                        /* bedroom sliding door to terrace */
-  windowUnit(sg,4.3,y+1.7,-0.84,0.9,1.4,0);
-  windowUnit(g,-3.3,y+1.7,-5.28,1.4,1.2,Math.PI);                    /* stairwell window */
-  windowUnit(g,-0.75,y+1.9,-5.28,0.8,0.9,Math.PI);                   /* bath window */
-  windowUnit(g,2.5,y+1.7,-5.28,1.9,1.4,Math.PI);                     /* bedroom north window */
-  windowUnit(g,-5.28,y+1.7,-3,1.8,1.5,-Math.PI/2);
-  windowUnit(g,5.28,y+1.7,-3,1.8,1.5,Math.PI/2);
-  /* terrace railing + pergola */
+  /* room south wall z=-1: terrace door at the toilet passage
+     (x -1.1..-0.3), bedroom sliding door x 1.5..3.5, rest solid */
+  box(sg,3.9,3.0,0.26,-3.05,y+1.5,-1,MAT.wall);
+  box(sg,1.8,3.0,0.26,0.6,y+1.5,-1,MAT.wall);
+  box(sg,1.5,3.0,0.26,4.25,y+1.5,-1,MAT.wall);
+  box(sg,0.8,0.8,0.26,-0.7,y+2.6,-1,MAT.wall);
+  box(sg,2.0,0.45,0.26,2.5,y+2.78,-1,MAT.wall);
+  windowUnit(sg,2.5,y+1.28,-0.84,2.0,2.55,0);
+  windowUnit(sg,-3.25,y+1.7,-0.84,1.6,1.4,0);
+  /* north wall: no windows */
+  windowUnit(g,-5.28,y+1.7,-4.2,0.8,1.1,-Math.PI/2);
+  windowUnit(g,5.28,y+1.7,-3,2.0,1.5,Math.PI/2);
   railing(g,-5.1,5.1,5.1,5.1,y);
   railing(g,-5.1,-0.9,-5.1,5.1,y);
   railing(g,5.1,-0.9,5.1,5.1,y);
@@ -629,9 +538,8 @@ windowUnit(southG[2],4.05,FY[2]+2.15,5.28,1.0,0.9,0);
   box(g,4.6,0.16,0.16,-2.65,y+2.42,4.7,MAT.woodDark);
   box(g,4.6,0.16,0.16,-2.65,y+2.42,0.7,MAT.woodDark);
 })();
-
-/* pitched roof over the floor-3 room band (ridge at z=-3) */
-(function roof(){
+/* pitched roof over the F3 north band, ridge z=-3 */
+(function(){
   var y=FY[3]+3.0;
   var south=box(roofG,11.3,0.18,3.1,0,y+0.81,-1.85,MAT.roof);south.rotation.x=0.61;
   var north=box(roofG,11.3,0.18,3.1,0,y+0.81,-4.15,MAT.roof);north.rotation.x=-0.61;
@@ -639,115 +547,126 @@ windowUnit(southG[2],4.05,FY[2]+2.15,5.28,1.0,0.9,0);
   [-5.24,5.24].forEach(function(x){
     var shape=new THREE.Shape();
     shape.moveTo(-2.3,0);shape.lineTo(2.3,0);shape.lineTo(0,1.62);shape.closePath();
-    var geo=new THREE.ExtrudeGeometry(shape,{depth:0.22,bevelEnabled:false});
-    var m=new THREE.Mesh(geo,MAT.wall);
+    var m=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:0.22,bevelEnabled:false}),MAT.wall);
     m.rotation.y=Math.PI/2;m.position.set(x,y,-3);
     m.castShadow=true;m.receiveShadow=true;roofG.add(m);
   });
-  box(roofG,0.7,1.1,0.7,3.9,y+1.5,-3.9,M(0x9a5a48,0.9));              /* chimney */
+  box(roofG,0.7,1.1,0.7,3.9,y+1.5,-3.9,M(0x9a5a48,0.9));
   box(roofG,0.9,0.16,0.9,3.9,y+2.1,-3.9,MAT.trim);
-  /* solar panel on south slope */
   var sp=box(roofG,3.4,0.08,1.7,2.6,y+0.92,-2.0,M(0x1d3550,0.25,0.6));sp.rotation.x=0.61;
 })();
 
-/* interior partitions + stairs
-   Dimension grid (metres, x west->east -5..5, z north->south -5..5).
-   Living room is the biggest room: 4.8x5.6=26.9 sqm; F1 master
-   4.8x4.4=21.1 incl. ensuite; kitchen 3.0x2.4=7.2.
-   Three-flight stair well NW 3.5x3.0=10.5 on every floor, aligned
-   vertically; entry south-east, arrival south-west into the hall,
-   never inside a bedroom. F1 public toilet (about 3.5 sqm) sits
-   under flight 3 + the NW landing, door east into the stair hall,
-   clear of the stair entry. */
+/* ---------- three-flight stair, well x -5..-1.5, z -5..-1 (3.5 x 4.0)
+   Flight 1 south strip rises west (10 steps), flight 2 west strip
+   rises north (8 steps), flight 3 north strip rises east (10 steps).
+   On F3 the north flight is the storage room instead. ---------- */
+function threeFlightStairs(parent,yBase,topFloor){
+  var i,top,rise=FH/28;
+  for(i=0;i<10;i++){ /* flight 1: entry at south-east, rises west */
+    top=yBase+rise*(i+1);
+    box(parent,0.25,0.15,1.2,-1.62-i*0.23,top-0.075,-1.6,MAT.woodLight);
+  }
+  box(parent,1.2,0.15,1.2,-4.4,yBase+rise*10-0.075,-1.6,MAT.woodLight); /* SW landing */
+  for(i=0;i<8;i++){ /* flight 2: west strip, rises north */
+    top=yBase+rise*(10+i+1);
+    box(parent,1.2,0.15,0.22,-4.4,top-0.075,-2.3-i*0.2,MAT.woodLight);
+  }
+  box(parent,1.2,0.15,1.2,-4.4,yBase+rise*18-0.075,-4.4,MAT.woodLight); /* NW landing */
+  if(!topFloor){
+    for(i=0;i<10;i++){ /* flight 3: north strip, rises east */
+      top=yBase+rise*(18+i+1);
+      box(parent,0.25,0.15,1.2,-3.68+i*0.23,top-0.075,-4.4,MAT.woodLight);
+    }
+  }
+  /* handrails on the open well edges */
+  railing(parent,-3.8,-2.2,-1.55,-2.2,yBase+0.55);
+  railing(parent,-3.8,-3.8,-3.8,-2.2,yBase+1.15);
+  if(!topFloor)railing(parent,-3.8,-3.8,-1.55,-3.8,yBase+1.75);
+}
+function doorLeaf(parent,hx,hz,ry,w,yBase,glass){
+  var leaf=grp(parent,hx,yBase,hz,ry);
+  rbox(leaf,w-0.05,2.04,0.055,w/2,1.03,0,glass?MAT.woodDark:M(0x9a6238,0.65));
+  if(glass){
+    var gl=box(leaf,w*0.62,1.35,0.075,w/2,1.4,0,MAT.glassWarm);
+    gl.castShadow=false;glassMeshes.push(gl);
+  }else{
+    [0.04,-0.04].forEach(function(pz){
+      box(leaf,w*0.6,0.76,0.025,w/2,1.47,pz,MAT.woodLight);
+      box(leaf,w*0.6,0.76,0.025,w/2,0.58,pz,MAT.woodLight);
+    });
+  }
+  sph(leaf,0.045,w-0.14,1.05,0.075,M(0xd8b36a,0.3,0.85));
+  return leaf;
+}
+/* ---------- interior partitions, exactly per the latest plans ---------- */
 (function partitions(){
-  var y1=FY[1],y2=FY[2],y3=FY[3];
+  var y1=FY[1],y2=FY[2],y3=FY[3],H=3.05;
   /* ---- F1 ---- */
-  wallSeg(floorG[1],2.6,-0.6,4.8,true,y1,3.05);                      /* living | master */
-  wallSeg(floorG[1],0.2,-3.3,3.4,false,y1,3.05);                     /* master west, door gap z -1.6..-0.8 */
-  wallSeg(floorG[1],0.2,-0.7,0.2,false,y1,3.05);
-  wallSeg(floorG[1],2.8,-4.4,1.2,false,y1,3.05);                     /* ensuite west, door gap z -3.8..-3.0 */
-  wallSeg(floorG[1],3.9,-3.0,2.2,true,y1,3.05);                      /* ensuite south */
-  wallSeg(floorG[1],-4.475,1.8,1.05,true,y1,3.05);                   /* kitchen south, door gap x -3.95..-3.05 to dining */
-  wallSeg(floorG[1],-2.525,1.8,1.05,true,y1,3.05);
-  wallSeg(floorG[1],-2.0,0.6,2.4,false,y1,3.05);                      /* kitchen east solid */
-  wallSeg(floorG[1],-3.0,-0.6,4.0,true,y1,3.05);                     /* kitchen/pantry north | stair hall */
-  wallSeg(floorG[1],-1.5,-3.5,3.0,false,y1,3.05);                    /* stair well east | corridor */
-  /* public toilet under flight 3 + NW landing, door east to stair hall */
-  wallSeg(floorG[1],-3.4,-3.65,0.9,false,y1,2.2);                    /* toilet east, door gap z -3.2..-2.4 */
-  wallSeg(floorG[1],-4.2,-2.4,1.6,true,y1,2.2);                      /* toilet south */
-  wallSeg(floorG[1],-4.1,-4.55,0.9,false,y1,2.2);                    /* shower corner east */
-  wallSeg(floorG[1],-3.25,-4.1,1.7,true,y1,2.2);                     /* under north flight: store cupboard front */
-  threeFlightStairs(floorG[1],y1);
-  /* ---- F2 revised (south = balcony side):
-     Public toilet+laundry shrinks to x -1.5..1.0 (2.5x3.0=7.5)
-     and the NE bedroom grows to x 1.0..5 (4.0x3.0=12.0).
-     West bedroom x -5..-1.0, z -1.0..2.0 (4.0x3.0=12.0) gets a
-     SOLID north wall at z=-1.0 (no door, no opening); north of
-     that wall a 1.0m-wide open passage (x -5..-1.0, z -2..-1.0)
-     runs along the south side of the stair well, so stair
-     arrival (SW corner) and entry up (SE corner) both open into
-     the passage, which runs east into the small hall with no
-     wall enclosing it. Small hall east x -1.0..5, z -2..1.5
-     (6.0x3.5=21.0) and SW hall x -5..0.5, z 2.0..5
-     (5.5x3.0=16.5) are CONNECTED with no wall between them:
-     the 1.5m-wide throat x -1.0..0.5, z 1.5..2.0 is left fully
-     open (no wall segment at z=1.5 or z=2.0 there). Master SE
-     (x 0.5..5, z 1.5..5) unchanged, ensuite in the SE corner,
-     door in its north wall at the west end, sliding door to the
-     balcony east section. No dining room on F2.
-     Areas: passage 4.0 + small hall 21.0 + throat 0.75 +
-     SW hall 16.5 + west bedroom 12.0 + master 15.75 +
-     NE bed 12.0 + toilet/laundry 7.5 + stair 10.5 = 100. ---- */
-  wallSeg(floorG[2],-3,-1,4.0,true,y2,3.05);                       /* west bedroom NORTH wall, solid | passage */
-  wallSeg(floorG[2],-1,0,2.0,false,y2,3.05);                       /* west bedroom east, door gap z 1.0..1.8 */
-  wallSeg(floorG[2],-1,1.9,0.2,false,y2,3.05);
-  wallSeg(floorG[2],-3,2,4.0,true,y2,3.05);                        /* west bedroom | SW hall, solid */
-  /* no wall at z=1.5 / z=2.0 for x -1.0..0.5: small hall and
-     SW hall connect through the open 1.5m-wide throat */
-  wallSeg(floorG[2],-1.5,-3.5,3.0,false,y2,3.05);                  /* stair well east | toilet+laundry */
-  wallSeg(floorG[2],-1.1,-2,0.8,true,y2,3.05);                     /* toilet south, door gap x -0.7..0.1 */
-  wallSeg(floorG[2],0.55,-2,0.9,true,y2,3.05);
-  wallSeg(floorG[2],1,-3.5,3.0,false,y2,3.05);                     /* toilet | NE bedroom west */
-  wallSeg(floorG[2],1.2,-2,0.4,true,y2,3.05);                      /* NE bedroom south, door gap x 1.4..2.2 */
-  wallSeg(floorG[2],3.6,-2,2.8,true,y2,3.05);
-  wallSeg(floorG[2],0.5,3.25,3.5,false,y2,3.05);                   /* SW hall | master west */
-  wallSeg(floorG[2],0.55,1.5,0.1,true,y2,3.05);                    /* master north, door gap x 0.6..1.4 */
-  wallSeg(floorG[2],3.2,1.5,3.6,true,y2,3.05);
-  wallSeg(floorG[2],3.1,3.75,0.9,false,y2,3.05);                   /* ensuite west, door gap z 4.2..5 */
-  wallSeg(floorG[2],4.05,3.3,1.9,true,y2,3.05);                    /* ensuite north */
-  threeFlightStairs(floorG[2],y2);
-  railing(floorG[2],-4.1,-2,-2.4,-2,y2);                           /* guard centre void; arrival west + entry east open into the passage */
-  /* ---- F3 per sketch: north room band 4.0m deep, segments
-     3.5 stair+storage + 1.5 bath + 5.0 bedroom (4.0x5.0=20.0),
-     south terrace 6.0x10=60. Three-flight stair well 3.5x3.0
-     aligns with F2, with a 3.5x1.0 storage hall south of it; a
-     1.5x1.0 lobby carved from the bath strip so the bedroom is
-     reached indoors, not only across the terrace.
-     Areas: 10.5+3.5+4.5+1.5+20.0+60.0 = 100. ---- */
-  wallSeg(floorG[3],-1.5,-3.5,3.0,false,y3,2.85);                   /* stair/storage | bath */
-  wallSeg(floorG[3],-1.5,-1.95,0.1,false,y3,2.85);                  /* storage | lobby, door gap z -1.9..-1.1 */
-  wallSeg(floorG[3],-1.5,-1.05,0.1,false,y3,2.85);
-  wallSeg(floorG[3],-1.3,-2,0.4,true,y3,2.85);                      /* bath south, door gap x -1.1..-0.3 */
-  wallSeg(floorG[3],-0.15,-2,0.3,true,y3,2.85);
-  wallSeg(floorG[3],0,-3.45,3.1,false,y3,2.85);                     /* bath+lobby | bedroom, door gap z -1.9..-1.1 */
-  wallSeg(floorG[3],0,-1.05,0.1,false,y3,2.85);
-  railing(floorG[3],-4.1,-2,-1.5,-2,y3);                             /* guard centre + east void, arrival west stays open */
+  wallX(floorG[1],-5,-3.6,1,y1,H); wallX(floorG[1],-2.7,-1.5,1,y1,H); /* dining|kitchen, door gap */
+  wallX(floorG[1],-1.5,1,1,y1,H);                                    /* corridor/living cross wall */
+  wallX(floorG[1],-5,-1.5,-1,y1,H);                                  /* kitchen|stair */
+  wallZ(floorG[1],-2.5,-1,-3.8,y1,2.1);                              /* toilet east wall */
+  wallX(floorG[1],-5,-4.7,-2.5,y1,2.1); wallX(floorG[1],-3.9,-1.5,-2.5,y1,2.1); /* toilet north, door gap */
+  wallZ(floorG[1],-5,-1,0,y1,H);                                     /* corridor|living+bedroom east strip */
+  /* bedroom door gap is cut visually by the leaf below; overlay a
+     wall-coloured break is not possible, so rebuild east wall in parts */
+  floorG[1].children.pop();
+  wallZ(floorG[1],-1.2,5,0,y1,H);
+  wallZ(floorG[1],-5,-2.1,0,y1,H);
+  wallX(floorG[1],0,0.2,-1,y1,H); wallX(floorG[1],2.1,5,-1,y1,H);    /* living|bedroom, wide opening */
+  threeFlightStairs(floorG[1],y1,false);
+  doorLeaf(floorG[1],-3.6,1,-0.7,0.9,y1);                            /* kitchen door */
+  doorLeaf(floorG[1],-4.7,-2.5,0.8,0.8,y1);                          /* toilet door */
+  doorLeaf(floorG[1],0,-1.2,2.2,0.9,y1);                             /* bedroom door, from corridor */
+
+  /* ---- F2 ---- */
+  wallX(floorG[2],-5,-1.5,2,y2,H);                                   /* tea hall | west bedroom */
+  wallX(floorG[2],-5,-1.5,-1,y2,H);                                  /* west bedroom | stair */
+  wallZ(floorG[2],-0.1,2,-1.5,y2,H);                                 /* corridor | west bedroom east */
+  wallZ(floorG[2],-5,-2.2,-1.5,y2,H);                                /* corridor | stair east (entry gap between) */
+  wallZ(floorG[2],2,6.2,0,y2,H);                                     /* corridor/tea | master west */
+  wallX(floorG[2],0.9,5,2,y2,H);                                     /* master | small living, door gap x 0..0.9 */
+  wallZ(floorG[2],-3.5,-2.7,0,y2,H); wallZ(floorG[2],-5,-4.3,0,y2,H);/* public toilet west, door gap */
+  wallX(floorG[2],0,1.5,-2.7,y2,H);                                  /* public toilet south */
+  wallZ(floorG[2],-1.9,-1,1.5,y2,H); wallZ(floorG[2],-5,-2.8,1.5,y2,H);/* NE room west, door gap */
+  wallX(floorG[2],1.5,5,-1,y2,H);                                    /* small living | NE room */
+  wallX(floorG[2],3.3,5,5.1,y2,H);                                   /* ensuite north */
+  wallZ(floorG[2],5.9,6.2,3.3,y2,H);                                 /* ensuite west, door gap z 5.1..5.9 */
+  threeFlightStairs(floorG[2],y2,false);
+  doorLeaf(floorG[2],-1.5,-0.1,2.4,0.9,y2);                          /* west bedroom door */
+  doorLeaf(floorG[2],0,2,-0.8,0.9,y2);                               /* master door */
+  doorLeaf(floorG[2],0,-3.5,2.2,0.8,y2);                             /* public toilet door */
+  doorLeaf(floorG[2],1.5,-1.9,2.2,0.9,y2);                           /* NE room door */
+  doorLeaf(floorG[2],3.3,5.1,0.7,0.8,y2);                            /* ensuite door */
+
+  /* ---- F3: bath moved 1.5m east (x 0..1.5); 1.5m passage x -1.5..0
+     runs north to the storage door in its east wall. Bedroom x 1.5..5. ---- */
+  wallZ(floorG[3],-1.4,-1,-1.5,y3,2.85); wallZ(floorG[3],-4,-2.2,-1.5,y3,2.85);
+  wallZ(floorG[3],-5,-4.8,-1.5,y3,2.85);                             /* stair|passage, opening + storage door gaps */
+  wallZ(floorG[3],-5,-2.5,0,y3,2.85);                                /* passage|bath */
+  wallZ(floorG[3],-1.4,-1,1.5,y3,2.85); wallZ(floorG[3],-5,-2.2,1.5,y3,2.85); /* bath/lobby|bedroom, door gap */
+  wallX(floorG[3],0,0.4,-2.5,y3,2.85); wallX(floorG[3],1.2,1.5,-2.5,y3,2.85);/* bath south, door gap */
+  wallX(floorG[3],-3.3,-1.5,-3.8,y3,2.85);                           /* storage south */
+  wallZ(floorG[3],-5,-3.8,-3.3,y3,2.85);                             /* storage west, old door sealed */
+  threeFlightStairs(floorG[3],y3,true);
+  doorLeaf(floorG[3],-0.7,-1,2.6,0.8,y3,true);                       /* terrace door at passage south end */
+  doorLeaf(floorG[3],1.5,-1.4,2.2,0.8,y3);                           /* bedroom door, west wall */
+  doorLeaf(floorG[3],0.4,-2.5,-0.8,0.8,y3);                          /* bath door */
+  doorLeaf(floorG[3],-1.5,-4,2.0,0.8,y3);                            /* storage door, east wall */
 })();
-/* ---------- furniture ---------- */
-function grp(parent,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
+
+/* ---------- furniture helpers ---------- */
 function rug(parent,x,y,z,w,d,color){var m=box(parent,w,0.035,d,x,y+0.06,z,M(color,1));m.castShadow=false;return m;}
 function bed(parent,x,y,z,ry,blanket,w){
   w=w||1.8;var g=grp(parent,x,y,z,ry);
   rbox(g,w,0.34,2.15,0,0.28,0,MAT.woodDark);
   rbox(g,w-0.08,0.26,2.05,0,0.56,0,M(0xf3ecdc,0.95));
   rbox(g,w-0.04,0.16,1.35,0,0.66,0.34,M(blanket,0.95));
-  rbox(g,w-0.04,0.1,0.34,0,0.72,-0.28,M(blanket,0.95));
   rbox(g,w*0.38,0.15,0.52,-w*0.24,0.72,-0.72,M(0xfbf7ec,0.95));
   rbox(g,w*0.38,0.15,0.52,w*0.24,0.72,-0.72,M(0xfbf7ec,0.95));
   rbox(g,w,1.05,0.14,0,0.72,-1.12,MAT.wood);
   [-1,1].forEach(function(s){
     rbox(g,0.46,0.5,0.42,s*(w/2+0.32),0.3,-0.82,MAT.woodLight);
-    cyl(g,0.05,0.07,0.3,s*(w/2+0.32),0.72,-0.82,MAT.black,10);
     cyl(g,0.17,0.21,0.24,s*(w/2+0.32),0.98,-0.82,MAT.lamp,14);
   });
   return g;
@@ -772,7 +691,6 @@ function deskSet(parent,x,y,z,ry){
   scr.castShadow=false;
   rbox(g,0.52,0.09,0.5,0,0.47,0.62,M(0x51606e,0.9));
   rbox(g,0.52,0.62,0.09,0,0.85,0.88,M(0x51606e,0.9));
-  cyl(g,0.04,0.04,0.45,0,0.24,0.62,MAT.black,10);
   return g;
 }
 function sofa(parent,x,y,z,ry,color,len){
@@ -781,8 +699,6 @@ function sofa(parent,x,y,z,ry,color,len){
   rbox(g,len,0.72,0.26,0,0.86,-0.42,mat);
   rbox(g,0.28,0.34,1.02,-len/2+0.14,0.78,0,mat);
   rbox(g,0.28,0.34,1.02,len/2-0.14,0.78,0,mat);
-  var n=Math.max(2,Math.round(len/0.9));
-  for(var i=0;i<n;i++) rbox(g,len/n-0.16,0.18,0.78,-len/2+len/n*(i+0.5),0.72,0.05,M(color,0.95));
   rbox(g,0.44,0.44,0.16,-len/2+0.55,0.92,-0.24,M(0xe0a458,0.95));
   rbox(g,0.44,0.44,0.16,len/2-0.55,0.92,-0.24,M(0xa8b89a,0.95));
   return g;
@@ -817,70 +733,20 @@ function diningSet(parent,x,y,z){
   });});
   cyl(g,0.16,0.2,0.1,0,0.86,0,M(0xe8e2d2,0.6),16);
   sph(g,0.09,-0.08,0.96,0.05,M(0xe8834b,0.7));sph(g,0.09,0.1,0.96,-0.04,M(0xc94f42,0.7));
-  sph(g,0.09,0,1.04,0.08,M(0xf2b84b,0.7));
   return g;
 }
-/* enclosed kitchen fitted inside its 3.0 x 2.4 m room (centre x,z):
-   L counter west + north (4.2m of worktop), sink under the west window,
-   hob on the north counter, fridge by the door: short work triangle,
-   no island blocking the door swing */
-function kitchen(parent,x,y,z){
-  var g=grp(parent,x,y,z,0),cab=M(0xe4ddcc,0.7),top=M(0x4c4c4c,0.35);
-  rbox(g,0.6,0.92,2.4,-1.2,0.46,0,cab);                              /* west counter */
-  box(g,0.66,0.07,2.44,-1.2,0.96,0,top);
-  rbox(g,2.4,0.92,0.6,0.3,0.46,-0.9,cab);                            /* north counter */
-  box(g,2.44,0.07,0.66,0.3,0.96,-0.9,top);
-  box(g,0.42,0.06,0.72,-1.2,0.99,0,M(0xb9c0c8,0.3,0.8));             /* sink under west window */
-  cyl(g,0.035,0.035,0.34,-1.42,1.16,0,M(0xb9c0c8,0.3,0.8),10);
-  box(g,0.4,0.04,0.55,-1.2,1.02,0.78,MAT.woodLight);                 /* chopping board */
-  box(g,0.8,0.05,0.5,0.1,1.0,-0.9,M(0x2c2f33,0.3,0.5));              /* hob */
-  cyl(g,0.17,0.17,0.05,-0.1,1.04,-0.9,MAT.black,18);
-  cyl(g,0.12,0.12,0.05,0.3,1.04,-0.9,MAT.black,18);
-  cyl(g,0.14,0.16,0.18,-0.1,1.14,-0.9,M(0xb9c0c8,0.3,0.8),16);       /* pot */
-  box(g,0.9,0.12,0.52,0.1,1.95,-0.95,M(0xc7ccd2,0.35,0.6));          /* extractor hood */
-  box(g,0.32,0.85,0.32,0.1,2.42,-1.02,M(0xc7ccd2,0.35,0.6));
-  rbox(g,1.3,0.9,0.34,0.85,2.2,-1.03,M(0xdccfb4,0.8));               /* wall cabinets */
-  rbox(g,0.72,1.95,0.68,1.1,0.98,0.82,M(0xc7ccd2,0.35,0.6));         /* fridge, SE corner */
-  box(g,0.05,1.6,0.05,0.72,1.0,0.55,MAT.black);
-  return g;
-}
-function bathSet(parent,x,y,z,ry,withTub){
-  var g=grp(parent,x,y,z,ry);
-  box(g,2.2,0.05,2.6,0,0.09,0,M(0xc9d4d6,0.5));
-  if(withTub){
-    rbox(g,0.82,0.58,1.75,-0.6,0.36,-0.25,MAT.white);
-    rbox(g,0.62,0.2,1.5,-0.6,0.58,-0.25,M(0xa9cdd8,0.25));
-  }else{
-    box(g,0.95,0.1,0.95,-0.55,0.14,-0.7,MAT.white);
-    var gl=box(g,0.95,2.0,0.04,-0.55,1.1,-0.22,MAT.glassDay);gl.castShadow=false;
-    cyl(g,0.16,0.16,0.05,-0.55,2.05,-0.95,M(0xb9c0c8,0.3,0.8),16);
-  }
-  rbox(g,0.55,0.42,0.68,0.68,0.3,-0.85,MAT.white);
-  rbox(g,0.55,0.62,0.2,0.68,0.62,-1.12,MAT.white);
-  cyl(g,0.24,0.2,0.12,0.68,0.55,-0.72,MAT.white,16);
-  rbox(g,1.05,0.82,0.52,0.45,0.48,0.85,M(0xe4ddcc,0.7));
-  cyl(g,0.27,0.22,0.14,0.45,0.94,0.85,MAT.white,18);
-  box(g,0.85,1.0,0.05,0.45,1.65,1.12,M(0xbcd2da,0.15,0.4));
-  return g;
-}
-/* compact bathroom that fits a measured rectangle w (x) by d (z) */
 function bathCompact(parent,cx,y,cz,w,d){
   var g=grp(parent,cx,y,cz,0);
   box(g,w-0.06,0.05,d-0.06,0,0.09,0,M(0xc9d4d6,0.5));
-  /* shower, north-west corner */
-  var sw=Math.min(0.95,w*0.44);
+  var sw=Math.min(0.9,w*0.44,d*0.44);
   box(g,sw,0.1,sw,-w/2+sw/2+0.04,0.14,-d/2+sw/2+0.04,MAT.white);
-  var gl1=box(g,0.04,1.95,sw,-w/2+sw+0.06,1.1,-d/2+sw/2+0.04,MAT.glassDay);gl1.castShadow=false;
-  var gl2=box(g,sw,1.95,0.04,-w/2+sw/2+0.04,1.1,-d/2+sw+0.06,MAT.glassDay);gl2.castShadow=false;
-  cyl(g,0.15,0.15,0.05,-w/2+0.3,2.02,-d/2+0.3,M(0xb9c0c8,0.3,0.8),16);
-  /* toilet, north-east corner */
-  rbox(g,0.52,0.6,0.18,w/2-0.34,0.62,-d/2+0.16,MAT.white);
-  cyl(g,0.22,0.17,0.4,w/2-0.34,0.32,-d/2+0.52,MAT.white,16);
-  cyl(g,0.24,0.24,0.07,w/2-0.34,0.55,-d/2+0.52,MAT.white,16);
-  /* basin vanity, south-east corner */
-  rbox(g,0.92,0.8,0.48,w/2-0.52,0.46,d/2-0.3,M(0xe4ddcc,0.7));
-  cyl(g,0.26,0.21,0.14,w/2-0.52,0.92,d/2-0.3,MAT.white,18);
-  box(g,0.8,0.95,0.05,w/2-0.52,1.62,d/2-0.05,M(0xbcd2da,0.15,0.4));
+  var gl=box(g,0.04,1.9,sw,-w/2+sw+0.06,1.08,-d/2+sw/2+0.04,MAT.glassDay);gl.castShadow=false;
+  cyl(g,0.14,0.14,0.05,-w/2+0.28,1.98,-d/2+0.28,M(0xb9c0c8,0.3,0.8),16);
+  rbox(g,0.5,0.58,0.17,w/2-0.33,0.6,-d/2+0.15,MAT.white);
+  cyl(g,0.21,0.16,0.4,w/2-0.33,0.32,-d/2+0.5,MAT.white,16);
+  rbox(g,0.88,0.8,0.46,w/2-0.5,0.46,d/2-0.29,M(0xe4ddcc,0.7));
+  cyl(g,0.25,0.2,0.14,w/2-0.5,0.92,d/2-0.29,MAT.white,18);
+  box(g,0.76,0.92,0.05,w/2-0.5,1.6,d/2-0.05,M(0xbcd2da,0.15,0.4));
   return g;
 }
 function bookshelf(parent,x,y,z,ry){
@@ -897,161 +763,131 @@ function bookshelf(parent,x,y,z,ry){
   return g;
 }
 
-/* ---- floor 1 furnishing: living room biggest, kitchen compact ---- */
+/* ---------- furnishing, room by room per latest plans ---------- */
 (function furnish1(){
   var g=floorG[1],y=FY[1];
-  /* living room SE: 4.8 x 5.6 m = 26.9 sqm, the biggest room in the house.
-     TV on the south wall, sofa against the opposite north wall,
-     armchairs either side, about 4.2m viewing distance */
-  rug(g,2.6,y,2.3,3.8,4.4,0x9a5f4a);
-  rug(g,-0.4,y,3.6,1.05,2.7,0xa85f4a);                               /* entrance runner */
-  sofa(g,2.6,y,-0.05,0,0x6b7f74,3.2);
-  tvUnit(g,2.6,y,4.79,Math.PI);
-  rbox(g,1.25,0.4,0.62,2.6,y+0.28,1.15,MAT.wood);
-  sofa(g,0.78,y,2.55,Math.PI/2,0x8a6f5c,1.15);
-  sofa(g,4.42,y,2.55,-Math.PI/2,0x8a6f5c,1.15);
-  plantPot(g,0.6,y,4.5,0.95);plantPot(g,4.6,y,4.5,0.95);
-  ceilLamp(g,2.6,y,0.9);ceilLamp(g,2.6,y,3.6);ceilLamp(g,-0.4,y,3.4);
-  /* dining room SW: 4.0 x 3.2 m = 12.8 sqm, open to living + foyer */
-  diningSet(g,-3.0,y,3.4);ceilLamp(g,-3.0,y,3.4);
-  rug(g,-3.0,y,3.4,2.9,2.3,0x7d8a99);
-  rbox(g,0.4,0.85,1.8,-4.72,y+0.48,3.4,MAT.wood);                    /* sideboard, west wall */
-  rbox(g,0.75,1.05,0.38,-1.38,y+0.55,2.02,M(0xe6dcc8,0.8));          /* shoe cabinet by the foyer */
+  /* dining SW 3.5 x 4.0 */
+  rug(g,-3.25,y,3.0,2.9,3.2,0x7d8a99);
+  diningSet(g,-3.25,y,3.1);ceilLamp(g,-3.25,y,3.1);
+  rbox(g,0.4,0.85,1.8,-4.72,y+0.48,3.1,MAT.wood);
   plantPot(g,-4.5,y,4.55,0.9);
-  /* kitchen W: 3.0 x 2.4 m = 7.2 sqm, enclosed; only door faces dining */
-  kitchen(g,-3.5,y,0.6);ceilLamp(g,-3.5,y,0.6);
-  [-3.95,-3.05].forEach(function(dx){box(g,0.09,2.14,0.22,dx,y+1.07,1.8,MAT.woodDark);});
-  box(g,0.99,0.13,0.22,-3.5,y+2.2,1.8,MAT.woodDark);
-  box(g,0.9,0.77,0.16,-3.5,y+2.665,1.8,MAT.wallIn);
-  var kDoor=grp(g,-3.95,y,1.8,0.55);
-  rbox(kDoor,0.88,2.05,0.05,0.44,1.03,0,MAT.wood);
-  box(kDoor,0.62,0.78,0.03,0.44,1.48,0.04,MAT.woodLight);
-  box(kDoor,0.62,0.78,0.03,0.44,0.58,0.04,MAT.woodLight);
-  sph(kDoor,0.045,0.78,1.05,0.08,M(0xd8b36a,0.3,0.85));
-  /* pantry / storage alcove off the corridor, east of the kitchen */
-  rbox(g,0.36,2.2,2.0,-1.82,y+1.1,0.6,M(0xe6dcc8,0.8));
-  [0.7,1.2,1.7].forEach(function(h){box(g,0.03,0.04,1.9,-1.63,y+h,0.6,MAT.woodDark);});
-  /* master / elderly bedroom NE: 4.8 x 4.4 m = 21.1 sqm incl.
-     ensuite 2.2 x 2.0 m in the NE corner: smaller than the living room */
-  bathCompact(g,3.9,y,-4.0,2.2,2.0);
-  bed(g,3.85,y,-1.7,-Math.PI/2,0x7d9b76,1.6);
-  wardrobe(g,1.3,y,-4.62,0,2.0);
-  deskSet(g,1.85,y,-0.98,Math.PI);
-  rug(g,3.55,y,-1.85,3.2,2.9,0xc4b294);
-  plantPot(g,0.55,y,-3.35,0.85);
-  ceilLamp(g,2.6,y,-2.5);
-  /* public toilet under flight 3 + NW landing: L-shaped, about
-     3.5 sqm, shower in the tall NW corner, door east into the
-     stair hall so it never blocks the stair entry (south-east) */
-  bathCompact(g,-4.2,y,-3.25,1.6,1.7);
-  box(g,0.86,0.05,0.86,-4.55,y+0.09,-4.55,M(0xc9d4d6,0.5));          /* shower tray, NW corner */
-  cyl(g,0.15,0.15,0.05,-4.75,y+1.95,-4.75,M(0xb9c0c8,0.3,0.8),16);
-  var gb1=cyl(g,0.025,0.025,0.7,-4.9,y+0.95,-3.3,M(0xb9c0c8,0.3,0.8),10);gb1.rotation.x=Math.PI/2;
-  rbox(g,0.42,0.45,0.9,-1.3,y+0.3,-2.45,MAT.woodLight);              /* lobby bench */
-  plantPot(g,-1.35,y,-0.95,0.8);
-  ceilLamp(g,-3.25,y,-1.3);ceilLamp(g,-0.4,y,-1.8);
+  /* kitchen W 3.5 x 2.0: counters west + north, sink under west window */
+  var cab=M(0xe4ddcc,0.7),top=M(0x4c4c4c,0.35);
+  rbox(g,0.6,0.92,1.9,-4.68,y+0.46,0,cab);box(g,0.66,0.07,1.94,-4.68,y+0.96,0,top);
+  rbox(g,2.5,0.92,0.6,-3.1,y+0.46,-0.68,cab);box(g,2.54,0.07,0.66,-3.1,y+0.96,-0.68,top);
+  box(g,0.42,0.06,0.7,-4.68,y+0.99,0,M(0xb9c0c8,0.3,0.8));
+  box(g,0.8,0.05,0.5,-3.3,y+1.0,-0.68,M(0x2c2f33,0.3,0.5));
+  cyl(g,0.15,0.17,0.18,-3.45,y+1.13,-0.68,M(0xb9c0c8,0.3,0.8),16);
+  box(g,0.9,0.12,0.5,-3.3,y+1.95,-0.72,M(0xc7ccd2,0.35,0.6));
+  rbox(g,0.72,1.95,0.68,-1.95,y+0.98,0.55,M(0xc7ccd2,0.35,0.6));
+  ceilLamp(g,-3.25,y,0);
+  /* living E 5.0 x 6.0: TV south wall, sofa facing it */
+  rug(g,2.5,y,2.2,3.9,4.2,0x9a5f4a);
+  sofa(g,2.5,y,0.35,0,0x6b7f74,3.2);
+  tvUnit(g,2.5,y,4.79,Math.PI);
+  rbox(g,1.25,0.4,0.62,2.5,y+0.28,2.2,MAT.wood);
+  sofa(g,0.72,y,2.3,Math.PI/2,0x8a6f5c,1.15);
+  sofa(g,4.3,y,2.3,-Math.PI/2,0x8a6f5c,1.15);
+  plantPot(g,0.55,y,4.5,0.95);plantPot(g,4.5,y,4.5,0.95);
+  ceilLamp(g,2.5,y,1.2);ceilLamp(g,2.5,y,3.6);
+  /* bedroom NE 5.0 x 4.0 */
+  rug(g,2.6,y,-3.0,3.4,2.8,0xc4b294);
+  bed(g,3.4,y,-3.55,0,0x7d9b76,1.7);
+  wardrobe(g,0.85,y,-4.62,0,1.5);
+  deskSet(g,4.15,y,-1.55,Math.PI);
+  ceilLamp(g,2.5,y,-3.0);
+  /* toilet under the stair 1.2 x 1.5 + corridor */
+  bathCompact(g,-4.4,y,-1.75,1.15,1.45);
+  rug(g,-0.75,y,2.6,1.05,4.4,0xa85f4a);
+  rbox(g,0.38,1.05,1.4,-0.28,y+0.55,4.15,M(0xe6dcc8,0.8));
+  ceilLamp(g,-0.75,y,3.2);ceilLamp(g,-0.75,y,-3.4);
 })();
-/* ---- floor 2 furnishing, revised layout ---- */
 (function furnish2(){
   var g=floorG[2],y=FY[2];
-  /* passage to the stair: 1.0m wide, kept completely clear --
-     runner rug only, no furniture blocking the route from the
-     small hall west to the stair arrival / entry */
-  rug(g,-3,y,-1.5,3.7,0.78,0xa85f4a);
-  ceilLamp(g,-3,y,-1.5);
-  /* west bedroom 4.0 x 3.0 m, solid north wall: bed head on the
-     west wall under the window, wardrobe on the south wall,
-     desk on the east wall clear of the east door */
-  rug(g,-3,y,0.4,3.0,2.2,0x8fa3b5);
-  bed(g,-3.85,y,0.25,Math.PI/2,0x5d7d9b,1.4);
-  wardrobe(g,-3.6,y,1.64,Math.PI,2.0);
-  deskSet(g,-1.34,y,-0.15,-Math.PI/2);
-  plantPot(g,-2.2,y,1.62,0.75);
-  ceilLamp(g,-3,y,0.5);
-  /* SW hall 5.5 x 3.0 m, open to the small hall through the
-     1.5m-wide throat at its north-east corner (kept clear):
-     sofa west, TV on the master west wall, sliding door south
-     to the balcony west section */
-  rug(g,-2.25,y,3.5,3.6,2.4,0x9a7a5c);
-  sofa(g,-4.35,y,3.5,Math.PI/2,0x7d6b8a,2.6);
-  tvUnit(g,0.28,y,3.5,-Math.PI/2);
-  rbox(g,0.62,0.4,1.3,-2.2,y+0.28,3.5,MAT.wood);
-  sofa(g,-2.2,y,2.55,0,0x8a6f5c,1.1);
-  sofa(g,-1.4,y,4.35,Math.PI,0x8a6f5c,1.1);
-  ceilLamp(g,-2.25,y,3.5);
-  /* master SE 4.5 x 3.5 m incl. ensuite 1.9 x 1.7 m in the SE
-     corner; sliding door south to the balcony east section */
-  bathCompact(g,4.05,y,4.15,1.9,1.7);
-  bed(g,2.3,y,2.65,0,0xb0503c,1.6);
-  wardrobe(g,4.64,y,2.35,-Math.PI/2,1.6);
-  rug(g,2.2,y,3.1,2.6,2.3,0xb08a6a);
-  plantPot(g,2.78,y,4.6,0.8);
-  ceilLamp(g,2.3,y,2.9);
-  /* small hall east 6.0 x 3.5 m between master (south) and NE
-     bedroom (north); west end kept clear as the route to the
-     stair passage (north-west) and the open throat to the SW
-     hall (south-west), furniture grouped in the east half */
-  rug(g,3.1,y,-0.25,3.6,2.6,0x93a5b5);
-  sofa(g,3.15,y,0.95,Math.PI,0x5d7d9b,2.6);
-  rbox(g,1.2,0.4,0.62,3.15,y+0.28,-0.35,MAT.wood);
-  tvUnit(g,3.4,y,-1.78,0);
-  sofa(g,0.95,y,-0.35,Math.PI/2,0x8a6f5c,1.1);
-  bookshelf(g,4.78,y,-0.25,-Math.PI/2);
-  plantPot(g,4.6,y,1.1,0.8);
-  ceilLamp(g,2.6,y,-0.25);
-  /* NE bedroom, bigger: 4.0 x 3.0 m, bed head on the north
-     wall, wardrobe on the west wall, door south-west into the
-     small hall */
-  rug(g,3,y,-3.5,3.0,2.0,0xa79bc0);
-  bed(g,3.6,y,-3.85,0,0x7a6ba8,1.5);
-  wardrobe(g,1.32,y,-4.1,Math.PI/2,1.6);
-  plantPot(g,4.6,y,-2.45,0.8);
-  ceilLamp(g,3,y,-3.5);
-  /* public toilet + laundry, smaller: 2.5 x 3.0 m north-centre,
-     shower / toilet / basin plus washer and laundry counter
-     along the west wall, door south into the small hall */
-  bathCompact(g,-0.25,y,-3.5,2.5,3.0);
-  rbox(g,0.62,0.85,0.6,-1.15,y+0.5,-2.5,M(0xe8eaec,0.45,0.25));      /* washer, SW corner */
-  cyl(g,0.24,0.24,0.06,-1.15,y+0.95,-2.5,MAT.black,18);
-  rbox(g,0.55,0.85,1.0,-1.18,y+0.48,-3.35,M(0xe4ddcc,0.7));          /* laundry counter, west wall */
-  ceilLamp(g,-0.25,y,-3.5);
+  /* tea hall SW 3.5 x 3.0, open to corridor */
+  rug(g,-3.25,y,3.5,2.9,2.4,0x9a7a5c);
+  cyl(g,0.75,0.75,0.09,-3.25,y+0.62,3.5,MAT.wood,24);
+  cyl(g,0.07,0.09,0.6,-3.25,y+0.31,3.5,MAT.woodDark,10);
+  cyl(g,0.15,0.18,0.17,-3.25,y+0.75,3.5,M(0x8a4f3a,0.6),14);
+  [[-4.35,3.5,Math.PI/2],[-2.15,3.5,-Math.PI/2],[-3.25,4.5,Math.PI],[-3.25,2.5,0]].forEach(function(p){
+    var ch=grp(g,p[0],y,p[1],p[2]);
+    rbox(ch,0.54,0.09,0.52,0,0.47,0,M(0x9a7a56,0.9));
+    rbox(ch,0.54,0.62,0.08,0,0.86,-0.25,M(0x9a7a56,0.9));
+  });
+  bookshelf(g,-4.78,y,2.45,Math.PI/2);
+  plantPot(g,-4.55,y,4.55,0.9);
+  ceilLamp(g,-3.25,y,3.5);
+  /* west bedroom 3.5 x 3.0 */
+  rug(g,-3.25,y,0.5,2.7,2.2,0x8fa3b5);
+  bed(g,-3.95,y,0.35,Math.PI/2,0x5d7d9b,1.4);
+  wardrobe(g,-2.3,y,1.64,Math.PI,1.5);
+  deskSet(g,-1.95,y,-0.55,-Math.PI/2);
+  ceilLamp(g,-3.25,y,0.5);
+  /* master SE 5.0 x 4.2, ensuite SE corner, no balcony */
+  rug(g,2.3,y,3.9,3.2,2.8,0xb08a6a);
+  bed(g,1.9,y,4.55,Math.PI,0xb0503c,1.8);
+  wardrobe(g,0.42,y,3.1,Math.PI/2,2.0);
+  deskSet(g,3.9,y,2.45,0);
+  bathCompact(g,4.15,y,5.65,1.65,1.05);
+  plantPot(g,4.55,y,2.5,0.8);
+  ceilLamp(g,2.3,y,4.0);
+  /* small living E 5.0 x 3.0 + NW extension */
+  rug(g,2.6,y,0.5,3.8,2.3,0x93a5b5);
+  sofa(g,2.6,y,1.45,Math.PI,0x5d7d9b,2.8);
+  rbox(g,1.2,0.4,0.62,2.6,y+0.28,0.25,MAT.wood);
+  tvUnit(g,2.6,y,-0.79,0);
+  sofa(g,0.75,y,0.3,Math.PI/2,0x8a6f5c,1.1);
+  bookshelf(g,4.78,y,0.5,-Math.PI/2);
+  plantPot(g,0.55,y,-2.25,0.85);
+  ceilLamp(g,2.6,y,0.5);
+  /* NE room 3.5 x 4.0 */
+  rug(g,3.25,y,-3.0,2.7,3.0,0xa79bc0);
+  bed(g,3.7,y,-3.6,0,0x7a6ba8,1.5);
+  wardrobe(g,1.85,y,-4.62,0,1.3);
+  deskSet(g,4.2,y,-1.55,Math.PI);
+  ceilLamp(g,3.25,y,-3.0);
+  /* public toilet 1.5 x 2.3 + corridor runner */
+  bathCompact(g,0.75,y,-3.85,1.45,2.25);
+  rbox(g,0.6,0.85,0.58,0.42,y+0.5,-2.95,M(0xe8eaec,0.45,0.25));
+  rug(g,-0.75,y,0.6,1.05,7.6,0xa85f4a);
+  ceilLamp(g,-0.75,y,2.2);ceilLamp(g,-0.75,y,-2.2);
 })();
-/* ---- floor 3/* ---- floor 3 + terrace furnishing ---- */
 (function furnish3(){
   var g=floorG[3],y=FY[3];
-  /* three-flight stair well 3.5 x 3.0 m aligned with F2, plus a
-     3.5 x 1.0 m storage hall south of it kept clear for walking;
-     storage box out on the terrace by the door instead */
-  rbox(g,1.1,0.85,0.55,-4.35,y+0.48,-0.55,M(0x8a6f5c,0.9));
-  ceilLamp(g,-3.25,y,-1.5);
-  /* bath 1.5 x 3.0 m + lobby, between storage and bedroom */
-  bathCompact(g,-0.75,y,-3.5,1.5,3.0);
-  plantPot(g,-0.75,y,-1.45,0.7);
-  /* bedroom east: 5.0 x 4.0 m = 20.0 sqm, sliding door south
-     straight onto the terrace */
-  bed(g,3.6,y,-3.8,0,0x7a6ba8,1.8);
-  wardrobe(g,1.2,y,-4.65,0,2.0);
-  deskSet(g,4.2,y,-1.55,Math.PI);
-  rug(g,2.6,y,-2.6,3.2,2.4,0xa79bc0);
-  plantPot(g,0.45,y,-4.55,0.85);
-  ceilLamp(g,2.5,y,-3);
-  /* terrace tea corner under pergola */
+  /* bedroom E 3.5 x 4.0 (bath moved east into its NW corner),
+     door on west wall, sliding door to terrace */
+  rug(g,3.25,y,-3.0,2.9,2.8,0xa79bc0);
+  bed(g,3.7,y,-3.6,0,0x7a6ba8,1.4);
+  wardrobe(g,1.82,y,-3.8,Math.PI/2,1.8);
+  deskSet(g,4.2,y,-1.6,Math.PI);
+  plantPot(g,1.85,y,-2.6,0.8);
+  ceilLamp(g,3.25,y,-3.0);
+  /* bath 1.5 x 2.5 at x 0..1.5, lobby in front, 1.5m passage west
+     of it running north to the storage door; storage 1.8 x 1.2 */
+  bathCompact(g,0.75,y,-3.75,1.45,2.45);
+  plantPot(g,-0.35,y,-4.6,0.65);
+  ceilLamp(g,-0.75,y,-3.0);
+  rbox(g,1.55,1.9,0.42,-2.4,y+0.95,-4.72,M(0xe6dcc8,0.8));
+  [[-2.95,-4.15,0xb0503c],[-2.35,-4.12,0x3e6b8a],[-1.85,-4.18,0xd9a441]].forEach(function(b){
+    rbox(g,0.5,0.42,0.5,b[0],y+0.21,b[1],M(b[2],0.85));
+  });
+  ceilLamp(g,-3.25,y,-3.0);
+  /* terrace: pergola tea corner, loungers, plants, drying rack */
   cyl(g,0.62,0.62,0.08,-2.65,y+0.72,2.7,MAT.wood,24);
   cyl(g,0.07,0.09,0.7,-2.65,y+0.36,2.7,MAT.woodDark,10);
-  cyl(g,0.14,0.17,0.16,-2.65,y+0.85,2.7,M(0x8a4f3a,0.6),14);
   [[-3.65,2.7,Math.PI/2],[-1.65,2.7,-Math.PI/2],[-2.65,3.7,Math.PI],[-2.65,1.7,0]].forEach(function(p){
     var ch=grp(g,p[0],y,p[1],p[2]);
     rbox(ch,0.52,0.09,0.5,0,0.47,0,M(0x9a7a56,0.9));
     rbox(ch,0.52,0.6,0.08,0,0.85,-0.24,M(0x9a7a56,0.9));
   });
-  [0.05,1.2].forEach(function(x){
-    var lg=grp(g,x,y,1.05,0.12);
+  [0.35,1.5].forEach(function(x){
+    var lg=grp(g,x,y,1.15,0.12);
     rbox(lg,0.68,0.16,1.75,0,0.42,0,M(0xe6dcc4,0.95));
     var back=rbox(lg,0.68,0.14,0.85,0,0.72,-0.95,M(0xe6dcc4,0.95));back.rotation.x=-0.65;
     box(lg,0.6,0.36,1.6,0,0.18,0,MAT.wood);
   });
-  plantPot(g,4.55,y,4.55,1.25);plantPot(g,4.55,y,0.65,1.0);plantPot(g,-4.55,y,4.55,1.1);
-  var dr=grp(g,4.15,y,1.95,Math.PI/2);
+  plantPot(g,4.55,y,4.55,1.25);plantPot(g,4.55,y,0.1,1.0);plantPot(g,-4.55,y,4.55,1.1);
+  var dr=grp(g,4.3,y,2.3,Math.PI/2);
   [-0.85,0.85].forEach(function(dx){box(dr,0.06,1.55,0.06,dx,0.78,0,MAT.black);});
   box(dr,1.85,0.05,0.05,0,1.55,0,MAT.black);
   [[-0.6,0xe86a7a],[-0.15,0xf2f0e6],[0.3,0x6b9bc4],[0.68,0xf2b84b]].forEach(function(c){
@@ -1059,455 +895,159 @@ function bookshelf(parent,x,y,z,ry){
   });
 })();
 
-/* ---------- people: every floor lived in ----------
-   Stylised family figures with small looping activities: cooking,
-   watching TV, knitting, playing, studying, folding clothes,
-   walking through the hall, a terrace barbecue, watering the
-   flower bed and washing the car. No names, just everyday life. */
+/* ---------- people: lived-in, simple animated figures ---------- */
 var peopleAnim=[],smokePuffs=[],bbqLight=null;
-var P_GEO={
-  sphere:new THREE.SphereGeometry(1,16,12),
-  cyl:new THREE.CylinderGeometry(1,1,1,12),
-  box:new THREE.BoxGeometry(1,1,1),
-  skirt:new THREE.CylinderGeometry(0.62,1,1,18),
-  disc:new THREE.CylinderGeometry(1,1,1,20),
-  circle:new THREE.CircleGeometry(1,24)
-};
-var pMats={};
-function pMat(color,rough,emissive){
-  var key=color+'|'+(rough||0.85)+'|'+(emissive||0);
-  if(!pMats[key])pMats[key]=M(color,rough||0.85,0,
-    emissive?{emissive:emissive,emissiveIntensity:0.85}:null);
-  return pMats[key];
-}
-var shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.2,depthWrite:false});
-var waterMat=M(0x8fd4ff,0.2,0,{transparent:true,opacity:0.78,emissive:0x2d7fb8,emissiveIntensity:0.35});
-function pMesh(parent,type,mat,sx,sy,sz,x,y,z,rx,ry,rz){
-  var m=new THREE.Mesh(P_GEO[type],mat);
-  m.scale.set(sx,sy,sz);m.position.set(x,y,z);
-  m.rotation.set(rx||0,ry||0,rz||0);
-  m.castShadow=false;m.receiveShadow=false;parent.add(m);return m;
-}
 function person(parent,o){
   var g=grp(parent,o.x,o.y,o.z,o.ry||0);
   g.scale.setScalar(o.scale||1);
-  var skin=pMat(o.skin||0xf0bd94,0.65),hair=pMat(o.hair||0x2c211c,0.9),
-      top=pMat(o.top,0.92),bottom=pMat(o.bottom,0.92),shoe=pMat(o.shoes||0x4a3a30,0.8);
-  var hipY=(o.hipY==null?0.88:o.hipY),pose=o.pose||'stand';
-  if(o.shadow!==false){
-    var sh=new THREE.Mesh(P_GEO.circle,shadowMat);
-    sh.rotation.x=-Math.PI/2;sh.scale.set(0.38,0.27,1);
-    sh.position.set(0,(o.shadowY==null?0.085:o.shadowY)/(o.scale||1),0.03);
-    sh.renderOrder=2;g.add(sh);
-  }
-  /* legs: hip -> thigh -> knee -> shin -> shoe, facing +z */
+  var skin=M(o.skin||0xf0bd94,0.65),hair=M(o.hair||0x2c211c,0.9),
+      top=M(o.top,0.92),bottom=M(o.bottom,0.92);
+  var hipY=o.sit?0.54:0.88;
+  var shadow=new THREE.Mesh(new THREE.CircleGeometry(0.36,20),
+    new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.2,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=0.09;shadow.renderOrder=2;g.add(shadow);
   function leg(side){
     var hip=grp(g,side*0.11,hipY,0);
-    pMesh(hip,'cyl',o.dress?skin:bottom,0.088,0.44,0.088,0,-0.21,0);
+    var th=cyl(hip,0.085,0.075,0.44,0,-0.21,0,o.dress?skin:bottom,10);th.castShadow=false;
     var knee=grp(hip,0,-0.43,0);
-    pMesh(knee,'cyl',o.dress?skin:bottom,0.066,0.42,0.066,0,-0.2,0);
-    pMesh(knee,'box',shoe,0.13,0.09,0.27,0,-0.43,0.06);
+    var sh=cyl(knee,0.062,0.055,0.42,0,-0.2,0,o.dress?skin:bottom,10);sh.castShadow=false;
+    box(knee,0.13,0.09,0.27,0,-0.43,0.06,M(0x4a3a30,0.8));
     return {hip:hip,knee:knee};
   }
   var legL=leg(-1),legR=leg(1);
-  if(pose==='sit'||pose==='bed'){
-    legL.hip.rotation.x=-1.48;legR.hip.rotation.x=-1.48;
-    if(pose==='sit'){legL.knee.rotation.x=1.48;legR.knee.rotation.x=1.48;}
-  }else if(pose==='floor'){
-    legL.hip.rotation.set(-1.3,0,-0.42);legR.hip.rotation.set(-1.3,0,0.42);
-    legL.knee.rotation.x=0.62;legR.knee.rotation.x=0.62;
-  }else{
-    legL.hip.rotation.z=-0.045;legR.hip.rotation.z=0.045;
-    if(o.step){legL.hip.rotation.x=-0.16;legR.hip.rotation.x=0.13;
-      legL.knee.rotation.x=0.1;legR.knee.rotation.x=0.22;}
-  }
-  if(o.dress)pMesh(g,'skirt',pMat(o.dress,0.95),0.32,0.54,0.26,0,hipY-0.16,0);
-  /* upper body pivots at the hips so figures can lean */
+  if(o.sit){legL.hip.rotation.x=-1.48;legR.hip.rotation.x=-1.48;
+    legL.knee.rotation.x=1.48;legR.knee.rotation.x=1.48;}
+  if(o.dress){var sk=cyl(g,0.2,0.33,0.54,0,hipY-0.14,0,M(o.dress,0.95),16);sk.castShadow=false;}
   var upper=grp(g,0,hipY,0);upper.rotation.x=o.lean||0;
-  pMesh(upper,'sphere',o.dress?pMat(o.dress,0.95):bottom,0.23,0.17,0.17,0,0.03,0);
-  pMesh(upper,'cyl',top,0.235,0.58,0.175,0,0.32,0);
-  pMesh(upper,'sphere',top,0.28,0.19,0.19,0,0.55,0);
-  if(o.apron){
-    pMesh(upper,'box',pMat(o.apron,0.95),0.37,0.54,0.035,0,0.26,0.185);
-    pMesh(upper,'box',pMat(o.apron,0.95),0.2,0.2,0.035,0,0.56,0.185);
-  }
+  var torso=cyl(upper,0.21,0.24,0.58,0,0.32,0,top,14);torso.castShadow=false;
+  sph(upper,0.24,0,0.56,0,top,0.8);
+  if(o.apron)box(upper,0.37,0.54,0.035,0,0.26,0.2,M(o.apron,0.95));
   function arm(side){
     var sh=grp(upper,side*0.28,0.52,0);
-    pMesh(sh,'sphere',top,0.108,0.108,0.108,0,0,0);
-    pMesh(sh,'cyl',top,0.076,0.35,0.076,0,-0.17,0);
+    sph(sh,0.105,0,0,0,top);
+    var up=cyl(sh,0.072,0.065,0.35,0,-0.17,0,top,10);up.castShadow=false;
     var el=grp(sh,0,-0.35,0);
-    pMesh(el,'cyl',o.longSleeve?top:skin,0.06,0.31,0.06,0,-0.15,0);
-    pMesh(el,'sphere',skin,0.074,0.074,0.074,0,-0.33,0);
+    var fo=cyl(el,0.056,0.05,0.31,0,-0.15,0,skin,10);fo.castShadow=false;
+    sph(el,0.07,0,-0.33,0,skin);
     return {sh:sh,el:el};
   }
   var armL=arm(-1),armR=arm(1);
-  /* head + hair + simple face */
-  var head=grp(upper,0,0.66,0);head.rotation.x=o.headTilt||0;
-  pMesh(head,'cyl',skin,0.075,0.16,0.075,0,-0.03,0);
-  pMesh(head,'sphere',skin,0.2,0.215,0.195,0,0.15,0);
-  pMesh(head,'sphere',pMat(0x241a16,0.5),0.019,0.024,0.014,-0.07,0.18,0.188);
-  pMesh(head,'sphere',pMat(0x241a16,0.5),0.019,0.024,0.014,0.07,0.18,0.188);
-  pMesh(head,'sphere',skin,0.03,0.036,0.03,0,0.11,0.2);
-  pMesh(head,'sphere',pMat(0xe89a8a,0.8),0.038,0.024,0.016,-0.125,0.08,0.16);
-  pMesh(head,'sphere',pMat(0xe89a8a,0.8),0.038,0.024,0.016,0.125,0.08,0.16);
-  var hs=o.hairStyle||'short';
-  pMesh(head,'sphere',hair,0.215,0.19,0.21,0,0.225,-0.035);
-  if(hs==='bun'||hs==='greyBun')pMesh(head,'sphere',hair,0.11,0.11,0.11,0,0.36,-0.14);
-  if(hs==='long'){
-    pMesh(head,'box',hair,0.37,0.6,0.13,0,-0.1,-0.17);
-    pMesh(head,'box',hair,0.09,0.44,0.13,-0.2,0.0,0.01);
-    pMesh(head,'box',hair,0.09,0.44,0.13,0.2,0.0,0.01);
-  }
-  if(hs==='pony')pMesh(head,'cyl',hair,0.075,0.44,0.075,0,0.1,-0.26,0.55);
-  if(hs==='cap'){
-    pMesh(head,'disc',pMat(o.cap||0x3e6b8a,0.85),0.235,0.09,0.235,0,0.32,0);
-    pMesh(head,'box',pMat(o.cap||0x3e6b8a,0.85),0.3,0.035,0.24,0,0.285,0.27);
+  var head=grp(upper,0,0.68,0);head.rotation.x=o.headTilt||0;
+  sph(head,0.2,0,0.15,0,skin,1.07);
+  sph(head,0.215,0,0.24,-0.04,hair,0.9);
+  if(o.hairStyle==='bun')sph(head,0.11,0,0.38,-0.14,hair);
+  if(o.hairStyle==='long')box(head,0.37,0.6,0.13,0,-0.08,-0.18,hair);
+  if(o.hairStyle==='pony'){var po=cyl(head,0.07,0.05,0.44,0,0.08,-0.27,hair,10);po.rotation.x=0.55;}
+  if(o.hairStyle==='cap'){
+    cyl(head,0.235,0.235,0.09,0,0.33,0,M(o.cap||0x3e6b8a,0.85),16);
+    box(head,0.3,0.035,0.24,0,0.29,0.27,M(o.cap||0x3e6b8a,0.85));
   }
   var p={g:g,upper:upper,head:head,armL:armL.sh,elbowL:armL.el,armR:armR.sh,elbowR:armR.el,
          legL:legL.hip,kneeL:legL.knee,legR:legR.hip,kneeR:legR.knee};
-  arms(p,-0.14,-0.15,-0.2,-0.14,0.15,-0.2);
+  p.armL.rotation.set(-0.3,0,0.18);p.elbowL.rotation.x=-0.5;
+  p.armR.rotation.set(-0.3,0,-0.18);p.elbowR.rotation.x=-0.5;
   return p;
-}
-function arms(p,lsx,lsz,le,rsx,rsz,re){
-  p.armL.rotation.set(lsx,0,lsz);p.elbowL.rotation.x=le;
-  p.armR.rotation.set(rsx,0,rsz);p.elbowR.rotation.x=re;
 }
 function act(p,type,phase,extra){
   peopleAnim.push({p:p,type:type,phase:phase||0,extra:extra||{},
-    base:{lsx:p.armL.rotation.x,lsz:p.armL.rotation.z,le:p.elbowL.rotation.x,
-      rsx:p.armR.rotation.x,rsz:p.armR.rotation.z,re:p.elbowR.rotation.x,
-      hx:p.head.rotation.x,hy:p.head.rotation.y,ux:p.upper.rotation.x,uz:p.upper.rotation.z,
-      llx:p.legL.rotation.x,lrx:p.legR.rotation.x,klx:p.kneeL.rotation.x,krx:p.kneeR.rotation.x,
-      x:p.g.position.x,y:p.g.position.y,z:p.g.position.z,ry:p.g.rotation.y}});
-}
-/* small props */
-function bookProp(parent,x,y,z,ry,color,w,h){
-  var g=grp(parent,x,y,z,ry||0);w=w||0.46;h=h||0.34;
-  pMesh(g,'box',pMat(color,0.85),w,h,0.035,0,0,0);
-  pMesh(g,'box',pMat(0xf7f0dc,0.95),w-0.05,h-0.05,0.02,0,0,0.026);
-  pMesh(g,'box',pMat(0x8a7a5c,0.9),0.025,h-0.04,0.012,0,0,0.04);
-  return g;
-}
-function cupProp(parent,x,y,z,color){
-  var g=grp(parent,x,y,z,0);
-  pMesh(g,'cyl',pMat(color||0xf2ead8,0.55),0.058,0.11,0.058,0,0,0);
-  pMesh(g,'disc',pMat(0x6b4230,0.5),0.05,0.014,0.05,0,0.056,0);
-  var hd=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.011,8,16),pMat(color||0xf2ead8,0.55));
-  hd.position.set(0.065,0,0);g.add(hd);return g;
-}
-function plateProp(parent,x,y,z,withFood){
-  var g=grp(parent,x,y,z,0);
-  pMesh(g,'disc',pMat(0xf7f3e8,0.5),0.17,0.028,0.17,0,0,0);
-  if(withFood){
-    pMesh(g,'sphere',pMat(0x9e4a32,0.8),0.055,0.04,0.055,-0.05,0.035,0.02);
-    pMesh(g,'sphere',pMat(0xe8a44c,0.8),0.05,0.038,0.05,0.055,0.035,-0.03);
-    pMesh(g,'sphere',pMat(0x6b9b4f,0.85),0.045,0.035,0.045,0.01,0.04,0.07);
-  }
-  return g;
-}
-function toolProp(elbow,kind,color){
-  var g=grp(elbow,0,-0.36,0.02,0);
-  if(kind==='spoon'){
-    pMesh(g,'cyl',pMat(0x8a5f3c,0.8),0.018,0.34,0.018,0,-0.15,0);
-    pMesh(g,'sphere',pMat(0xb9c0c8,0.35),0.045,0.07,0.02,0,-0.34,0);
-  }else if(kind==='tongs'){
-    pMesh(g,'cyl',pMat(0xb9c0c8,0.35),0.013,0.4,0.013,-0.028,-0.18,0,0,0,0.05);
-    pMesh(g,'cyl',pMat(0xb9c0c8,0.35),0.013,0.4,0.013,0.028,-0.18,0,0,0,-0.05);
-    pMesh(g,'box',pMat(0x9aa3ad,0.4),0.05,0.09,0.015,-0.045,-0.4,0);
-    pMesh(g,'box',pMat(0x9aa3ad,0.4),0.05,0.09,0.015,0.045,-0.4,0);
-  }else if(kind==='sponge'){
-    pMesh(g,'box',pMat(0xf2c84b,0.95),0.17,0.1,0.23,0,-0.05,0.03);
-    pMesh(g,'sphere',pMat(0xffffff,0.9),0.055,0.04,0.055,-0.05,-0.11,0.08);
-    pMesh(g,'sphere',pMat(0xffffff,0.9),0.045,0.035,0.045,0.06,-0.11,-0.02);
-  }else if(kind==='nozzle'){
-    pMesh(g,'cyl',pMat(0x2e4a3a,0.7),0.032,0.24,0.032,0,-0.1,0);
-    pMesh(g,'cyl',pMat(0xd8b36a,0.4),0.045,0.09,0.045,0,-0.25,0);
-  }else if(kind==='skewer'){
-    pMesh(g,'cyl',pMat(0xd8b98a,0.85),0.011,0.42,0.011,0,-0.16,0);
-    pMesh(g,'box',pMat(0x9e4a32,0.8),0.075,0.075,0.075,0,-0.3,0);
-    pMesh(g,'box',pMat(0xe86a4a,0.8),0.065,0.065,0.065,0,-0.39,0);
-    pMesh(g,'box',pMat(0x6b9b4f,0.85),0.06,0.06,0.06,0,-0.47,0);
-  }else if(kind==='can'){
-    pMesh(g,'cyl',pMat(color||0xc94f42,0.45),0.045,0.13,0.045,0,-0.06,0);
-  }
-  return g;
-}
-function droplets(parent,n,r){
-  var drops=[];
-  for(var i=0;i<n;i++){
-    var d=pMesh(parent,'sphere',waterMat,r||0.028,(r||0.028)*1.5,r||0.028,0,-10,0);
-    drops.push(d);
-  }
-  return drops;
+    base:{lsx:p.armL.rotation.x,rsx:p.armR.rotation.x,le:p.elbowL.rotation.x,re:p.elbowR.rotation.x,
+      hx:p.head.rotation.x,ux:p.upper.rotation.x,x:p.g.position.x,y:p.g.position.y,z:p.g.position.z}});
 }
 function smoke(parent,x,y,z,n,height,spread,opacity){
   for(var i=0;i<n;i++){
     var mat=M(0xdfe5ea,1,0,{transparent:true,opacity:0.2,depthWrite:false});
-    var m=pMesh(parent,'sphere',mat,0.2,0.16,0.2,x,y,z);
-    m.renderOrder=6;
+    var m=sph(parent,0.2,x,y,z,mat,0.8);m.castShadow=false;m.renderOrder=6;
     smokePuffs.push({m:m,mat:mat,x:x,y:y,z:z,phase:i/n,height:height,spread:spread,opacity:opacity});
   }
 }
-
-/* ---- floor 1: cooking, TV, knitting, playing, setting the table, reading in bed ---- */
-(function people1(){
-  var g=floorG[1],y=FY[1];
-  var cook=person(g,{x:-3.42,y:y+0.05,z:0.32,ry:-2.78,skin:0xf2c49b,hair:0x2c211c,hairStyle:'bun',
+(function people(){
+  var y1=FY[1],y2=FY[2],y3=FY[3];
+  var cook=person(floorG[1],{x:-3.15,y:y1+0.05,z:-0.05,ry:-2.6,hairStyle:'bun',
     top:0x3e7d74,bottom:0x8a5a44,apron:0xf2e4c4,lean:0.1,headTilt:0.28});
-  arms(cook,-0.55,0.2,-0.5,-1.0,-0.08,-0.38);toolProp(cook.elbowR,'spoon');
-  act(cook,'stir',0.4);
-  smoke(g,-3.6,y+1.32,-0.3,5,0.65,0.08,0.2);
-
-  var setter=person(g,{x:-1.82,y:y+0.05,z:2.42,ry:-0.68,skin:0xe8b088,hair:0x1f1a17,hairStyle:'short',
-    top:0xd9a441,bottom:0x3a4a63,lean:0.08,headTilt:0.18,step:1});
-  arms(setter,-0.72,0.3,-0.62,-0.5,-0.25,-0.7);
-  plateProp(setter.upper,-0.34,0.3,0.44,true);
-  act(setter,'setTable',1.7);
-
-  var viewer=person(g,{x:3.28,y:y,z:0.04,ry:0.04,skin:0xe8b088,hair:0x241a16,hairStyle:'short',
-    top:0x4a6b8a,bottom:0x5a5f66,pose:'sit',hipY:0.54,lean:-0.06});
-  arms(viewer,-0.35,-0.3,-0.75,-0.42,0.28,-0.85);
-  pMesh(viewer.upper,'box',pMat(0x22262c,0.6),0.07,0.035,0.2,0.3,0.24,0.42,-0.25);
-  cupProp(g,2.25,y+0.55,1.12,0xc94f42);
+  cook.armR.rotation.x=-1.0;act(cook,'stir',0.4);
+  smoke(floorG[1],-3.45,y1+1.3,-0.68,5,0.65,0.08,0.2);
+  var viewer=person(floorG[1],{x:3.1,y:y1,z:0.42,ry:0,top:0x4a6b8a,bottom:0x5a5f66,sit:1});
   act(viewer,'tv',0.9);
+  var diner=person(floorG[1],{x:-2.6,y:y1,z:3.92,ry:Math.PI,top:0xd9a441,bottom:0x3a4a63,sit:1,hairStyle:'short'});
+  act(diner,'eat',1.7);
+  var reader1=person(floorG[1],{x:3.3,y:y1,z:-3.9,ry:0,top:0x7d9b76,bottom:0x6b5138,sit:1,hair:0xb8b0a2});
+  reader1.g.position.y=y1+0.28;act(reader1,'read',3.1);
 
-  var knitter=person(g,{x:0.78,y:y,z:2.55,ry:Math.PI/2,skin:0xf6cfa8,hair:0xcac2b4,hairStyle:'greyBun',
-    top:0x9a6b8a,bottom:0x7a5a72,dress:0x8a5f7d,pose:'sit',hipY:0.54,lean:0.1,headTilt:0.34,longSleeve:1});
-  arms(knitter,-0.72,0.34,-0.72,-0.72,-0.34,-0.72);
-  pMesh(knitter.upper,'sphere',pMat(0xe8e0d0,0.95),0.11,0.09,0.11,0,0.16,0.36);
-  pMesh(knitter.upper,'cyl',pMat(0xb9c0c8,0.4),0.008,0.34,0.008,-0.1,0.34,0.42,1.15,0,0.5);
-  pMesh(knitter.upper,'cyl',pMat(0xb9c0c8,0.4),0.008,0.34,0.008,0.1,0.34,0.42,1.15,0,-0.5);
-  act(knitter,'knit',2.2);
-
-  var child=person(g,{x:3.48,y:y+0.04,z:2.32,ry:-0.55,scale:0.68,skin:0xf6cfa8,hair:0x2c211c,hairStyle:'pony',
-    top:0xe86a5a,bottom:0x4a6b9b,pose:'floor',hipY:0.24,lean:0.16,headTilt:0.3,shadowY:0.09});
-  arms(child,-0.85,0.18,-0.35,-0.95,-0.12,-0.3);
-  act(child,'play',0.2);
-  [[3.08,2.88,0xc94f42],[3.28,2.98,0xf2b84b],[3.16,2.82,0x3e8a7d],[2.92,3.02,0x4a6b9b]].forEach(function(b,i){
-    var blk=rbox(g,0.17,0.17,0.17,b[0],y+0.16+(i===2?0.17:0),b[1],M(b[2],0.85),i*0.4);
-    blk.castShadow=false;
-  });
-
-  var reader=person(g,{x:4.36,y:y,z:-1.72,ry:-Math.PI/2,skin:0xe8b088,hair:0xb8b0a2,hairStyle:'short',
-    top:0x7d9b76,bottom:0x6b5138,pose:'bed',hipY:0.74,lean:-0.17,headTilt:0.24,longSleeve:1});
-  arms(reader,-0.78,0.42,-0.5,-0.78,-0.42,-0.5);
-  var paper=bookProp(reader.upper,0,0.4,0.44,0,0xd8d2c2,0.64,0.44);
-  pMesh(paper,'box',pMat(0x6b6558,0.9),0.5,0.035,0.012,0,0.13,0.045);
-  pMesh(paper,'box',pMat(0x9a9484,0.9),0.24,0.16,0.012,-0.13,-0.05,0.045);
-  act(reader,'read',3.1);
-})();
-
-/* ---- floor 2: homework, sofa tea, walking the hall, folding clothes, reading ---- */
-(function people2(){
-  var g=floorG[2],y=FY[2];
-  var student=person(g,{x:-1.94,y:y,z:-0.15,ry:Math.PI/2,scale:0.72,skin:0xf6cfa8,hair:0x2c211c,hairStyle:'pony',
-    top:0xf2c84b,bottom:0x4a6b9b,pose:'sit',hipY:0.74,lean:0.14,headTilt:0.36});
-  arms(student,-0.8,0.22,-0.62,-0.88,-0.14,-0.48);
-  act(student,'study',1.1);
-  var nb=rbox(g,0.42,0.035,0.3,-1.4,y+0.8,-0.15,M(0xf7f0dc,0.95),0.12);nb.castShadow=false;
-  pMesh(g,'cyl',pMat(0xe86a4a,0.8),0.016,0.2,0.016,-1.36,y+0.84,-0.02,Math.PI/2,0,0.7);
-
-  var tea=person(g,{x:-4.35,y:y,z:3.02,ry:Math.PI/2,skin:0xf2c49b,hair:0x241a16,hairStyle:'long',
-    top:0x7a4f7d,bottom:0x5f4468,dress:0x7a4f7d,pose:'sit',hipY:0.54,lean:-0.05});
-  arms(tea,-0.4,-0.32,-0.8,-0.62,0.2,-1.0);
-  cupProp(tea.upper,0.32,0.34,0.4,0xf2ead8);
+  var tea=person(floorG[2],{x:-4.35,y:y2,z:3.5,ry:Math.PI/2,top:0x7a4f7d,bottom:0x5f4468,dress:0x7a4f7d,sit:1,hairStyle:'long'});
   act(tea,'sip',0.6);
-
-  var walker=person(g,{x:2.0,y:y+0.05,z:-1.12,ry:Math.PI/2,skin:0xd99a6c,hair:0x1f1a17,hairStyle:'short',
-    top:0x6b7d4f,bottom:0x8a7a5c,step:1});
-  arms(walker,-0.62,0.24,-0.95,-0.18,0.18,-0.25);
-  cupProp(walker.upper,-0.34,0.36,0.38,0x3e8a7d);
-  act(walker,'walk',0,{x1:0.45,x2:3.65});
-
-  var folder=person(g,{x:1.0,y:y+0.05,z:3.28,ry:Math.PI/2,skin:0xf2c49b,hair:0x2c211c,hairStyle:'bun',
-    top:0xd98a9a,bottom:0x3a4a63,dress:0xc47a8a,lean:0.12,headTilt:0.3});
-  arms(folder,-0.85,0.24,-0.45,-0.85,-0.24,-0.45);
+  var student=person(floorG[2],{x:-2.35,y:y2,z:-0.55,ry:Math.PI/2,scale:0.74,top:0xf2c84b,bottom:0x4a6b9b,sit:1,hairStyle:'pony',lean:0.14,headTilt:0.34});
+  student.g.position.y=y2+0.16;act(student,'study',1.1);
+  var walker=person(floorG[2],{x:-0.75,y:y2+0.05,z:1.2,ry:0,top:0x6b7d4f,bottom:0x8a7a5c});
+  act(walker,'walkZ',0,{z1:-1.8,z2:3.6});
+  var folder=person(floorG[2],{x:1.15,y:y2+0.05,z:4.2,ry:Math.PI/2,top:0xd98a9a,bottom:0x3a4a63,dress:0xc47a8a,hairStyle:'bun',lean:0.12,headTilt:0.3});
   act(folder,'fold',2.6);
-  [[0xf2e4c4,0],[0xa8c4d8,1],[0xf2c4ce,2]].forEach(function(c){
-    var cl=rbox(g,0.52,0.11,0.42,1.86,y+0.8+c[1]*0.115,3.28,M(c[0],0.95),c[1]*0.08);
-    cl.castShadow=false;
-  });
+  var reader2=person(floorG[2],{x:3.6,y:y2,z:-3.95,ry:0,top:0xa79bc0,bottom:0x6b5f8a,sit:1,hairStyle:'long'});
+  reader2.g.position.y=y2+0.28;act(reader2,'read',1.9);
 
-  var reader=person(g,{x:3.55,y:y,z:-4.36,ry:0,skin:0xe8b088,hair:0x241a16,hairStyle:'long',
-    top:0xa79bc0,bottom:0x6b5f8a,pose:'bed',hipY:0.74,lean:-0.16,headTilt:0.3,longSleeve:1});
-  arms(reader,-0.8,0.3,-0.58,-0.8,-0.3,-0.58);
-  bookProp(reader.upper,0,0.38,0.43,0,0x7a4f7d);
-  act(reader,'read',1.9);
-})();
-
-/* ---- floor 3: working at the desk + terrace barbecue ---- */
-(function people3(){
-  var g=floorG[3],y=FY[3];
-  var worker=person(g,{x:4.2,y:y,z:-2.18,ry:0,skin:0xf2c49b,hair:0x241a16,hairStyle:'bun',
-    top:0xe8e0d0,bottom:0x4a6b7d,pose:'sit',hipY:0.54,lean:0.1,headTilt:0.26});
-  arms(worker,-0.82,0.2,-0.55,-0.82,-0.2,-0.55);
+  var worker=person(floorG[3],{x:4.2,y:y3,z:-2.25,ry:0,top:0xe8e0d0,bottom:0x4a6b7d,sit:1,hairStyle:'bun',lean:0.1,headTilt:0.26});
   act(worker,'type',0.8);
-
-  /* barbecue grill, centre-south of the terrace */
-  var grill=grp(g,1.15,y+0.06,3.85,0);
-  var iron=pMat(0x2c2f33,0.55),steel=pMat(0xb9c0c8,0.35);
+  /* terrace barbecue */
+  var grill=grp(floorG[3],1.6,y3+0.06,3.9,0);
   rbox(grill,1.18,0.4,0.64,0,0.78,0,M(0x33373d,0.5,0.45));
-  pMesh(grill,'box',iron,1.26,0.07,0.72,0,1.0,0);
+  box(grill,1.26,0.07,0.72,0,1.0,0,M(0x2c2f33,0.55));
   var lid=rbox(grill,1.18,0.09,0.62,0,1.32,-0.42,M(0x3d4249,0.5,0.45));lid.rotation.x=-1.05;
-  pMesh(grill,'cyl',pMat(0x8a5f3c,0.8),0.028,0.7,0.028,0,1.58,-0.62,0,0,Math.PI/2);
   [[-0.5,-0.24],[0.5,-0.24],[-0.5,0.24],[0.5,0.24]].forEach(function(p){
-    pMesh(grill,'cyl',iron,0.032,0.62,0.032,p[0],0.3,p[1],p[1]>0?0.1:-0.1,0,p[0]>0?-0.08:0.08);
+    cyl(grill,0.032,0.032,0.62,p[0],0.3,p[1],M(0x2c2f33,0.55),8);
   });
-  [-0.52,0.52].forEach(function(x){
-    var wh=pMesh(grill,'disc',iron,0.11,0.05,0.11,x,0.11,0.3);wh.rotation.z=Math.PI/2;
-  });
-  rbox(grill,0.95,0.05,0.45,0,0.24,0,MAT.wood);
-  rbox(grill,0.42,0.05,0.58,0.82,0.92,0,MAT.woodLight);              /* side shelf */
-  plateProp(grill,0.82,0.97,-0.12,true);
-  pMesh(grill,'cyl',pMat(0xc94f42,0.45),0.045,0.13,0.045,0.82,1.03,0.16);
   for(var ci=0;ci<9;ci++)
-    pMesh(grill,'sphere',pMat(ci%3?0x3a2420:0xe86a2a,0.9,ci%3?0:0xff5a1e),
-      0.075,0.05,0.075,-0.48+ci*0.12,1.03,(ci%2?0.13:-0.13));
-  for(var gi=0;gi<7;gi++)
-    pMesh(grill,'cyl',steel,0.011,0.6,0.011,-0.48+gi*0.16,1.08,0,Math.PI/2);
+    sph(grill,0.075,-0.48+ci*0.12,1.05,(ci%2?0.13:-0.13),
+      M(ci%3?0x3a2420:0xe86a2a,0.9,0,ci%3?null:{emissive:0xff5a1e,emissiveIntensity:0.85}),0.65);
   for(var si=0;si<5;si++){
-    var sk=grp(grill,-0.42+si*0.21,1.13,0,0.1);
-    pMesh(sk,'cyl',pMat(0xd8b98a,0.85),0.01,0.66,0.01,0,0,0,Math.PI/2);
-    pMesh(sk,'box',pMat(0x9e4a32,0.8),0.09,0.07,0.09,0,0.02,-0.16);
-    pMesh(sk,'box',pMat(0xe86a4a,0.8),0.08,0.065,0.08,0,0.02,0);
-    pMesh(sk,'box',pMat(0x6b9b4f,0.85),0.075,0.06,0.075,0,0.02,0.16);
+    var sk=grp(grill,-0.42+si*0.21,1.14,0,0.1);
+    var stick=cyl(sk,0.01,0.01,0.66,0,0,0,M(0xd8b98a,0.85),6);stick.rotation.x=Math.PI/2;
+    box(sk,0.09,0.07,0.09,0,0.02,-0.16,M(0x9e4a32,0.8));
+    box(sk,0.08,0.065,0.08,0,0.02,0,M(0xe86a4a,0.8));
+    box(sk,0.075,0.06,0.075,0,0.02,0.16,M(0x6b9b4f,0.85));
   }
-  pMesh(grill,'cyl',pMat(0xf2c84b,0.85),0.055,0.3,0.055,0.48,1.13,0.05,0,0,Math.PI/2);
-  smoke(g,1.15,y+1.28,3.85,12,2.3,0.55,0.44);
+  smoke(floorG[3],1.6,y3+1.3,3.9,12,2.3,0.55,0.44);
   bbqLight=new THREE.PointLight(0xff8a3e,4.5,5,1.8);
-  bbqLight.position.set(1.15,y+1.35,3.85);g.add(bbqLight);
-
-  /* small table + chairs beside the barbecue */
-  cyl(g,0.44,0.44,0.07,2.72,y+0.72,4.18,MAT.wood,22);
-  cyl(g,0.055,0.075,0.68,2.72,y+0.37,4.18,MAT.woodDark,10);
-  plateProp(g,2.58,y+0.78,4.06,true);plateProp(g,2.88,y+0.78,4.32,true);
-  pMesh(g,'cyl',pMat(0x3e8a7d,0.45),0.045,0.13,0.045,2.96,y+0.83,4.02);
-  pMesh(g,'cyl',pMat(0xf2b84b,0.45),0.045,0.13,0.045,2.5,y+0.83,4.36);
-  [[3.46,4.18,-Math.PI/2],[2.72,4.78,Math.PI]].forEach(function(c){
-    var ch=grp(g,c[0],y+0.06,c[1],c[2]);
-    rbox(ch,0.52,0.09,0.5,0,0.47,0,M(0x9a7a56,0.9));
-    rbox(ch,0.52,0.6,0.08,0,0.85,-0.24,M(0x9a7a56,0.9));
-    [[-0.21,-0.2],[0.21,-0.2],[-0.21,0.2],[0.21,0.2]].forEach(function(p){
-      box(ch,0.06,0.45,0.06,p[0],0.22,p[1],MAT.woodDark);});
-  });
-
-  var cook=person(g,{x:0.8,y:y+0.06,z:3.0,ry:0.38,skin:0xd99a6c,hair:0x1f1a17,hairStyle:'cap',cap:0xc94f42,
-    top:0xe8e0d0,bottom:0x4a4a52,apron:0x5a4a3a,lean:0.12,headTilt:0.3,shadowY:0.09});
-  arms(cook,-0.55,0.25,-0.65,-1.0,-0.1,-0.32);toolProp(cook.elbowR,'tongs');
-  act(cook,'bbqCook',0.3);
-
-  var guestW=person(g,{x:0.14,y:y+0.06,z:3.92,ry:Math.PI/2,skin:0xf2c49b,hair:0x241a16,hairStyle:'long',
-    top:0x6b9b6f,bottom:0xe8ddc4,dress:0x7da87f,lean:0.05,shadowY:0.09});
-  arms(guestW,-0.74,0.3,-0.66,-0.55,-0.3,-0.8);
-  plateProp(guestW.upper,-0.34,0.3,0.44,true);
-  act(guestW,'chat',1.4);
-
-  var guestE=person(g,{x:2.18,y:y+0.06,z:3.92,ry:-Math.PI/2,skin:0xe8b088,hair:0x241a16,hairStyle:'short',
-    top:0x4a7d9b,bottom:0x3a4a63,shadowY:0.09});
-  arms(guestE,-0.5,0.3,-0.9,-0.85,-0.35,-1.15);
-  toolProp(guestE.elbowR,'skewer');
-  act(guestE,'eatSkewer',2.1);
-
-  var kid=person(g,{x:0.34,y:y+0.06,z:4.62,ry:0.82,scale:0.7,skin:0xf6cfa8,hair:0x2c211c,hairStyle:'short',
-    top:0xf2b84b,bottom:0x4a6b9b,lean:0.06,shadowY:0.09});
-  arms(kid,-0.7,0.3,-0.7,-0.95,-0.3,-0.9);
-  plateProp(kid.upper,-0.34,0.3,0.44,true);
+  bbqLight.position.set(1.6,y3+1.4,3.9);floorG[3].add(bbqLight);
+  var bbqCook=person(floorG[3],{x:1.25,y:y3+0.06,z:3.05,ry:0.35,top:0xe8e0d0,bottom:0x4a4a52,apron:0x5a4a3a,hairStyle:'cap',cap:0xc94f42,lean:0.12,headTilt:0.3});
+  bbqCook.armR.rotation.x=-1.0;act(bbqCook,'stir',0.3);
+  var guest=person(floorG[3],{x:2.65,y:y3+0.06,z:3.95,ry:-Math.PI/2,top:0x4a7d9b,bottom:0x3a4a63});
+  act(guest,'chat',2.1);
+  var kid=person(floorG[3],{x:0.55,y:y3+0.06,z:4.55,ry:0.8,scale:0.7,top:0xf2b84b,bottom:0x4a6b9b});
   act(kid,'chat',3.4);
+
+  var waterer=person(yard,{x:-1.35,y:0.14,z:7.9,ry:-2.2,top:0x7da87f,bottom:0x8a7a5c,hairStyle:'cap',cap:0x3e7d74,lean:0.14,headTilt:0.3});
+  act(waterer,'water',0.5);
+  var washer=person(yard,{x:4.55,y:0.21,z:9.9,ry:-Math.PI/2,top:0xe8a44c,bottom:0x3a5a6b,hairStyle:'cap',lean:0.16,headTilt:0.26});
+  washer.armR.rotation.x=-0.95;act(washer,'stir',1.2);
+  cyl(yard,0.24,0.19,0.36,4.7,0.39,10.8,M(0x3e6b9b,0.6),18);
 })();
-
-/* ---- yard: watering the flowers + washing the car (ordinary people, no names) ---- */
-(function peopleYard(){
-  var waterer=person(yard,{x:-1.22,y:0.14,z:7.48,ry:-2.38,skin:0xe8b088,hair:0x2c211c,hairStyle:'cap',cap:0x3e7d74,
-    top:0x7da87f,bottom:0x8a7a5c,lean:0.14,headTilt:0.3,step:1,shadowY:0.16});
-  arms(waterer,-0.45,0.22,-0.55,-0.68,-0.12,-0.3);
-  var can=grp(waterer.g,0.36,0.72,0.44,0);
-  var canMat=pMat(0x1f9b7a,0.55);
-  pMesh(can,'cyl',canMat,0.175,0.3,0.175,0,0,0);
-  pMesh(can,'disc',pMat(0x2c5a42,0.6),0.12,0.03,0.12,0,0.16,0);
-  pMesh(can,'cyl',canMat,0.036,0.52,0.036,0,0.05,0.3,1.02);
-  pMesh(can,'disc',canMat,0.095,0.05,0.095,0,0.17,0.52,1.02);
-  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.024,8,20,Math.PI),canMat);
-  handle.position.set(0,0.14,-0.02);handle.rotation.y=Math.PI/2;can.add(handle);
-  var drops=droplets(waterer.g,14,0.034);
-  act(waterer,'water',0.5,{can:can,drops:drops,
-    from:new THREE.Vector3(0.36,0.9,0.98),to:new THREE.Vector3(0.36,0.24,1.22)});
-
-  var washer=person(yard,{x:4.52,y:0.21,z:9.65,ry:-Math.PI/2,skin:0xd99a6c,hair:0x1f1a17,hairStyle:'cap',cap:0x3e6b8a,
-    top:0xe8a44c,bottom:0x3a5a6b,lean:0.16,headTilt:0.26,step:1,shadowY:0.23});
-  arms(washer,-0.78,0.18,-0.5,-0.95,-0.08,-0.42);
-  toolProp(washer.elbowR,'sponge');toolProp(washer.elbowL,'nozzle');
-  var spray=droplets(yard,16,0.024);
-  act(washer,'carwash',1.2,{drops:spray,
-    from:new THREE.Vector3(4.24,1.28,9.36),to:new THREE.Vector3(4.02,0.98,9.24)});
-  /* hose trailing across the parking pad */
-  var hoseCurve=new THREE.CatmullRomCurve3([
-    new THREE.Vector3(4.26,1.3,9.34),new THREE.Vector3(4.52,0.72,9.12),
-    new THREE.Vector3(4.82,0.28,8.95),new THREE.Vector3(4.94,0.26,9.85),
-    new THREE.Vector3(4.8,0.26,10.78),new THREE.Vector3(4.38,0.26,11.28)]);
-  var hose=new THREE.Mesh(new THREE.TubeGeometry(hoseCurve,42,0.033,8),pMat(0x2e5a42,0.75));
-  hose.castShadow=false;yard.add(hose);
-  /* bucket of soapy water + foam and wet sheen on the car side */
-  cyl(yard,0.24,0.19,0.36,4.64,0.39,10.52,M(0x3e6b9b,0.6),18);
-  [[4.56,10.46],[4.72,10.58],[4.64,10.52]].forEach(function(p){
-    sph(yard,0.09,p[0],0.6,p[1],M(0xffffff,0.9),0.65);});
-  var wet=box(yard,0.03,0.78,1.55,4.05,0.88,9.85,
-    M(0x9fd4e8,0.2,0,{transparent:true,opacity:0.32}));
-  wet.castShadow=false;
-  for(var fi=0;fi<14;fi++){
-    var foam=pMesh(yard,'sphere',pMat(0xffffff,0.9),0.035,0.05+Math.random()*0.05,0.06+Math.random()*0.06,
-      4.07,0.62+Math.random()*0.62,9.25+Math.random()*1.15);
-    foam.castShadow=false;
-  }
-})();
-
-/* ---------- people animation ---------- */
 function updatePeople(t,dt){
   peopleAnim.forEach(function(a){
     var p=a.p,b=a.base,ph=a.phase,s=Math.sin,c=Math.cos;
-    p.upper.rotation.z=b.uz+s(t*1.15+ph)*0.018;
-    p.head.rotation.y=b.hy+s(t*0.55+ph*1.7)*0.09;
+    p.upper.rotation.z=s(t*1.15+ph)*0.018;
+    p.head.rotation.y=s(t*0.55+ph*1.7)*0.09;
     switch(a.type){
       case 'stir':
         p.armR.rotation.x=b.rsx+s(t*3.4+ph)*0.17;
-        p.armR.rotation.z=b.rsz+c(t*3.4+ph)*0.17;
+        p.armR.rotation.z=-0.18+c(t*3.4+ph)*0.17;
         p.upper.rotation.x=b.ux+s(t*3.4+ph)*0.03;break;
-      case 'setTable':
-        p.armR.rotation.x=b.rsx+s(t*1.5+ph)*0.22;
-        p.elbowR.rotation.x=b.re+c(t*1.5+ph)*0.18;
-        p.upper.rotation.x=b.ux+s(t*1.5+ph)*0.045;break;
-      case 'tv':
-        p.elbowR.rotation.x=b.re+s(t*0.8+ph)*0.07;
-        p.kneeR.rotation.x=b.krx+Math.max(0,s(t*2.6+ph))*0.13;break;
-      case 'knit':
-        p.elbowL.rotation.x=b.le+s(t*4.2+ph)*0.11;
-        p.elbowR.rotation.x=b.re+s(t*4.2+ph+Math.PI)*0.11;
-        p.head.rotation.x=b.hx+s(t*2.1+ph)*0.03;break;
-      case 'play':
-        p.armR.rotation.x=b.rsx+s(t*2.2+ph)*0.3;
-        p.armL.rotation.x=b.lsx+s(t*2.2+ph+Math.PI)*0.24;
-        p.upper.rotation.x=b.ux+s(t*2.2+ph)*0.06;
-        p.head.rotation.x=b.hx+s(t*1.1+ph)*0.05;break;
-      case 'read':
-        p.head.rotation.x=b.hx+s(t*0.7+ph)*0.045;
-        p.elbowR.rotation.x=b.re+Math.max(0,s(t*0.45+ph))*0.22;break;
-      case 'study':
-        p.elbowR.rotation.x=b.re+s(t*6.5+ph)*0.07;
-        p.armR.rotation.z=b.rsz+s(t*3.2+ph)*0.05;
-        p.head.rotation.x=b.hx+s(t*0.9+ph)*0.03;break;
-      case 'type':
-        p.elbowL.rotation.x=b.le+s(t*7+ph)*0.06;
-        p.elbowR.rotation.x=b.re+s(t*7+ph+Math.PI)*0.06;break;
-      case 'sip':
-        var lift=Math.max(0,s(t*0.55+ph));
-        p.armR.rotation.x=b.rsx-lift*0.34;
-        p.elbowR.rotation.x=b.re-lift*0.5;
-        p.head.rotation.x=b.hx-lift*0.1;break;
-      case 'walk':{
-        var mid=(a.extra.x1+a.extra.x2)/2,range=(a.extra.x2-a.extra.x1)/2;
-        var wob=s(t*0.42+ph);
-        p.g.position.x=mid+wob*range;
+      case 'tv':case 'read':case 'sip':
+        p.elbowR.rotation.x=b.re+s(t*0.8+ph)*0.12;
+        p.head.rotation.x=b.hx+s(t*0.7+ph)*0.04;break;
+      case 'eat':case 'fold':case 'chat':
+        p.armL.rotation.x=b.lsx+s(t*1.8+ph)*0.2;
+        p.armR.rotation.x=b.rsx+s(t*1.8+ph+Math.PI)*0.2;
+        p.upper.rotation.x=b.ux+s(t*1.8+ph)*0.04;break;
+      case 'study':case 'type':
+        p.elbowL.rotation.x=b.le+s(t*6.5+ph)*0.07;
+        p.elbowR.rotation.x=b.re+s(t*6.5+ph+Math.PI)*0.07;break;
+      case 'water':
+        p.armR.rotation.x=b.rsx+s(t*0.9+ph)*0.12;
+        p.upper.rotation.x=b.ux+s(t*0.9+ph)*0.04;break;
+      case 'walkZ':{
+        var mid=(a.extra.z1+a.extra.z2)/2,range=(a.extra.z2-a.extra.z1)/2;
+        p.g.position.z=mid+s(t*0.42+ph)*range;
         p.g.position.y=b.y+Math.abs(s(t*5.2+ph))*0.035;
-        var targetRy=c(t*0.42+ph)>=0?Math.PI/2:-Math.PI/2;
+        var targetRy=c(t*0.42+ph)>=0?0:Math.PI;
         var diff=targetRy-p.g.rotation.y;
         while(diff>Math.PI)diff-=Math.PI*2;
         while(diff<-Math.PI)diff+=Math.PI*2;
@@ -1516,47 +1056,8 @@ function updatePeople(t,dt){
         p.legL.rotation.x=stride;p.legR.rotation.x=-stride;
         p.kneeL.rotation.x=Math.max(0,-stride)*0.7+0.06;
         p.kneeR.rotation.x=Math.max(0,stride)*0.7+0.06;
-        p.armR.rotation.x=b.rsx-stride*0.55;
+        p.armR.rotation.x=b.rsx-stride*0.5;
         break;}
-      case 'fold':
-        p.armL.rotation.x=b.lsx+s(t*1.9+ph)*0.26;
-        p.armR.rotation.x=b.rsx+s(t*1.9+ph+Math.PI)*0.26;
-        p.upper.rotation.x=b.ux+s(t*1.9+ph)*0.05;break;
-      case 'bbqCook':
-        p.armR.rotation.x=b.rsx+s(t*1.7+ph)*0.24;
-        p.elbowR.rotation.x=b.re+c(t*1.7+ph)*0.2;
-        p.upper.rotation.x=b.ux+s(t*1.7+ph)*0.04;break;
-      case 'chat':
-        p.armR.rotation.x=b.rsx+s(t*1.6+ph)*0.2;
-        p.elbowR.rotation.x=b.re+c(t*1.6+ph)*0.16;
-        p.head.rotation.y=b.hy+s(t*0.9+ph)*0.16;break;
-      case 'eatSkewer':
-        var bite=Math.max(0,s(t*0.7+ph));
-        p.armR.rotation.x=b.rsx-bite*0.3;
-        p.elbowR.rotation.x=b.re-bite*0.55;
-        p.head.rotation.x=b.hx+bite*0.08;break;
-      case 'water':
-        p.armR.rotation.x=b.rsx+s(t*0.9+ph)*0.1;
-        p.upper.rotation.x=b.ux+s(t*0.9+ph)*0.035;
-        if(a.extra.can)a.extra.can.rotation.x=0.32+s(t*0.9+ph)*0.16;
-        break;
-      case 'carwash':
-        p.armR.rotation.x=b.rsx+s(t*3.6+ph)*0.2;
-        p.armR.rotation.z=b.rsz+c(t*3.6+ph)*0.2;
-        p.upper.rotation.x=b.ux+s(t*3.6+ph)*0.03;
-        p.g.position.z=b.z+s(t*0.55+ph)*0.14;
-        break;
-    }
-    if(a.extra.drops&&a.extra.from){
-      var from=a.extra.from,to=a.extra.to,n=a.extra.drops.length;
-      a.extra.drops.forEach(function(d,i){
-        var f=(t*1.5+i/n)%1;
-        d.position.set(
-          from.x+(to.x-from.x)*f,
-          from.y+(to.y-from.y)*f+Math.sin(f*Math.PI)*0.07,
-          from.z+(to.z-from.z)*f);
-        var sc=1-f*0.35;d.scale.set(0.034*sc,0.052*sc,0.034*sc);
-      });
     }
   });
   smokePuffs.forEach(function(s){
@@ -1564,6 +1065,7 @@ function updatePeople(t,dt){
     s.m.position.set(s.x+f*s.spread+Math.sin(t*0.8+s.phase*9)*0.07*f,
       s.y+f*s.height,s.z+f*s.spread*0.35);
     var sc=0.2+f*0.62;
+    s.m.scale.set(sc/0.2*0.2,sc*0.78,sc);
     s.m.scale.set(sc,sc*0.78,sc);
     s.mat.opacity=s.opacity*(1-f)*Math.min(1,f*7+0.15);
   });
@@ -1574,160 +1076,79 @@ function updatePeople(t,dt){
 }
 updatePeople(0.4,0.016);
 
-/* ---------- every doorway, incl. all toilets ----------
-   hx,hz = hinge (or start of opening); dx,dz = closed-leaf direction;
-   w = width; ox,oz = direction the leaf points when open.
-   The same data draws the 3D door leaves and the floor-plan symbols. */
-var DOORS={
- 1:[
-  {kind:'ext', hx:-0.85,hz:5,   dx:1,dz:0,w:1.7,label:'大门',    lx:0,    lz:4.5},
-  {hx:-3.95,hz:1.8, dx:1, dz:0,w:0.9,ox:0, oz:-1,label:'厨房门',  lx:-3.5, lz:2.38,no3d:1},
-  {hx:0.2, hz:-1.6,dx:0, dz:1,w:0.8,ox:1, oz:0, label:'主人房门',lx:0.78, lz:-0.32},
-  {hx:2.8, hz:-3.0,dx:0, dz:-1,w:0.8,ox:-1,oz:0, label:'厕所门',  lx:2.32, lz:-3.42},
-  {hx:-3.4,hz:-3.2,dx:0, dz:1,w:0.8,ox:-1,oz:0, label:'公厕门',  lx:-2.9, lz:-2.8}
- ],
- 2:[
-  {hx:-1,  hz:1.0, dx:0, dz:1, w:0.8,ox:-1,oz:0, label:'房间门',    lx:-0.45,lz:1.4},
-  {hx:0.6, hz:1.5, dx:1, dz:0, w:0.8,ox:0, oz:1, label:'大房门',      lx:1.45, lz:1.08},
-  {hx:3.1, hz:5,   dx:0, dz:-1,w:0.8,ox:1, oz:0, label:'套厕门',      lx:2.6,  lz:4.6},
-  {hx:1.4, hz:-2,  dx:1, dz:0, w:0.8,ox:0, oz:-1,label:'东北房门',    lx:1.8,  lz:-1.58},
-  {hx:-0.7,hz:-2,  dx:1, dz:0, w:0.8,ox:0, oz:-1,label:'公厕门',      lx:-0.3, lz:-1.58},
-  {kind:'slide',hx:-4.7,hz:5,dx:1,dz:0,w:2.4,label:'西南厅阳台门',lx:-3.5, lz:4.55},
-  {kind:'slide',hx:0.7, hz:5,dx:1,dz:0,w:2.2,label:'大房阳台门',  lx:1.8,  lz:4.55}
- ],
- 3:[
-  {hx:-1.5, hz:-1.9,dx:0,dz:1, w:0.8,ox:1, oz:0, label:'前厅门',    lx:-2.15,lz:-1.5},
-  {hx:-1.1, hz:-2,  dx:1,dz:0, w:0.8,ox:0, oz:-1,label:'厕所门',    lx:-0.7, lz:-1.5},
-  {hx:0,    hz:-1.9,dx:0,dz:1, w:0.8,ox:1, oz:0, label:'卧室门',    lx:0.62, lz:-1.5},
-  {hx:-4.35,hz:-1,  dx:1,dz:0, w:0.9,ox:0, oz:-1,label:'露台门',    lx:-3.9, lz:-0.35,glass:1},
-  {kind:'slide',hx:1.3,hz:-1,dx:1,dz:0,w:2.4,label:'卧室露台门',lx:2.5,  lz:-0.35}
- ]};
-(function buildDoors(){
-  var doorMat=M(0x9a6238,0.65),knobMat=M(0xd8b36a,0.3,0.85);
-  for(var f=1;f<=3;f++){
-    var g=floorG[f],y=FY[f];
-    DOORS[f].forEach(function(d){
-      if(d.no3d||d.kind==='ext'||d.kind==='slide')return;
-      var ex=d.hx+d.dx*d.w,ez=d.hz+d.dz*d.w,alongX=(d.dx!==0);
-      [[d.hx,d.hz],[ex,ez]].forEach(function(p){                     /* frame jambs */
-        if(alongX)box(g,0.09,2.14,0.24,p[0],y+1.07,p[1],MAT.woodDark);
-        else box(g,0.24,2.14,0.09,p[0],y+1.07,p[1],MAT.woodDark);
-      });
-      if(d.lintel!==0){                                              /* lintel + wall above the doorway */
-        var headH=(f===3?2.85:3.05)-2.28;
-        if(alongX){
-          box(g,d.w+0.12,0.14,0.24,(d.hx+ex)/2,y+2.21,d.hz,MAT.woodDark);
-          box(g,d.w,headH,0.16,(d.hx+ex)/2,y+2.28+headH/2,d.hz,MAT.wallIn);
-        }else{
-          box(g,0.24,0.14,d.w+0.12,d.hx,y+2.21,(d.hz+ez)/2,MAT.woodDark);
-          box(g,0.16,headH,d.w,d.hx,y+2.28+headH/2,(d.hz+ez)/2,MAT.wallIn);
-        }
-      }
-      if(d.kind==='open')return;                                     /* cased opening, no leaf */
-      var ax=d.dx*0.42+d.ox*0.91,az=d.dz*0.42+d.oz*0.91;             /* leaf ajar ~65 degrees */
-      var leaf=grp(g,d.hx,y,d.hz,-Math.atan2(az,ax));
-      rbox(leaf,d.w-0.05,2.04,0.055,d.w/2,1.03,0,doorMat);
-      if(d.glass){
-        var gl=box(leaf,d.w*0.6,1.3,0.075,d.w/2,1.38,0,MAT.glassWarm);
-        gl.castShadow=false;glassMeshes.push(gl);
-        box(leaf,d.w*0.6,0.5,0.03,d.w/2,0.42,0.04,MAT.woodLight);
-        box(leaf,d.w*0.6,0.5,0.03,d.w/2,0.42,-0.04,MAT.woodLight);
-      }else{
-        [0.04,-0.04].forEach(function(pz){
-          box(leaf,d.w*0.6,0.76,0.025,d.w/2,1.47,pz,MAT.woodLight);
-          box(leaf,d.w*0.6,0.76,0.025,d.w/2,0.58,pz,MAT.woodLight);
-        });
-      }
-      sph(leaf,0.045,d.w-0.14,1.05,0.075,knobMat);
-      sph(leaf,0.045,d.w-0.14,1.05,-0.075,knobMat);
-    });
-  }
-  /* handles on the floor-2 balcony sliding door */
-  [-3.62,-3.38,1.68,1.92].forEach(function(x){box(southG[2],0.05,0.85,0.06,x,FY[2]+1.35,5.48,MAT.black);});
-})();
-
-/* dimension lines along the four edges of the house (segment lengths in metres) */
+/* dimension labels around the house */
 (function dimensions(){
   var mat=new THREE.LineBasicMaterial({color:0xffbe6b,transparent:true,opacity:0.95});
   function seg(x1,z1,x2,z2,text,lx,lz){
     var dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),px=-dz/len*0.2,pz=dx/len*0.2,y=0.52;
-    var pts=[x1,y,z1,x2,y,z2,
-             x1-px,y,z1-pz,x1+px,y,z1+pz,
-             x2-px,y,z2-pz,x2+px,y,z2+pz];
+    var pts=[x1,y,z1,x2,y,z2,x1-px,y,z1-pz,x1+px,y,z1+pz,x2-px,y,z2-pz,x2+px,y,z2+pz];
     var geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
     scene.add(new THREE.LineSegments(geo,mat));
     label(text,lx,0.66,lz,0.5);
   }
-  /* south edge: dining 4.0 + foyer 1.2 + living 4.8 = 10;
-     north edge: three-flight stair 3.5 + corridor 1.7 + master 4.8 = 10 */
-  seg(-5,6.0,-1,6.0,'4.0米',-3,6.62);
-  seg(-1,6.0,0.2,6.0,'1.2米',-0.4,6.62);
-  seg(0.2,6.0,5,6.0,'4.8米',2.6,6.62);
-  seg(-5,-6.0,-1.5,-6.0,'3.5米',-3.25,-6.62);
-  seg(-1.5,-6.0,0.2,-6.0,'1.7米',-0.65,-6.62);
-  seg(0.2,-6.0,5,-6.0,'4.8米',2.6,-6.62);
-  /* west edge: dining 3.2 + kitchen 2.4 + stair hall 1.4 + stair 3.0 = 10 */
-  seg(-6.0,5,-6.0,1.8,'3.2米',-6.65,3.4);
-  seg(-6.0,1.8,-6.0,-0.6,'2.4米',-6.65,0.6);
-  seg(-6.0,-0.6,-6.0,-2,'1.4米',-6.65,-1.3);
-  seg(-6.0,-2,-6.0,-5,'3.0米',-6.65,-3.5);
-  /* east edge: living 5.6 + master 4.4 = 10 */
-  seg(6.0,5,6.0,-0.6,'5.6米',6.65,2.2);
-  seg(6.0,-0.6,6.0,-5,'4.4米',6.65,-2.8);
+  seg(-5,6.9,-1.5,6.9,'3.5米',-3.25,7.5);
+  seg(-1.5,6.9,0,6.9,'1.5米',-0.75,7.5);
+  seg(0,6.9,5,6.9,'5.0米',2.5,7.5);
+  seg(-6.0,5,-6.0,1,'餐厅4.0',-6.7,3);
+  seg(-6.0,1,-6.0,-1,'厨房2.0',-6.7,0);
+  seg(-6.0,-1,-6.0,-5,'三跑梯4.0',-6.7,-3);
+  seg(6.0,5,6.0,-1,'客厅6.0',6.7,2);
+  seg(6.0,-1,6.0,-5,'卧室4.0',6.7,-3);
 })();
-label('屋 10×10米',8.3,1.9,-5.6,0.92);
-label('院 10×7米 = 70㎡',-3.5,2.35,12.9,1.0);
+label('二楼长11.2米 · 向南多1.2',8.6,5.2,6.2,0.95);
+label('院 10×7米 = 70㎡',-3.5,2.35,13.1,1.0);
+
 /* ---------- rooms & camera tours ---------- */
 var ROOMS=[
- {grp:'全屋',name:'全景',size:'10.0×10.0米 · 占地100㎡',floor:3,roof:true,view:'outside',
-  cam:(innerWidth<760?[23.5,18,41]:[17.5,11.5,27]),tgt:[0,innerWidth<760?4.1:3.6,2.2],
-  desc:'两层半，10米×10米，大门向南。屋四边有分段尺寸线（北边三跑楼梯3.5+走廊1.7+主人房4.8=10米）。一楼客厅26.9㎡最大，公厕喺三跑楼梯下面；三跑楼梯井一、二、三楼上下对齐；二楼：公厕缩细、东北房放大，西面房间北面有实墙、墙北留通道去楼梯，东边小厅同西南厅拆墙连通；三楼北边房带加南边60㎡大露台。屋入面每层都有人活动：煮餸、睇电视、做功课、摺衫，院有人淋花同洗车，露台有人烧烤。'},
+ {grp:'全屋',name:'全景',size:'一楼10×10 · 二楼11.2×10',floor:3,roof:true,view:'outside',
+  cam:(innerWidth<760?[24,18.5,42]:[18,11.5,28]),tgt:[0,innerWidth<760?4.1:3.6,2.4],
+  desc:'按最新三层平面图重做。二楼比一楼向南长1.2米：西边系1.2米阔阳台，东边主人房南墙同阳台前面齐平、主人房无阳台。三楼南边6×10米大露台，北边房带加瓦顶。三跑梯井三层上下对齐，喺西北角4.0×3.5米。三楼卫生间已往东移1.5米，留通道去储物间。北墙三层都无窗。'},
  {grp:'全屋',name:'前院',size:'10×7米 = 70㎡',floor:3,roof:true,view:'outside',
-  cam:[10.5,6.0,22.5],tgt:[-0.6,1.1,8.6],
-  desc:'门前70方院：中间石板路入屋，左边草地大树同秋千、饮茶台，右边停车位，花圃围边。围墙大门两边有灯柱，夜晚返屋企好认路。院入面有人拎住水壶淋花，停车位旁边有人拎住水管同海绵擦车。'},
- {grp:'一楼',name:'客厅',size:'4.8×5.6米 · 26.9㎡',floor:1,roof:false,view:'cut',
-  cam:[-3.5,9.0,14.0],tgt:[2.6,1.0,2.2],
-  desc:'一楼客厅 4.8米阔 × 5.6米深 = 26.9㎡，系全屋最大间房，大过一楼主人房。同饭厅、玄关无墙连通。电视放南面墙，3.2米梳化靠对面北墙，两边单人椅，睇电视距离约4.2米啱啱好；电视两边留窗，唔遮玻璃。有人坐梳化睇电视，老人家喺单人椅织冷衫，小朋友喺地毯玩积木。'},
- {grp:'一楼',name:'饭厅',size:'4.0×3.2米 · 12.8㎡',floor:1,roof:false,view:'cut',
-  cam:[5.5,11.0,13.0],tgt:[-3.0,1.0,3.4],
-  desc:'一楼饭厅 4.0 × 3.2米（12.8㎡），同客厅连通一齐、无墙隔开。南窗望院，北墙系厨房门，煮好餸推门就出到饭厅；西墙有餐边柜，玄关边有鞋柜。有人摆紧枱，准备开饭。'},
- {grp:'一楼',name:'厨房',size:'3.0×2.4米 · 7.2㎡',floor:1,roof:false,view:'cut',
-  cam:[5.5,12.5,12.0],tgt:[-3.5,1.0,0.6],
-  desc:'厨房缩细咗：3.0 × 2.4米 = 7.2㎡，够用就好，腾出嘅空间俾咗楼梯厅，公厕就藏喺三跑楼梯下面。独立封闭，只有一道门开向饭厅。L形灶台4.2米长，西墙窗喺洗手盆上面，炉头、洗手盆、雪柜成三角，煮餸唔使行嚟行去；隔篱走廊边有储藏柜区。有人喺炉头前煮紧餸，个煲冒住热气。'},
- {grp:'一楼',name:'一楼主人房',size:'4.8×4.4米 · 21.1㎡',floor:1,roof:false,view:'cut',
-  cam:[-2.5,9.5,10.5],tgt:[2.6,1.1,-2.5],
-  desc:'一楼东北角主人房（老人房）4.8 × 4.4米 = 21.1㎡，细过客厅26.9㎡，比例啱返。东北角有独立厕所 2.2 × 2.0米，夜晚起身唔使出房；衣柜、书台齐，房门开向走廊，唔使行楼梯。老人家坐喺床上睇报纸。'},
- {grp:'一楼',name:'三跑楼梯 + 楼梯底公厕',size:'楼梯井3.5×3.0米 · 公厕约3.5㎡',floor:1,roof:false,view:'cut',
-  cam:[6.0,14.5,10.0],tgt:[-2.9,1.0,-2.6],
-  desc:'西北角三跑楼梯，楼梯井 3.5 × 3.0米：东边第一跑向北上、北边第二跑向西、西边第三跑向南，两个休息平台，梯宽0.9米、踏步280毫米、踢面165毫米。一楼公厕约3.5㎡就喺西边第三跑同休息平台下面，淋浴喺最高嘅西北角，有扶手；厕所门向东开向楼梯厅，楼梯入口喺东南角，互不阻挡。原公厕位置而家系楼梯厅。'},
- {grp:'二楼',name:'西面房间',size:'4.0×3.0米 · 12.0㎡',floor:2,roof:false,view:'cut',
-  cam:[4.0,13.0,13.0],tgt:[-3.0,4.7,0.5],
-  desc:'西面房间喺二楼西面中间，系一间睡房，唔系厅：4.0米阔 × 3.0米深 = 12.0㎡。北面有实墙，无门无开口，同楼梯通道完全隔开，落楼梯唔会再直接入房；南面同西南厅有墙隔开。房门喺东墙，开向小厅。床头靠西墙窗边，衣柜靠南墙，书台靠东墙。小朋友坐喺书台做功课。'},
- {grp:'二楼',name:'西南厅',size:'5.5×3.0米 · 16.5㎡',floor:2,roof:false,view:'cut',
-  cam:[5.0,12.5,15.0],tgt:[-2.25,4.7,3.5],
-  desc:'西南厅 5.5 × 3.0米（16.5㎡），北面系西面房间，有墙隔开；东北角同东边小厅拆墙连通，中间留1.5米阔开口，无墙、无门，两个厅系同一个开放空间。梳化、电视齐，南墙推拉门出阳台西段。有人坐梳化休息饮茶。'},
- {grp:'二楼',name:'二楼大房',size:'4.5×3.5米·15.8㎡ + 套厕1.9×1.7米',floor:2,roof:false,view:'cut',
-  cam:[-5.0,11.5,14.0],tgt:[2.4,4.7,3.1],
-  desc:'大房向南：东南角 4.5米阔 × 3.5米深 = 15.8㎡，东南角有套厕 1.9 × 1.7米，衣柜靠东墙。南墙推拉门出阳台东段，同西南厅阳台有分隔栏；房门喺北墙西端，开向小厅。有人喺床边摺衫。'},
- {grp:'二楼',name:'小厅',size:'6.0×3.5米 · 21.0㎡',floor:2,roof:false,view:'cut',
-  cam:[-4.0,12.5,11.5],tgt:[2.2,4.6,-0.25],
-  desc:'小厅喺东边，夹喺大房（南）同东北房（北）中间：6.0 × 3.5米（21.0㎡），梳化、电视、书架齐，东窗采光。西北角留通道去楼梯：向西沿西面房间北墙行1米阔通道就到楼梯口，通道无墙围住，落楼梯到二楼直接入小厅；西南角经1.5米阔开口同西南厅连通，无墙隔住。大房门、东北房门、公厕门同西面房间门都开向小厅。有人拎住杯茶喺厅入面行嚟行去。'},
- {grp:'二楼',name:'东北房',size:'4.0×3.0米 · 12.0㎡',floor:2,roof:false,view:'cut',
-  cam:[0.0,13.0,10.0],tgt:[3.0,4.6,-3.5],
-  desc:'东北房放大咗：由3.0 × 3.0米（9.0㎡）加阔到4.0米阔 × 3.0米深 = 12.0㎡，床头靠北墙，衣柜靠西墙，北窗同东窗采光。房门喺南墙西端，开向小厅。有人坐喺床上睇书。'},
- {grp:'二楼',name:'公厕 + 洗衣',size:'2.5×3.0米 · 7.5㎡',floor:2,roof:false,view:'cut',
-  cam:[4.5,13.5,10.5],tgt:[-0.25,4.6,-3.5],
-  desc:'公厕+洗衣喺北边中间，缩细咗：由3.5 × 3.0米（10.5㎡）收窄到2.5 × 3.0米（7.5㎡），腾出嘅1米俾咗东北房。淋浴、坐厕、洗手台、洗衣机同洗衣台都仲放得落，北墙有高窗。门口向南开向小厅，唔使入大房套厕。'},
- {grp:'三楼',name:'三楼卧室',size:'5.0×4.0米 · 20.0㎡',floor:3,roof:false,view:'cut',
-  cam:[-4.5,14.8,12.0],tgt:[2.5,7.9,-3],
-  desc:'三楼北边房带东段卧室 5.0米阔 × 4.0米深 = 20.0㎡，北窗、东窗，南墙推拉门直出大露台。经前厅入房，厕所喺前厅隔篱，唔使行出露台先入到房。有人坐喺书台做嘢。'},
- {grp:'三楼',name:'楼梯 + 储藏 / 厕所',size:'三跑楼梯3.5×3.0米 · 厕所1.5×3.0米',floor:3,roof:false,view:'cut',
-  cam:[5.0,14.8,12.0],tgt:[-2.5,7.9,-3],
-  desc:'三楼北边房带西段：三跑楼梯井 3.5 × 3.0米（10.5㎡），同二楼、一楼上下对齐；南边1.0米阔储藏前厅（3.5㎡）通去中间厕所 1.5 × 3.0米（4.5㎡）、卧室同露台。房带分段3.5+1.5+5.0=10米。'},
- {grp:'三楼',name:'大露台',size:'10×6米 = 60㎡',floor:3,roof:true,view:'outside',
-  cam:[13.5,13.0,20.5],tgt:[0,7.7,2.2],
-  desc:'三楼南边大部分系大露台：10 × 6米 = 60㎡，凉棚下饮茶、躺椅晒太阳、种花晾衫；南边烧烤架冒住烟，几个人围住烧烤，旁边有小桌椅放餸同饮品。卧室同楼梯前厅都有门直出露台；瓦顶上面仲装咗太阳能板。'}
+  cam:[10.5,6.0,23],tgt:[-0.6,1.1,9],
+  desc:'门前70方院：中间石板路入大门，左边大树秋千同饮茶台，右边停车位。有人淋花、有人洗车。'},
+ {grp:'一楼',name:'餐厅',size:'4.0×3.5米',floor:1,roof:false,view:'cut',
+  cam:[5.5,10.5,13.5],tgt:[-3.25,1.0,3.0],
+  desc:'一楼西南餐厅4.0×3.5米，西窗同南窗采光，北边厨房门，煮好餸直接出餐厅。东边同走道、客厅连通。'},
+ {grp:'一楼',name:'厨房',size:'2.0×3.5米',floor:1,roof:false,view:'cut',
+  cam:[5.5,11.5,12],tgt:[-3.25,1.0,0],
+  desc:'厨房2.0×3.5米，喺餐厅同三跑梯中间。灶台沿西墙同北墙，洗手盆喺西窗下面，雪柜喺东边。有人煮紧餸。'},
+ {grp:'一楼',name:'客厅',size:'6.0×5.0米',floor:1,roof:false,view:'cut',
+  cam:[-4.5,10,14.5],tgt:[2.5,1.0,2.0],
+  desc:'客厅6.0×5.0米，系一楼东边大厅，南窗同东边大窗，电视放南墙，梳化对住电视。北边同卧室之间有宽开口。'},
+ {grp:'一楼',name:'一楼卧室',size:'4.0×5.0米',floor:1,roof:false,view:'cut',
+  cam:[-2.5,10,11],tgt:[2.5,1.1,-3.0],
+  desc:'一楼东北卧室4.0×5.0米，东窗采光，北墙无窗，房门开向中间走道。床、衣柜、书台齐。'},
+ {grp:'一楼',name:'三跑梯 + 洗手间',size:'梯4.0×3.5 · 洗手间1.5×1.2',floor:1,roof:false,view:'cut',
+  cam:[6,13,10],tgt:[-3.25,1.0,-3.0],
+  desc:'西北三跑梯4.0×3.5米，10级＋8级＋10级。洗手间1.5×1.2米藏喺第一跑下面，门开向梯间。中间走道1.5米阔，由大门直通北边。'},
+ {grp:'二楼',name:'茶厅 + 阳台',size:'茶厅3.0×3.5 · 阳台1.2×5.0',floor:2,roof:false,view:'cut',
+  cam:[5,12.5,15.5],tgt:[-3.0,4.7,3.8],
+  desc:'二楼西南茶厅3.0×3.5米，同走道之间无墙连通。南边推拉门出1.2×5.0米阳台，阳台同茶厅之间嘅墙延伸到主人房，走道中间有玻璃门出阳台。'},
+ {grp:'二楼',name:'二楼卧室',size:'3.0×3.5米',floor:2,roof:false,view:'cut',
+  cam:[4.5,12.5,13],tgt:[-3.25,4.7,0.5],
+  desc:'二楼西边卧室3.0×3.5米，喺茶厅同三跑梯中间，西窗采光，房门开向走道。小朋友喺书台做功课。'},
+ {grp:'二楼',name:'主人房',size:'4.2×5.0米 · 无阳台',floor:2,roof:false,view:'cut',
+  cam:[-5.5,11.5,15],tgt:[2.5,4.7,4.1],
+  desc:'主人房4.2×5.0米，南墙同阳台前面齐平，所以主人房无阳台，南窗望院。东南角有卫生间，房门开向小客厅。'},
+ {grp:'二楼',name:'小客厅',size:'3.0×5.0米',floor:2,roof:false,view:'cut',
+  cam:[-4.5,12.5,12],tgt:[2.5,4.6,0.5],
+  desc:'小客厅3.0×5.0米，夹喺主人房同东北房中间，东窗采光，梳化电视书架齐。有人喺走道行嚟行去。'},
+ {grp:'二楼',name:'东北房',size:'4.0×3.5米',floor:2,roof:false,view:'cut',
+  cam:[0,13,10.5],tgt:[3.25,4.6,-3.0],
+  desc:'东北房4.0×3.5米，东窗采光，北墙无窗，房门开向小客厅北边。床、衣柜、书台齐。'},
+ {grp:'二楼',name:'公共厕所',size:'2.3×1.5米',floor:2,roof:false,view:'cut',
+  cam:[4.5,13,10.5],tgt:[0.75,4.6,-3.85],
+  desc:'公共厕所2.3×1.5米，喺北边走道东边、东北房西边，北墙无窗，门开向走道。'},
+ {grp:'三楼',name:'三楼卧室',size:'4.0×3.5米 · 门向西',floor:3,roof:false,view:'cut',
+  cam:[-4.5,14.8,12.5],tgt:[2.5,7.9,-3],
+  desc:'三楼北边卧室4.0×3.5米，卫生间往东移1.5米之后卧室窄咗，东窗采光、北墙无窗，南墙推拉门出大露台。房门开喺西墙，向西通到卫生间前面嘅过道。'},
+ {grp:'三楼',name:'储物间 + 卫生间',size:'储物1.2×1.8 · 卫生间2.5×1.5',floor:3,roof:false,view:'cut',
+  cam:[5,14.8,12.5],tgt:[-0.8,7.9,-3.2],
+  desc:'三跑梯北边一跑改做储物间1.2×1.8米，因为已经系顶楼。卫生间2.5×1.5米往东移1.5米靠北墙，中间留1.5米阔通道向北直通储物间，储物间门开喺东墙；卫生间前面系过道，露台门开喺通道南端。北墙无窗。'},
+ {grp:'三楼',name:'大露台',size:'6.0×10.0米 = 60㎡',floor:3,roof:true,view:'outside',
+  cam:[13.5,13,21],tgt:[0,7.7,2.2],
+  desc:'三楼南边大露台6×10米，凉棚下饮茶、躺椅、种花晾衫，仲有人围住烧烤架烧烤。卧室推拉门同过道露台门都直出露台。'}
 ];
 var roomBtns=document.getElementById('roomBtns');
 var btnEls=[],lastGrp='';
@@ -1735,11 +1156,10 @@ ROOMS.forEach(function(r,i){
   if(r.grp!==lastGrp){lastGrp=r.grp;
     var d=document.createElement('div');d.className='grp';d.textContent=r.grp;roomBtns.appendChild(d);}
   var b=document.createElement('button');
-  b.innerHTML='<span>'+r.name+'</span><small>'+r.size.replace(/^约 /,'约').split(' ')[0]+'</small>';
+  b.innerHTML='<span>'+r.name+'</span><small>'+r.size.split(' ')[0]+'</small>';
   b.addEventListener('click',function(){selectRoom(i,true);});
   roomBtns.appendChild(b);btnEls.push(b);
 });
-
 var viewMode='outside';
 function applyView(){
   for(var f=1;f<=3;f++) southG[f].visible=(viewMode==='outside');
@@ -1756,7 +1176,7 @@ function flyTo(cam,tgt){
     p0:camera.position.clone(),p1:new THREE.Vector3(cam[0],cam[1],cam[2]),
     q0:controls.target.clone(),q1:new THREE.Vector3(tgt[0],tgt[1],tgt[2])};
 }
-renderer.domElement.addEventListener('pointerdown',function(){tween=null;dirty=true;});
+renderer.domElement.addEventListener('pointerdown',function(){tween=null;});
 function selectRoom(i,fly){
   var r=ROOMS[i];
   btnEls.forEach(function(b,j){b.classList.toggle('on',j===i);});
@@ -1765,204 +1185,95 @@ function selectRoom(i,fly){
   document.getElementById('infoDesc').textContent=r.desc;
   viewMode=r.view;applyView();
   showFloors(r.floor,r.roof);
-  dirty=true;
   if(fly)flyTo(r.cam,r.tgt);
 }
 document.querySelectorAll('#viewSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     viewMode=b.dataset.view;applyView();
-    if(viewMode==='cut'){showFloors(3,true);flyTo([11,10.5,27],[0,4.2,0.5]);}
+    if(viewMode==='cut'){showFloors(3,true);flyTo([11,10.5,28],[0,4.2,0.8]);}
     else{showFloors(3,true);flyTo(ROOMS[0].cam,ROOMS[0].tgt);}
   });
 });
 document.getElementById('resetBtn').addEventListener('click',function(){selectRoom(0,true);});
 
-/* ---------- dimension floor plans (SVG, metres) ---------- */
+/* ---------- dimension floor plans (SVG, metres, north up) ---------- */
 var PLANS=[
- {title:'一楼平面 · 客厅最大，公厕在三跑楼梯下面',
-  top:[[-5,-1.5],[-1.5,0.2],[0.2,5]],
-  left:[[-5,-2],[-2,-0.6],[-0.6,1.8],[1.8,5]],
-  right:[[-5,-0.6],[-0.6,5]],
-  stair:1,
+ {title:'一楼平面 · 10×10米（北墙无窗）',
   rooms:[
-   {n:'连通大厅（无墙隔开）',pts:[[-5,5],[5,5],[5,-0.6],[0.2,-0.6],[0.2,-5],[-1.5,-5],[-1.5,-2],[-5,-2],[-5,-0.6],[-1,-0.6],[-1,1.8],[-5,1.8]],
-    lx:0.9,lz:1.95,c:'#f2c894',dims:'玄关连通客厅、饭厅、楼梯厅同走廊 · 约58.8㎡'},
-   {n:'一楼主人房',x:0.2,z:-5,w:4.8,d:4.4,c:'#bcd3e8',ly:0.7},
-   {n:'主人房厕所',x:2.8,z:-5,w:2.2,d:2.0,c:'#a8d8d0'},
-   {n:'厨房',x:-5,z:-0.6,w:3.0,d:2.4,c:'#f6d7a8'},
-   {n:'储藏区',x:-2.0,z:-0.6,w:1.0,d:2.4,c:'#d8cbe8',vert:1,dimsText:'2.4㎡'},
-   {n:'三跑楼梯',x:-5,z:-5,w:3.5,d:3.0,c:'#d9c7a7',hide:1},
-   {n:'公厕（楼梯底）',pts:[[-5,-5],[-4.1,-5],[-4.1,-4.1],[-3.4,-4.1],[-3.4,-2.4],[-5,-2.4]],
-    lx:-4.2,lz:-2.85,c:'#a8d8d0',dims:'约3.5㎡',fs:13}
-  ],
-  labels:[{t:'饭厅区 4.0×3.2米 · 12.8㎡',x:-3.0,z:4.55},
-          {t:'客厅区 4.8×5.6米 · 26.9㎡',x:2.6,z:3.55},
-          {t:'楼梯厅',x:-3.25,z:-1.3},
-          {t:'楼梯入口 ↑',x:-1.95,z:-1.3}],
-  doors:DOORS[1],
-  marks:[
-   {t:'sofa',x:1.0,z:-0.6,w:3.2,d:1.0,label:'梳化（靠北墙）'},
-   {t:'tv',x:1.62,z:4.68,w:1.96,d:0.32,label:'电视（南墙）'}
-  ]},
- {title:'二楼平面 · 公厕缩细、东北房放大，小厅同西南厅连通无墙，留通道落楼梯',
-  top:[[-5,-1.5],[-1.5,1],[1,5]],
-  stair:1,
-  left:[[-5,-2],[-2,-1],[-1,2],[2,5]],
-  right:[[-5,-2],[-2,1.5],[1.5,5]],
+   ['餐厅',-5,1,3.5,4,'#d9e8d0','4.0×3.5m'],['厨房',-5,-1,3.5,2,'#f6d7a8','2.0×3.5m'],
+   ['三跑梯',-5,-5,3.5,4,'#e2d8f0','4.0×3.5m'],['洗手间',-5,-2.5,1.2,1.5,'#c4e2ea','1.5×1.2m'],
+   ['走道',-1.5,-5,1.5,10,'#f7ecc8','1.5m阔'],
+   ['客厅',0,-1,5,6,'#f7ecc8','6.0×5.0m'],['卧室',0,-5,5,4,'#d4e2f0','4.0×5.0m']],
+  doors:[[-0.9,5,1.5,'大门'],[-3.6,1,0.9,'厨房门'],[0,-1.65,0.9,'卧室门']],
+  top:[[-5,-1.5],[-1.5,0],[0,5]],left:[[-5,-1],[-1,1],[1,5]]},
+ {title:'二楼平面 · 11.2×10米（向南多1.2米，北墙无窗）',
   rooms:[
-   {n:'东边小厅',pts:[[-5,-2],[5,-2],[5,1.5],[0.5,1.5],[0.5,5],[-5,5],[-5,2],[-1,2],[-1,-1],[-5,-1]],
-    lx:2.6,lz:-0.25,c:'#cfe0c0',dims:'6.0×3.5米 · 21.0㎡'},
-   {n:'西面房间',x:-5,z:-1,w:4.0,d:3.0,c:'#bcd3e8'},
-   {n:'大房（向南）',x:0.5,z:1.5,w:4.5,d:3.5,c:'#bcd3e8',ly:-0.55},
-   {n:'大房套厕',x:3.1,z:3.3,w:1.9,d:1.7,c:'#a8d8d0'},
-   {n:'东北房（放大）',x:1,z:-5,w:4.0,d:3.0,c:'#bcd3e8'},
-   {n:'公厕+洗衣（缩细）',x:-1.5,z:-5,w:2.5,d:3.0,c:'#a8d8d0'},
-   {n:'三跑楼梯',x:-5,z:-5,w:3.5,d:3.0,c:'#d9c7a7',hide:1}
-  ],
-  labels:[{t:'通道去楼梯 · 1.0米阔 · 无墙围住',x:-3.0,z:-1.5},
-          {t:'北面实墙',x:-3.0,z:-0.62},
-          {t:'连通开口 1.5米阔 · 无墙',x:-0.25,z:1.75},
-          {t:'西南厅 5.5×3.0米 · 16.5㎡',x:-2.25,z:4.55}],
-  doors:DOORS[2]},
- {title:'三楼平面 · 北边房带4米深，南边大露台6×10米',
-  top:[[-5,-1.5],[-1.5,0],[0,5]],
-  left:[[-5,-1],[-1,5]],
-  right:[[-5,-1],[-1,5]],
-  stair:1,
+   ['阳台',-5,5,5,1.2,'#cfe8e2','1.2×5.0m'],['茶厅',-5,2,3.5,3,'#d9e8d0','3.0×3.5m'],
+   ['卧室',-5,-1,3.5,3,'#d4e2f0','3.0×3.5m'],['三跑梯',-5,-5,3.5,4,'#e2d8f0','4.0×3.5m'],
+   ['走道',-1.5,-5,1.5,10,'#f7ecc8','1.5m阔'],
+   ['主人房',0,2,5,4.2,'#f6d7a8','4.2×5.0m'],['卫生间',3.3,5.1,1.7,1.1,'#c4e2ea',''],
+   ['小客厅',0,-1,5,3,'#f7ecc8','3.0×5.0m'],['',0,-2.7,1.5,1.7,'#f7ecc8',''],
+   ['公共厕所',0,-5,1.5,2.3,'#c4e2ea','2.3×1.5m'],['东北房',1.5,-5,3.5,4,'#d4e2f0','4.0×3.5m']],
+  doors:[[-3.25,5,2.3,'推拉门',-8],[-0.75,5,1.0,'玻璃门',-8],[0,2,0.9,'主人房门'],[1.5,-2.35,0.9,'东北房门']],
+  top:[[-5,-1.5],[-1.5,0],[0,5]],left:[[-5,-1],[-1,2],[2,5],[5,6.2]]},
+ {title:'三楼平面 · 10×10米，南边大露台（北墙无窗）',
   rooms:[
-   {n:'三跑楼梯',x:-5,z:-5,w:3.5,d:3.0,c:'#d9c7a7',hide:1},
-   {n:'储藏前厅',x:-5,z:-2,w:3.5,d:1.0,c:'#e8ddc4'},
-   {n:'厕所',x:-1.5,z:-5,w:1.5,d:3.0,c:'#a8d8d0',vert:1},
-   {n:'前厅',x:-1.5,z:-2,w:1.5,d:1.0,c:'#f2c894'},
-   {n:'三楼卧室',x:0,z:-5,w:5.0,d:4.0,c:'#bcd3e8'},
-   {n:'大露台（南）',x:-5,z:-1,w:10,d:6.0,c:'#b7d3a8'}
-  ],
-  labels:[],
-  doors:DOORS[3]}
+   ['露台',-5,-1,10,6,'#cfe8e2','6.0×10.0m'],
+   ['三跑梯',-5,-5,3.5,4,'#e2d8f0','4.0×3.5m'],['储物间',-3.3,-5,1.8,1.2,'#f0e2cc','1.2×1.8m'],
+   ['通道',-1.5,-5,1.5,4,'#f1efe6','1.5m阔'],['',0,-2.5,1.5,1.5,'#f1efe6',''],
+   ['卫生间',0,-5,1.5,2.5,'#c4e2ea','2.5×1.5m'],
+   ['卧室',1.5,-5,3.5,4,'#d4e2f0','4.0×3.5m']],
+  erase:[[0,-2.5,0,-1,'#f1efe6']],
+  doors:[[-0.7,-1,0.8,'露台门'],[0.8,-2.5,0.8,'卫生间门'],[1.5,-1.8,0.8,'卧室门向西'],[-1.5,-4.4,0.8,''],[2.5,-1,2.0,'推拉门']],
+  top:[[-5,-1.5],[-1.5,0],[0,1.5],[1.5,5]],left:[[-5,-1],[-1,5]]}
 ];
 function planSVG(plan){
-  var S=50,OX=360,OY=320; /* px per metre, centre */
+  var S=44,OX=360,OY=292;
   function X(m){return OX+m*S;} function Y(m){return OY+m*S;}
-  var out='<svg viewBox="0 0 720 650" role="img" aria-label="'+plan.title+'">';
+  var out='<svg viewBox="0 0 720 640" role="img" aria-label="'+plan.title+'">';
   out+='<text x="665" y="34" font-size="15" font-weight="bold" fill="#5a4a2f" text-anchor="middle">北 ↑</text>';
-  /* rooms */
   plan.rooms.forEach(function(r){
-    if(r.pts){
-      out+='<polygon points="'+r.pts.map(function(pt){return X(pt[0])+','+Y(pt[1]);}).join(' ')+
-        '" fill="'+r.c+'" stroke="#6b5b3e" stroke-width="2"/>';
-      out+='<text x="'+X(r.lx)+'" y="'+(Y(r.lz)-4)+'" font-size="'+(r.fs||16)+'" font-weight="bold" fill="#33302a" text-anchor="middle">'+r.n+'</text>';
-      out+='<text x="'+X(r.lx)+'" y="'+(Y(r.lz)+17)+'" font-size="12.5" fill="#5a5344" text-anchor="middle">'+r.dims+'</text>';
-      return;
-    }
-    out+='<rect x="'+X(r.x)+'" y="'+Y(r.z)+'" width="'+(r.w*S)+'" height="'+(r.d*S)+
-      '" fill="'+r.c+'" stroke="#6b5b3e" stroke-width="2"/>';
-    if(r.hide)return;
-    var cx=X(r.x+r.w/2),cy=Y(r.z+r.d/2)+(r.ly?r.ly*S:0);
-    var dims=r.dimsText||(r.w.toFixed(1)+'×'+r.d.toFixed(1)+'米 · '+(r.w*r.d).toFixed(1)+'㎡');
-    if(r.vert){
-      out+='<text x="'+cx+'" y="'+cy+'" font-size="13" fill="#33302a" text-anchor="middle" '+
-        'transform="rotate(-90 '+cx+' '+cy+')">'+r.n+' '+dims+'</text>';
-    }else if(r.one){
-      out+='<text x="'+cx+'" y="'+(cy+4)+'" font-size="13" fill="#33302a" text-anchor="middle">'+
-        r.n+' '+r.w.toFixed(1)+'×'+r.d.toFixed(1)+'米 · '+(r.w*r.d).toFixed(1)+'㎡</text>';
+    out+='<rect x="'+X(r[1])+'" y="'+Y(r[2])+'" width="'+(r[3]*S)+'" height="'+(r[4]*S)+
+      '" fill="'+r[5]+'" stroke="#6b5b3e" stroke-width="2"/>';
+    if(!r[0])return;
+    var cx=X(r[1]+r[3]/2),cy=Y(r[2]+r[4]/2);
+    var vert=(r[3]<1.7&&r[4]>2.2);
+    if(vert){
+      out+='<text x="'+cx+'" y="'+cy+'" font-size="13" font-weight="bold" fill="#33302a" text-anchor="middle" transform="rotate(-90 '+cx+' '+cy+')">'+r[0]+' '+r[6]+'</text>';
     }else{
-      var fs=r.w<2.4?13.5:16;
-      out+='<text x="'+cx+'" y="'+(cy-4)+'" font-size="'+fs+'" font-weight="bold" fill="#33302a" text-anchor="middle">'+r.n+'</text>';
-      out+='<text x="'+cx+'" y="'+(cy+17)+'" font-size="'+(r.w<2.4?11.5:12.5)+'" fill="#5a5344" text-anchor="middle">'+dims+'</text>';
+      out+='<text x="'+cx+'" y="'+(cy-3)+'" font-size="'+(r[3]<2?13:16)+'" font-weight="bold" fill="#33302a" text-anchor="middle">'+r[0]+'</text>';
+      if(r[6])out+='<text x="'+cx+'" y="'+(cy+17)+'" font-size="12.5" fill="#5a5344" text-anchor="middle">'+r[6]+'</text>';
     }
   });
-  if(plan.stair){
-    /* three flights: east up north, north up west, west up south */
-    var fl=[[ -2.4,-5,0.9,3.0],[-4.1,-5,1.7,0.9],[-5,-4.1,0.9,2.1]];
-    fl.forEach(function(f){
-      out+='<rect x="'+X(f[0])+'" y="'+Y(f[1])+'" width="'+(f[2]*S)+'" height="'+(f[3]*S)+
-        '" fill="rgba(255,248,234,0.45)" stroke="#6b4a26" stroke-width="1.8"/>';
-    });
-    var ti;
-    for(ti=0;ti<=6;ti++){
-      out+='<line x1="'+X(-2.4)+'" y1="'+Y(-4.1+ti*0.28)+'" x2="'+X(-1.5)+'" y2="'+Y(-4.1+ti*0.28)+'" stroke="#8a6d3b" stroke-width="1.4"/>';
-      out+='<line x1="'+X(-5)+'" y1="'+Y(-4.1+ti*0.28)+'" x2="'+X(-4.1)+'" y2="'+Y(-4.1+ti*0.28)+'" stroke="#8a6d3b" stroke-width="1.4"/>';
-    }
-    for(ti=0;ti<=5;ti++)
-      out+='<line x1="'+X(-3.8+ti*0.28)+'" y1="'+Y(-5)+'" x2="'+X(-3.8+ti*0.28)+'" y2="'+Y(-4.1)+'" stroke="#8a6d3b" stroke-width="1.4"/>';
-    function flightLabel(t,x,z,rot){
-      var cx2=X(x),cy2=Y(z);
-      out+='<text x="'+cx2+'" y="'+(cy2+4)+'" font-size="12.5" font-weight="bold" fill="#5a3a1e" text-anchor="middle"'+
-        (rot?' transform="rotate(-90 '+cx2+' '+cy2+')"':'')+
-        ' style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3">'+t+'</text>';
-    }
-    flightLabel('第一跑',-1.95,-3.05,1);
-    flightLabel('第二跑',-3.25,-4.55,0);
-    flightLabel('第三跑',-4.55,-3.55,1);
-    out+='<text x="'+X(-3.25)+'" y="'+(Y(-3.35))+'" font-size="14" font-weight="bold" fill="#33302a" text-anchor="middle" style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3">三跑楼梯井</text>';
-    out+='<text x="'+X(-3.25)+'" y="'+(Y(-3.35)+18)+'" font-size="12" fill="#5a5344" text-anchor="middle" style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3">3.5×3.0米 · 10.5㎡</text>';
-  }
-  (plan.labels||[]).forEach(function(lb){
-    out+='<text x="'+X(lb.x)+'" y="'+(Y(lb.z)+4)+'" font-size="13" font-weight="bold" fill="#5a3a1e" text-anchor="middle" style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3.5">'+lb.t+'</text>';
+  (plan.erase||[]).forEach(function(e){
+    out+='<line x1="'+X(e[0])+'" y1="'+Y(e[1])+'" x2="'+X(e[2])+'" y2="'+Y(e[3])+'" stroke="'+e[4]+'" stroke-width="4"/>';
   });
-  /* furniture marks (floor 1: sofa, TV) */
-  (plan.marks||[]).forEach(function(m){
-    out+='<rect x="'+X(m.x)+'" y="'+Y(m.z)+'" width="'+(m.w*S)+'" height="'+(m.d*S)+
-      '" fill="'+(m.t==='tv'?'#33302a':'#7d9b8a')+'" stroke="#4a4232" stroke-width="1.6" rx="4"/>';
-    var ly=m.t==='tv'?Y(m.z)-8:Y(m.z+m.d)+18;
-    out+='<text x="'+X(m.x+m.w/2)+'" y="'+ly+'" font-size="13" font-weight="bold" fill="#5a3a1e" text-anchor="middle">'+m.label+'</text>';
+  /* stair flights */
+  [[-3.8,-2.2,2.3,1.2],[-5,-3.8,1.2,1.6],[-3.8,-5,2.3,1.2]].forEach(function(f){
+    out+='<rect x="'+X(f[0])+'" y="'+Y(f[1])+'" width="'+(f[2]*S)+'" height="'+(f[3]*S)+
+      '" fill="rgba(255,248,234,0.5)" stroke="#6b4a26" stroke-width="1.6"/>';
   });
-  /* outer wall */
-  out+='<rect x="'+X(-5)+'" y="'+Y(-5)+'" width="500" height="500" fill="none" stroke="#3d3423" stroke-width="4"/>';
-  /* every doorway: red leaf + dashed swing arc; openings / sliding doors
-     shown as a break in the wall with jamb ticks */
   (plan.doors||[]).forEach(function(d){
-    var hx=X(d.hx),hy=Y(d.hz),ex=X(d.hx+d.dx*d.w),ey=Y(d.hz+d.dz*d.w);
-    var px=-d.dz,pz=d.dx;
-    out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ex+'" y2="'+ey+'" stroke="#fff8ea" stroke-width="9"/>';
-    if(d.kind){
-      [[hx,hy],[ex,ey]].forEach(function(p){
-        out+='<line x1="'+(p[0]-px*7)+'" y1="'+(p[1]-pz*7)+'" x2="'+(p[0]+px*7)+'" y2="'+(p[1]+pz*7)+
-          '" stroke="#6b4a26" stroke-width="3.5"/>';});
-      if(d.kind==='slide'){
-        [-4,4].forEach(function(off){
-          out+='<line x1="'+(hx+px*off)+'" y1="'+(hy+pz*off)+'" x2="'+(ex+px*off)+'" y2="'+(ey+pz*off)+
-            '" stroke="#a8321e" stroke-width="3"/>';});
-      }else{
-        out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ex+'" y2="'+ey+
-          '" stroke="#a8321e" stroke-width="2.4" stroke-dasharray="7 5"/>';
-      }
-    }else{
-      var r=d.w*S,ox2=X(d.hx+d.ox*d.w),oy2=Y(d.hz+d.oz*d.w);
-      var sweep=(d.dx*d.oz-d.dz*d.ox)>0?1:0;
-      out+='<path d="M '+ex+' '+ey+' A '+r+' '+r+' 0 0 '+sweep+' '+ox2+' '+oy2+
-        '" fill="none" stroke="#a8321e" stroke-width="2" stroke-dasharray="5 4"/>';
-      out+='<line x1="'+hx+'" y1="'+hy+'" x2="'+ox2+'" y2="'+oy2+
-        '" stroke="#a8321e" stroke-width="5" stroke-linecap="round"/>';
-      out+='<circle cx="'+hx+'" cy="'+hy+'" r="3.6" fill="#6b4a26"/>';
-    }
-    if(d.label)out+='<text x="'+X(d.lx)+'" y="'+(Y(d.lz)+4)+
-      '" font-size="12.5" font-weight="bold" fill="#a8321e" text-anchor="middle" '+
-      'style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3.5">'+d.label+'</text>';
+    out+='<line x1="'+X(d[0]-d[2]/2)+'" y1="'+Y(d[1])+'" x2="'+X(d[0]+d[2]/2)+'" y2="'+Y(d[1])+
+      '" stroke="#a8321e" stroke-width="5" stroke-linecap="round"/>';
+    out+='<text x="'+X(d[0])+'" y="'+(Y(d[1])+(d[4]==null?20:d[4]))+'" font-size="12" font-weight="bold" fill="#a8321e" text-anchor="middle" style="paint-order:stroke" stroke="#f7f1e2" stroke-width="3.5">'+d[3]+'</text>';
   });
   function dimH(segs,y,labelY){
     segs.forEach(function(sg){
       out+='<line x1="'+X(sg[0])+'" y1="'+y+'" x2="'+X(sg[1])+'" y2="'+y+'" stroke="#8a6d3b" stroke-width="1.6"/>';
-      [sg[0],sg[1]].forEach(function(m){
-        out+='<line x1="'+X(m)+'" y1="'+(y-6)+'" x2="'+X(m)+'" y2="'+(y+6)+'" stroke="#8a6d3b" stroke-width="1.6"/>';});
-      out+='<text x="'+X((sg[0]+sg[1])/2)+'" y="'+labelY+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle">'+
-        (sg[1]-sg[0]).toFixed(1)+'米</text>';
+      out+='<text x="'+X((sg[0]+sg[1])/2)+'" y="'+labelY+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle">'+(sg[1]-sg[0]).toFixed(1)+'米</text>';
     });
   }
   function dimV(segs,x,labelX){
     segs.forEach(function(sg){
       out+='<line x1="'+x+'" y1="'+Y(sg[0])+'" x2="'+x+'" y2="'+Y(sg[1])+'" stroke="#8a6d3b" stroke-width="1.6"/>';
-      [sg[0],sg[1]].forEach(function(m){
-        out+='<line x1="'+(x-6)+'" y1="'+Y(m)+'" x2="'+(x+6)+'" y2="'+Y(m)+'" stroke="#8a6d3b" stroke-width="1.6"/>';});
       var cy=Y((sg[0]+sg[1])/2);
-      out+='<text x="'+labelX+'" y="'+cy+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle" '+
-        'transform="rotate(-90 '+labelX+' '+cy+')">'+(sg[1]-sg[0]).toFixed(1)+'米</text>';
+      out+='<text x="'+labelX+'" y="'+cy+'" font-size="14" font-weight="bold" fill="#7a5c22" text-anchor="middle" transform="rotate(-90 '+labelX+' '+cy+')">'+(sg[1]-sg[0]).toFixed(1)+'米</text>';
     });
   }
   dimH(plan.top,52,38);
   dimV(plan.left,82,62);
-  dimV(plan.right,638,660);
-  out+='<text x="360" y="606" font-size="15" font-weight="bold" fill="#7a5c22" text-anchor="middle">总长 10.0米 · 南 ↓</text>';
+  out+='<text x="360" y="612" font-size="15" font-weight="bold" fill="#7a5c22" text-anchor="middle">南 ↓</text>';
   out+='</svg>';
   return out;
 }
@@ -1988,11 +1299,10 @@ function setTime(mode){
   sun.intensity=day?2.6:1.5;
   sun.color.set(day?0xfff2dd:0xffb877);
   sun.position.set(day?18:(-22),day?30:20,26);
-  fill.intensity=day?0.25:0.22;
   renderer.toneMappingExposure=day?1.05:1.12;
   roomLights.forEach(function(l,i){l.intensity=day?lightBase[i]*0.12:lightBase[i];});
   glassMeshes.forEach(function(m){m.material=day?MAT.glassDay:MAT.glassWarm;});
-  stars.visible=!day;moon.visible=!day;fireflies.visible=!day;dirty=true;
+  stars.visible=!day;moon.visible=!day;fireflies.visible=!day;
   if(bbqLight)bbqLight.userData.day=day;
 }
 document.querySelectorAll('#timeSeg button').forEach(function(b){
@@ -2000,18 +1310,16 @@ document.querySelectorAll('#timeSeg button').forEach(function(b){
 });
 
 /* ---------- loop ---------- */
-var lastT=performance.now(),elapsed=0;
+var lastT=performance.now(),elapsed=0,lastRender=0;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-var lastRender=0;
 function animate(){
   requestAnimationFrame(animate);
   var frameNow=performance.now();
   if(frameNow-lastRender<(softwareGL?50:40))return;
-  lastRender=frameNow;dirty=false;
+  lastRender=frameNow;
   var now=performance.now(),dt=Math.min((now-lastT)/1000,0.08);lastT=now;elapsed+=dt;var t=elapsed;
   if(tween){
-    dirty=true;
     tween.t+=dt/tween.dur;
     var k=ease(Math.min(tween.t,1));
     camera.position.lerpVectors(tween.p0,tween.p1,k);
@@ -2021,8 +1329,7 @@ function animate(){
   if(!reduced){
     swayTrees.forEach(function(tr,i){tr.rotation.z=Math.sin(t*0.7+i*1.7)*0.008;});
     var pos=fireflies.geometry.attributes.position;
-    for(var i=0;i<ffSeed.length;i++)
-      pos.array[i*3+1]+=Math.sin(t*1.6+ffSeed[i])*0.0016;
+    for(var i=0;i<ffSeed.length;i++)pos.array[i*3+1]+=Math.sin(t*1.6+ffSeed[i])*0.0016;
     pos.needsUpdate=true;
     updatePeople(t,dt);
   }
@@ -2031,7 +1338,7 @@ function animate(){
 }
 addEventListener('resize',function(){
   camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<760?56:46;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);dirty=true;
+  renderer.setSize(innerWidth,innerHeight);
 });
 scene.traverse(function(o){
   if(o.isMesh&&o.castShadow){
