@@ -904,11 +904,13 @@ shell(1,5);
   [[-5.13,-5.13],[5.13,-5.13],[5.13,6.33]].forEach(function(c){
     box(g,0.42,FH,0.42,c[0],y+FH/2,c[1],MAT.wall);
   });
-  /* white side cheek + slim canopy over the balcony, so it reads as
-     the recessed balcony in the photo (balcony stays west, per plan) */
+  /* White side cheek + roof slab over the WHOLE 1.2m south extension:
+     the balcony (west) and the master bedroom strip (east) are both
+     covered, so the 2F roof edge is complete seen from above. The 3F
+     slab and terrace behind it (z up to 5.275) are untouched. */
   box(g,0.24,FH,1.35,-5.13,y+FH/2,5.68,MAT.wall);
-  box(g,5.5,0.16,1.62,-2.5,y+FH+0.02,5.72,MAT.slab);
-  box(g,5.54,0.09,1.66,-2.5,y+FH-0.1,5.72,MAT.trim);
+  box(g,10.55,0.16,1.62,0,y+FH+0.02,5.72,MAT.slab);
+  box(g,10.59,0.09,1.66,0,y+FH-0.1,5.72,MAT.trim);
   /* tea hall + corridor wall at z=5, west half: sliding door + glass door */
   box(sg,0.85,FH,0.26,-4.8,y+FH/2,5.13,MAT.wall);
   box(sg,1.9,FH,0.26,-0.95,y+FH/2,5.13,MAT.wall);
@@ -1050,15 +1052,17 @@ function doorLeaf(parent,hx,hz,ry,w,yBase,glass){
   var y1=FY[1],y2=FY[2],y3=FY[3],H=3.05;
   /* ---- F1 ---- */
   wallX(floorG[1],-5,-3.6,1,y1,H); wallX(floorG[1],-2.7,-1.5,1,y1,H); /* dining|kitchen, door gap */
-  wallX(floorG[1],-1.5,1,1,y1,H);                                    /* corridor/living cross wall */
+  /* No wall between dining, corridor and living: per the 1F plan the
+     hall and dining are one connected open space, both opening onto
+     the 1.5m corridor. The kitchen, by contrast, is sealed up. */
+  wallZ(floorG[1],-1,1,-1.5,y1,H);                                   /* kitchen east wall, solid: kitchen sealed, only door is to dining */
   wallX(floorG[1],-5,-1.5,-1,y1,H);                                  /* kitchen|stair */
   wallZ(floorG[1],-2.5,-1,-3.8,y1,2.1);                              /* toilet east wall */
   wallX(floorG[1],-5,-4.7,-2.5,y1,2.1); wallX(floorG[1],-3.9,-1.5,-2.5,y1,2.1); /* toilet north, door gap */
-  wallZ(floorG[1],-5,-1,0,y1,H);                                     /* corridor|living+bedroom east strip */
-  /* bedroom door gap is cut visually by the leaf below; overlay a
-     wall-coloured break is not possible, so rebuild east wall in parts */
-  floorG[1].children.pop();
-  wallZ(floorG[1],-1.2,5,0,y1,H);
+  /* Living west side (z -1..5) stays open to the corridor and dining,
+     per the 1F plan; only the bedroom west wall (z -5..-1) is built,
+     with its door gap at z -2.1..-1.2. */
+  wallZ(floorG[1],-1.2,-1,0,y1,H);
   wallZ(floorG[1],-5,-2.1,0,y1,H);
   wallX(floorG[1],0,5,-1,y1,H);                                     /* living|bedroom solid wall, per plan */
   threeFlightStairs(floorG[1],y1,false);
@@ -1559,10 +1563,10 @@ var ROOMS=[
   desc:'一楼西南餐厅4.0×3.5米，西窗同南窗采光，北边厨房门，煮好餸直接出餐厅。东边同走道、客厅连通。'},
  {grp:'一楼',name:'厨房',size:'2.0×3.5米',floor:1,roof:false,view:'cut',
   cam:[5.5,11.5,12],tgt:[-3.25,1.0,0],
-  desc:'厨房2.0×3.5米，喺餐厅同三跑梯中间。灶台沿西墙同北墙，洗手盆喺西窗下面，雪柜喺东边。有人煮紧餸。'},
+  desc:'厨房2.0×3.5米，喺餐厅同三跑梯中间，四边封埋，东边实墙唔通走道同客厅，只系南边一道门通餐厅。灶台沿西墙同北墙，洗手盆喺西窗下面，雪柜喺东边。有人煮紧餸。'},
  {grp:'一楼',name:'客厅',size:'6.0×5.0米',floor:1,roof:false,view:'cut',
   cam:[-4.5,10,14.5],tgt:[2.5,1.0,2.0],
-  desc:'客厅6.0×5.0米，系一楼东边大厅，南边落地玻璃同东边大窗，电视放南墙，梳化对住电视。北边同卧室之间系实墙，跟平面图。'},
+  desc:'客厅6.0×5.0米，系一楼东边大厅，西边同走道、餐厅连通，中间无墙隔开，跟一楼平面图。南边落地玻璃同东边大窗，电视放南墙，梳化对住电视。北边同卧室之间系实墙。'},
  {grp:'一楼',name:'一楼卧室',size:'4.0×5.0米',floor:1,roof:false,view:'cut',
   cam:[-2.5,10,11],tgt:[2.5,1.1,-3.0],
   desc:'一楼东北卧室4.0×5.0米，东窗采光，北墙无窗，房门开向中间走道。床、衣柜、书台齐。'},
@@ -1577,7 +1581,7 @@ var ROOMS=[
   desc:'二楼西边卧室3.0×3.5米，喺茶厅同三跑梯中间，西窗采光，房门开向走道。小朋友喺书台做功课。'},
  {grp:'二楼',name:'主人房',size:'4.2×5.0米 · 无阳台',floor:2,roof:false,view:'cut',
   cam:[-5.5,11.5,15],tgt:[2.5,4.7,4.1],
-  desc:'主人房4.2×5.0米，南墙同阳台前面齐平，所以主人房无阳台，南窗望院。东南角有卫生间，房门开向小客厅。'},
+  desc:'主人房4.2×5.0米，南墙同阳台前面齐平，所以主人房无阳台，南窗望院。南边多出嘅1.2米上面有顶板同阳台顶连成一整幅，二楼个顶边边完整。东南角有卫生间，房门开向小客厅。'},
  {grp:'二楼',name:'小客厅',size:'3.0×5.0米',floor:2,roof:false,view:'cut',
   cam:[-4.5,12.5,12],tgt:[2.5,4.6,0.5],
   desc:'小客厅3.0×5.0米，夹喺主人房同东北房中间，东窗采光，梳化电视书架齐。有人喺走道行嚟行去。'},
